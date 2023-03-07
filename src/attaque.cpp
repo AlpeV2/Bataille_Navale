@@ -1,4 +1,3 @@
-#include <iostream>
 #include "attaque.h"
 
 using namespace std;
@@ -9,7 +8,15 @@ Attaque::Attaque(int coordx, int coordy) {
     tir_pret = 0;
 }
 
-void Attaque::attaquable(Terrain ter) {
+void Attaque::attaquable(const Terrain& ter) {
     if(ter.attaquable(coord[0],coord[1]))
         tir_pret = 1;
+}
+
+int Attaque::get_coord_x()const {
+    return coord[0];
+}
+
+int Attaque::get_coord_y()const {
+    return coord[1];
 }
