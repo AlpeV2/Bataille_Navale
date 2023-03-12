@@ -6,10 +6,11 @@ class Attaque {
 
 public:
 
-    int coord[2];
+    int *coord = new int [2];
     bool tir_pret;
 
     Attaque(int coordx, int coordy);
+    ~Attaque();
 
     //fonction qui vérifie si le tir est possible et change le booleen en fonction
     void attaquable(const Terrain& ter);

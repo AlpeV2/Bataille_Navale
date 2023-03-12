@@ -1,14 +1,28 @@
 #include "terrain.h"
 #include "attaque.h"
+#include <iostream>
 
+using namespace std ;
 
 Terrain::Terrain()
 {
+    for(unsigned int i=0;i<taille_terrain;i++)
+        Tableau2D[i] = new CaseEtat [16];
     for (unsigned int i=0 ; i<taille_terrain ; i++)
     {
-        for (unsigned int j=0 ; j<taille_terrain ; j++)
+        for (unsigned int j=0 ; j<taille_terrain ; j++){
+            cout << "essaye de remplir : " << i << j << endl;
             Tableau2D[i][j] = VIDE;
+        }
     }
+}
+
+Terrain::~Terrain(){
+    for(unsigned int i=0;i<taille_terrain;i++)
+        delete [] Tableau2D[i];
+    delete [] Tableau2D;
+
+    cout << "appel destru" << endl;
 }
 
 

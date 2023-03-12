@@ -1,7 +1,6 @@
 #include<iostream>
 #include"bateau.h"
 
-
 Bateau::Bateau(int x,int y)
 {
     en_vie=true;
@@ -20,8 +19,12 @@ Bateau::Bateau(int x,int y)
     for(int i = 0;i<taille_tableau_sauvegarde;i++)
     {
         sauvegarde_degat[i]=true;   //true signifie qu'il est en vie
-
     }
+}
+
+Bateau::~Bateau(){
+    delete [] position;
+    delete [] sauvegarde_degat;
 }
 
 bool Bateau::get_vie() const{return en_vie;}

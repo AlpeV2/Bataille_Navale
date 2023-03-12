@@ -6,6 +6,7 @@ class Bateau {
     public: 
 
     Bateau(int x,int y);
+    ~Bateau();
 
     bool est_en_vie();
 
@@ -23,10 +24,8 @@ class Bateau {
         int largeur;
         int longueur;
         int taille_tableau_sauvegarde;
-        int position[2];
-        bool *sauvegarde_degat;
-
-
+        int *position = new int [2];
+        bool *sauvegarde_degat = new bool[taille_tableau_sauvegarde];
 };
 
 #endif 

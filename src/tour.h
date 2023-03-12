@@ -4,7 +4,6 @@
 class tour {
 
     public:
-
         bool a_qui;
 };
 
