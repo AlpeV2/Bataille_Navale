@@ -19,6 +19,7 @@ Terrain::Terrain()
             Tableau2D[i][j] = VIDE;
         }
     }
+    //cout<<"constructeur terrain"<<endl;
 }
 
 Terrain::~Terrain(){
@@ -26,7 +27,7 @@ Terrain::~Terrain(){
         delete [] Tableau2D[i];
     delete [] Tableau2D;
 
-    cout << "appel destru terrain" << endl;
+    //cout<<"destructeur terrain"<<endl;
 }
 
 
@@ -46,7 +47,7 @@ void Terrain::test_regression()
 {
     Terrain test_terrain; 
     Bateau test_bateau(4,5);
-    Attaque test_attaque(1,2);
+    
     for(unsigned int i= 0 ;i<test_terrain.taille_terrain;i++)
     {
         for (unsigned int j= 0 ;j<test_terrain.taille_terrain;j++)
@@ -55,23 +56,21 @@ void Terrain::test_regression()
         }
     }
     test_terrain.modif_case_bateau(test_bateau);
-    if((test_terrain.Tableau2D[4][5]==OCCUPE)&&(test_terrain.Tableau2D[4][4]==OCCUPE))
-    {
-        cout<<"bien place et modifie par occupe"<<endl;
+    assert((test_terrain.Tableau2D[4][5]==OCCUPE)&&(test_terrain.Tableau2D[4][4]==OCCUPE));
 
-    }
-    else 
-    {
-        cout<<"probleme avec la procedure"<<endl;
-    }
+    
 
+    for(unsigned int i=0;i<test_terrain.taille_terrain;i++)
+    {
+        for(unsigned int j=0;j<test_terrain.taille_terrain;j++)
+        {
+            //cout<<"coordonne "<< i<<" "<<j<<" "<<test_terrain.attaquable_terrain(i,j)<<endl;
+            assert((test_terrain.attaquable_terrain(i,j)== true));//||(test_terrain.attaquable_terrain(i,j)== true));
+        }
+    }
+    Attaque test_attaque(1,2);
     test_terrain.modif_case_attaque(test_attaque);
-    if(test_terrain.Tableau2D[1][2]==TIRER)
-    {
-        cout<<"coup tire bien modifie"<<endl;
-    }
-    else
-    {
-        cout<<"probleme avce la procédure"<<endl;
-    }
+    assert(test_terrain.Tableau2D[1][2]==TIRER);
+
+    cout<<"fin du test de regression pour terrain passe correctement"<<endl;
 }

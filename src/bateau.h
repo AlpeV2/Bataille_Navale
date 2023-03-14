@@ -3,6 +3,8 @@
 #include <vector>
 #include "attaque.h"
 
+class Terrain;
+
 class Bateau {
 
     public: 
@@ -10,8 +12,11 @@ class Bateau {
     Bateau(int x=0,int y=0);
     ~Bateau();
 
+    void test_regression();
     bool est_en_vie();
-    void touche(const Attaque &a); 
+    void touche(const Attaque &a);
+    bool mauvais_placement(const Terrain &ter, int x, int y);
+
     
     bool get_vie()const;
     int get_largeur()const;

@@ -11,10 +11,12 @@ using namespace std ;
 int main (void)
 {
     cout << "début du main " << endl;
-    Bateau(5,5);
-    Attaque(5,5);
-    Terrain t;
-    t.test_regression();
+    Bateau test_bateau;
+    Terrain test_terrain;
+    Attaque test_attaque;
+    test_terrain.test_regression();
+    test_bateau.test_regression();
+    test_attaque.test_regression();
 
     
     return 0;

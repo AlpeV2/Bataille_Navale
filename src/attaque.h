@@ -9,10 +9,10 @@ public:
     int coord[2];
     bool tir_pret;
 
-    Attaque(int coordx, int coordy);
+    Attaque(int coordx = 0, int coordy = 0);
     ~Attaque();
 
-    //fonction qui vérifie si le tir est possible et change le booleen en fonction
+    void test_regression();
     void attaquable(const Terrain& ter);
 
     //accesseur

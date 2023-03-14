@@ -1,5 +1,7 @@
 #include<iostream>
+#include<assert.h>
 #include"bateau.h"
+#include"terrain.h"
 
 using namespace std;
 
@@ -9,7 +11,7 @@ Bateau::Bateau(int x,int y)
     largeur=1;
     longueur=2;
     sauvegarde_degat.resize(largeur*longueur);
-    if((x<0)||(x>16-longueur)||(y>16-largeur)||(y<0))
+    if((x<0+longueur)||(x>16-longueur)||(y>16-largeur)||(y<0+largeur))
     {
         std::cout<<"erreur de placement"<<std::endl;
     }
@@ -22,9 +24,10 @@ Bateau::Bateau(int x,int y)
     {
         sauvegarde_degat[i]=true;   //true signifie qu'il est en vie
     }
+    //cout<<"constructeur pour Bateau"<<endl;
 }
 
-Bateau::~Bateau(){}
+Bateau::~Bateau(){/*cout<<"destructeur pour Bateau"<<endl;*/}
 
 bool Bateau::get_vie() const{return en_vie;}
 
@@ -51,6 +54,31 @@ void Bateau::touche(const Attaque &atq)//modif correctement
 }
 
 
+bool Bateau::mauvais_placement(const Terrain &ter, int x, int y)
+{
+    bool local = false;
+    
+    if(((x<0+longueur)||(x>16-longueur)||(y>16-largeur)||(y<0+largeur)))
+    {
+        return local = true;
+    }
+    for(int i = get_pos_x();i<get_largeur()+get_pos_x();i++)
+    {
+        for(int j = get_pos_y();j<get_longueur()-get_pos_y();j--)
+        {
+            if(ter.get_case(i,j)==1) //1 correspond a occupe
+            {
+                return local = true;
+            }
+        }
+    }
+    return local;
+
+}
+
+
+
+
 
 bool Bateau::est_en_vie() 
 {
@@ -71,4 +99,22 @@ bool Bateau::est_en_vie()
     {
         return false;
     }
+}
+
+void Bateau::test_regression()
+{
+    Bateau test1_bateau(5,6);
+    assert(test1_bateau.est_en_vie()==1);
+    assert(test1_bateau.get_longueur()==2);
+    assert(test1_bateau.get_largeur()==1);
+    assert(test1_bateau.get_pos_x()==5);
+    assert(test1_bateau.get_pos_y()==6);
+
+    Bateau test2_bateau(14,2);
+    assert(test2_bateau.est_en_vie()==1);
+    assert(test2_bateau.get_longueur()==2);
+    assert(test2_bateau.get_largeur()==1);
+    assert(test2_bateau.get_pos_x()==14);
+    assert(test2_bateau.get_pos_y()==2);
+    cout<<"fin du test de regression pour bateau passe correctement"<<endl;
 }

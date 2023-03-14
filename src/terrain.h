@@ -15,8 +15,8 @@ public:
     ~Terrain();
 
     void test_regression();
-    bool attaquable(int x, int y) const { return Tableau2D[x][y]!=TIRER; }
-
+    bool attaquable_terrain(int x, int y) const { return Tableau2D[x][y]!=TIRER; }
+    CaseEtat get_case(int x, int y)const {return Tableau2D[x][y];}
 
 private:
     CaseEtat **Tableau2D;
