@@ -17,12 +17,13 @@ public:
     void test_regression();
     bool attaquable_terrain(int x, int y) const { return Tableau2D[x][y]!=TIRER; }
     CaseEtat get_case(int x, int y)const {return Tableau2D[x][y];}
+    void modif_case_bateau (const Bateau &bat);
+    void modif_case_attaque (const Attaque &att);
 
 private:
     CaseEtat **Tableau2D;
     unsigned int taille_terrain;
-    void modif_case_bateau (const Bateau &bat);
-    void modif_case_attaque (const Attaque &att);
+    
 
 };
 

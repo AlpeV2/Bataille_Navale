@@ -26,6 +26,12 @@ int Attaque::get_coord_y()const {
     return coord[1];
 }
 
+void Attaque:: set_attaque(int x,int y)
+{
+    coord[0]=x;
+    coord[1]=y;
+}
+
 void Attaque::test_regression(){
     Terrain test_terrain;
     Attaque test_attaque(4,8);

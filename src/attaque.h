@@ -15,6 +15,7 @@ public:
     void test_regression();
     void attaquable(const Terrain& ter);
 
+    void set_attaque(int x, int y);
     //accesseur
     int get_coord_x()const;
     int get_coord_y()const;
