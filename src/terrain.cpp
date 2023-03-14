@@ -32,13 +32,15 @@ Terrain::~Terrain(){
 
 
  void Terrain::modif_case_bateau (const Bateau &bat) {
-    for (int i = 0; i<bat.get_longueur(); i++)
-        Tableau2D[bat.get_pos_x()][bat.get_pos_y()-i] = OCCUPE;
+    for(int i = bat.get_pos_x();i<bat.get_largeur()+bat.get_pos_x();i++)
+    {
+        for(int j = bat.get_pos_y();j>bat.get_pos_y()-bat.get_longueur();j--)
+        {
+            Tableau2D[i][j]=OCCUPE;
+        }
+    }
 
-    for (int i = 0; i<bat.get_largeur(); i++)
-        Tableau2D[bat.get_pos_x()+i][bat.get_pos_y()] = OCCUPE;
 }
-
 void Terrain::modif_case_attaque (const Attaque &att){
     Tableau2D[att.get_coord_x()][att.get_coord_y()] = TIRER;
 }
@@ -47,6 +49,7 @@ void Terrain::test_regression()
 {
     Terrain test_terrain; 
     Bateau test_bateau(4,5);
+    Bateau test_bateau1(6,5);
     
     for(unsigned int i= 0 ;i<test_terrain.taille_terrain;i++)
     {
@@ -58,6 +61,16 @@ void Terrain::test_regression()
     test_terrain.modif_case_bateau(test_bateau);
     assert((test_terrain.Tableau2D[4][5]==OCCUPE)&&(test_terrain.Tableau2D[4][4]==OCCUPE));
 
+    test_terrain.modif_case_bateau(test_bateau1);
+    assert((test_terrain.Tableau2D[6][5]==OCCUPE)&&(test_terrain.Tableau2D[6][4]==OCCUPE)&&(test_terrain.Tableau2D[6][7]==VIDE));;
+  
+  for(unsigned int i= 0 ;i<test_terrain.taille_terrain;i++)
+    {
+        for (unsigned int j= 0 ;j<test_terrain.taille_terrain;j++)
+        {
+            cout<<(test_terrain.Tableau2D[i][j]);
+        }
+    }
     
 
     for(unsigned int i=0;i<test_terrain.taille_terrain;i++)

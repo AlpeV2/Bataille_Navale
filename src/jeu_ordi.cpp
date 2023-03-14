@@ -7,12 +7,13 @@ Jeu_ordi::Jeu_ordi(){
     y = 0;
     nombre_bateau = 6;
     ship.resize(nombre_bateau);
-    for (long unsigned int i=0;i<ship.size();i++){
+    for (int i=0;i<nombre_bateau;i++){
         do{
             rand_x_y();
         }
         while(ship[i].mauvais_placement(map,x,y));
         ship.push_back(Bateau(x,y));
+        map.modif_case_bateau(ship[i]);
     }
 }
 

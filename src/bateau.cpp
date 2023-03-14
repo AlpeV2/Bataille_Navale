@@ -57,6 +57,15 @@ int Bateau::get_pos_x()const{return position[0]; }
 int Bateau::get_pos_y()const{return position[1]; }
 
 
+void Bateau::set_coord(int x, int y)
+{
+    position[0]=x;
+    position[1]=y;
+}
+
+
+
+
 void Bateau::touche(const Attaque &atq)//modif correctement 
 {
     if((atq.coord[0]==get_pos_x())&&(atq.coord[1]==get_pos_y()))
@@ -83,11 +92,13 @@ bool Bateau::mauvais_placement(const Terrain &ter, int x, int y)
     }
     for(int i = get_pos_x();i<get_largeur()+get_pos_x();i++)
     {
-        for(int j = get_pos_y();j<get_longueur()-get_pos_y();j--)
+        for(int j = get_pos_y();j>get_pos_y()-get_longueur();j--)
         {
             if(ter.get_case(i,j)==Terrain::OCCUPE) //1 correspond a occupe
             {
+                //cout<<"condition"<<endl;
                 return local = true;
+
             }
         }
     }
@@ -141,5 +152,10 @@ void Bateau::test_regression()
     assert(test3_bateau.mauvais_placement(test_terrain,17,4)==true);
     Bateau test4_bateau;
     assert(test4_bateau.mauvais_placement(test_terrain,4,17)==true);
+    Bateau test5_bateau(7,8);
+    Bateau test6_bateau(7,7);
+    test_terrain.modif_case_bateau(test5_bateau);
+    assert((test_terrain.get_case(7,8)==Terrain::OCCUPE)&&(test_terrain.get_case(7,7)==Terrain::OCCUPE));
+    assert((test6_bateau.mauvais_placement(test_terrain,7,7))==true); 
     cout<<"fin du test de regression pour bateau passe correctement"<<endl;
 }
