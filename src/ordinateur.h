@@ -4,18 +4,15 @@
  
 #include "attaque.h"
 
-class ordinateur {
+class Ordinateur {
 
     public:
-
-
-    private:
-
     int aleatoire_x;
     int aleatoire_y;
 
-    Attaque tirer(int aleatoire_x, int aleatoire_y);
-
+    void tir();
+    void afficher_tir_val();
+    
 };
 
 #endif 
