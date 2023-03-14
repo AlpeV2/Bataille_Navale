@@ -5,6 +5,24 @@
 
 using namespace std;
 
+Bateau::Bateau()
+{
+    en_vie=true;
+    largeur=1;
+    longueur=2;
+    sauvegarde_degat.resize(largeur*longueur);
+        position[0]=2;
+        position[1]=1;
+    for(long unsigned int i = 0;i<sauvegarde_degat.size();i++)
+    {
+        sauvegarde_degat[i]=true;   //true signifie qu'il est en vie
+    }
+    //cout<<"constructeur pour Bateau"<<endl;
+}
+
+
+
+
 Bateau::Bateau(int x,int y)
 {
     en_vie=true;
@@ -13,7 +31,8 @@ Bateau::Bateau(int x,int y)
     sauvegarde_degat.resize(largeur*longueur);
     if((x<0+longueur)||(x>16-longueur)||(y>16-largeur)||(y<0+largeur))
     {
-        std::cout<<"erreur de placement"<<std::endl;
+        //std::cout<<"erreur de placement"<<std::endl;
+
     }
     else
     {
@@ -66,7 +85,7 @@ bool Bateau::mauvais_placement(const Terrain &ter, int x, int y)
     {
         for(int j = get_pos_y();j<get_longueur()-get_pos_y();j--)
         {
-            if(ter.get_case(i,j)==1) //1 correspond a occupe
+            if(ter.get_case(i,j)==Terrain::OCCUPE) //1 correspond a occupe
             {
                 return local = true;
             }
@@ -116,5 +135,11 @@ void Bateau::test_regression()
     assert(test2_bateau.get_largeur()==1);
     assert(test2_bateau.get_pos_x()==14);
     assert(test2_bateau.get_pos_y()==2);
+
+    Terrain test_terrain;
+    Bateau test3_bateau;
+    assert(test3_bateau.mauvais_placement(test_terrain,17,4)==true);
+    Bateau test4_bateau;
+    assert(test4_bateau.mauvais_placement(test_terrain,4,17)==true);
     cout<<"fin du test de regression pour bateau passe correctement"<<endl;
 }

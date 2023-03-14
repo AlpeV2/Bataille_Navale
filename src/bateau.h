@@ -9,7 +9,8 @@ class Bateau {
 
     public: 
 
-    Bateau(int x=0,int y=0);
+    Bateau();
+    Bateau(int x,int y);
     ~Bateau();
 
     void test_regression();

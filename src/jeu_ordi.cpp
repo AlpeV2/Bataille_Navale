@@ -3,6 +3,8 @@
 
 
 Jeu_ordi::Jeu_ordi(){
+    x = 0;
+    y = 0;
     nombre_bateau = 6;
     ship.resize(nombre_bateau);
     for (long unsigned int i=0;i<ship.size();i++){

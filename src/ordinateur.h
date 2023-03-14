@@ -10,6 +10,7 @@ class Ordinateur {
     int aleatoire_x;
     int aleatoire_y;
 
+    Ordinateur(){aleatoire_x =0, aleatoire_y = 0;};
     void tir();
     void afficher_tir_val();
     
