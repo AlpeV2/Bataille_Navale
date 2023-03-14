@@ -35,7 +35,7 @@ int Bateau::get_pos_x()const{return position[0]; }
 int Bateau::get_pos_y()const{return position[1]; }
 
 
-void Bateau::touche(const Attaque &atq)
+void Bateau::touche(const Attaque &atq)//modif correctement 
 {
     if((atq.coord[0]==get_pos_x())&&(atq.coord[1]==get_pos_y()))
     {

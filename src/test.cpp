@@ -13,7 +13,9 @@ int main (void)
     cout << "début du main " << endl;
     Bateau(5,5);
     Attaque(5,5);
-    Terrain();
+    Terrain t;
+    t.test_regression();
+
     
     return 0;
 }

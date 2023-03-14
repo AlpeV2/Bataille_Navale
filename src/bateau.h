@@ -7,13 +7,12 @@ class Bateau {
 
     public: 
 
-    Bateau(int x,int y);
+    Bateau(int x=0,int y=0);
     ~Bateau();
 
     bool est_en_vie();
-
     void touche(const Attaque &a); 
-
+    
     bool get_vie()const;
     int get_largeur()const;
     int get_longueur()const;
@@ -25,9 +24,8 @@ class Bateau {
         bool en_vie;
         int largeur;
         int longueur;
-        //int taille_tableau_sauvegarde;
-        int position[2]; // = new int [2];
-        std::vector<bool> sauvegarde_degat; //[taille_tableau_sauvegarde];
+        int position[2]; 
+        std::vector<bool> sauvegarde_degat;
         //std::vector< vector<bool> > sauvegarde_degat; //[taille_tableau_sauvegarde];
 };
 

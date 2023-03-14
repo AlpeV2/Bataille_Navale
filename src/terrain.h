@@ -14,6 +14,7 @@ public:
     Terrain();
     ~Terrain();
 
+    void test_regression();
     bool attaquable(int x, int y) const { return Tableau2D[x][y]!=TIRER; }
 
 
