@@ -1,7 +1,7 @@
 #include <iostream>
 #include <cstdlib>
 #include "ordinateur.h"
-#include "tour.h"
+
 
 
 Attaque ordinateur::tirer(int aleatoire_x, int aleatoire_y)

@@ -1,8 +1,7 @@
 #ifndef _TERRAIN_H
 #define _TERRAIN_H
 
-#include "bateau.h"
-
+class Bateau;
 class Attaque;
 
 

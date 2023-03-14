@@ -1,5 +1,6 @@
 #ifndef _BATEAU_H
 #define _BATEAU_H
+#include "attaque.h"
 
 class Bateau {
 
@@ -10,7 +11,7 @@ class Bateau {
 
     bool est_en_vie();
 
-    //void touche(const Attaque &a); 
+    void touche(const Attaque &atq); 
 
     bool get_vie()const;
     int get_largeur()const;

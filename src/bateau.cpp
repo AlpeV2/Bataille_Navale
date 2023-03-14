@@ -7,7 +7,7 @@ Bateau::Bateau(int x,int y)
     largeur=1;
     longueur=2;
     taille_tableau_sauvegarde = largeur * longueur;
-    if((x<0)||(x>15)||(y>15)||(y<2))
+    if((x<0)||(x>16-longueur)||(y>16-largeur)||(y<0))
     {
         std::cout<<"erreur de placement"<<std::endl;
     }
@@ -36,12 +36,40 @@ int Bateau::get_pos_x()const{return position[0]; }
 int Bateau::get_pos_y()const{return position[1]; }
 
 
-//void Bateau::touche(const Attaque &atq)
-//{}
-
-
-
-/*bool Bateau::est_en_vie() 
+void Bateau::touche(const Attaque &atq)
 {
+    if((atq.coord[0]==get_pos_x())&&(atq.coord[1]==get_pos_y()))
+    {
+        for(int i = 0;i<taille_tableau_sauvegarde;i++)
+        {
+            if(sauvegarde_degat[i]==true) 
+            { 
+                sauvegarde_degat[i]=false;
+                break;
+            }
+        }
+    }
+}
 
-}*/
+
+
+bool Bateau::est_en_vie() 
+{
+    int compteur_vie = taille_tableau_sauvegarde;
+    for (int i=0; i<taille_tableau_sauvegarde;i++)
+    {
+        if (sauvegarde_degat[i]== false)
+        {
+            compteur_vie = compteur_vie - 1;
+
+        }
+    }
+    if (compteur_vie !=0)
+    {
+        return true;
+    } 
+    else 
+    {
+        return false;
+    }
+}

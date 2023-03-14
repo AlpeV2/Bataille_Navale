@@ -1,4 +1,5 @@
 #include "terrain.h"
+#include  "bateau.h"
 #include "attaque.h"
 #include <iostream>
 
@@ -11,7 +12,7 @@ Terrain::Terrain()
     for (unsigned int i=0 ; i<taille_terrain ; i++)
     {
         for (unsigned int j=0 ; j<taille_terrain ; j++){
-            cout << "essaye de remplir : " << i << j << endl;
+            //cout << "essaye de remplir : " << i << j << endl;
             Tableau2D[i][j] = VIDE;
         }
     }
