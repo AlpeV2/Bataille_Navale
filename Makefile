@@ -1,4 +1,4 @@
-all: bin/test obj/terrain.o obj/bateau.o obj/attaque.o obj/ordinateur.o obj/jeu_ordi.o
+all: bin/test obj/terrain.o obj/bateau.o obj/attaque.o obj/ordinateur.o obj/jeu_ordi.o obj/jeu_humain.o
 
 
 bin/test : obj/test.o obj/ordinateur.o obj/attaque.o obj/bateau.o obj/terrain.o
@@ -22,5 +22,8 @@ obj/terrain.o : src/terrain.h src/terrain.h src/bateau.h src/attaque.h
 obj/jeu_ordi.o : src/jeu_ordi.h src/jeu_ordi.cpp src/bateau.h src/terrain.h
 	g++ -g -c -Wall src/jeu_ordi.cpp -o obj/jeu_ordi.o
 	
+obj/jeu_humain.o : src/jeu_humain.h src/jeu_humain.cpp src/bateau.h src/terrain.h
+	g++ -g -c -Wall src/jeu_humain.cpp -o obj/jeu_humain.o
+
 clean :
 	rm obj/*.o bin/* src/*.gch
