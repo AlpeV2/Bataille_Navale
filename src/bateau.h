@@ -1,5 +1,6 @@
 #ifndef _BATEAU_H
 #define _BATEAU_H
+#include <vector>
 #include "attaque.h"
 
 class Bateau {
@@ -11,7 +12,7 @@ class Bateau {
 
     bool est_en_vie();
 
-    void touche(const Attaque &atq); 
+    void touche(const Attaque &a); 
 
     bool get_vie()const;
     int get_largeur()const;
@@ -24,9 +25,10 @@ class Bateau {
         bool en_vie;
         int largeur;
         int longueur;
-        int taille_tableau_sauvegarde;
-        int *position = new int [2];
-        bool *sauvegarde_degat = new bool[taille_tableau_sauvegarde];
+        //int taille_tableau_sauvegarde;
+        int position[2]; // = new int [2];
+        std::vector<bool> sauvegarde_degat; //[taille_tableau_sauvegarde];
+        //std::vector< vector<bool> > sauvegarde_degat; //[taille_tableau_sauvegarde];
 };
 
 #endif 

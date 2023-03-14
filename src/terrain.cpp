@@ -1,14 +1,16 @@
 #include "terrain.h"
-#include  "bateau.h"
 #include "attaque.h"
+#include "bateau.h"
 #include <iostream>
 
 using namespace std ;
 
 Terrain::Terrain()
 {
+    taille_terrain = 16;
+    Tableau2D = new CaseEtat* [taille_terrain];
     for(unsigned int i=0;i<taille_terrain;i++)
-        Tableau2D[i] = new CaseEtat [16];
+        Tableau2D[i] = new CaseEtat [taille_terrain];
     for (unsigned int i=0 ; i<taille_terrain ; i++)
     {
         for (unsigned int j=0 ; j<taille_terrain ; j++){
@@ -23,7 +25,7 @@ Terrain::~Terrain(){
         delete [] Tableau2D[i];
     delete [] Tableau2D;
 
-    cout << "appel destru" << endl;
+    //cout << "appel destru" << endl;
 }
 
 

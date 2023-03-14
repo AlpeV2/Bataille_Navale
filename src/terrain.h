@@ -1,6 +1,7 @@
 #ifndef _TERRAIN_H
 #define _TERRAIN_H
 
+
 class Bateau;
 class Attaque;
 
@@ -17,8 +18,8 @@ public:
 
 
 private:
-    CaseEtat **Tableau2D = new CaseEtat* [16];
-    unsigned int taille_terrain = 16;
+    CaseEtat **Tableau2D;
+    unsigned int taille_terrain;
     void modif_case_bateau (const Bateau &bat);
     void modif_case_attaque (const Attaque &att);
 

@@ -6,7 +6,7 @@ class Attaque {
 
 public:
 
-    int *coord = new int [2];
+    int coord[2];
     bool tir_pret;
 
     Attaque(int coordx, int coordy);

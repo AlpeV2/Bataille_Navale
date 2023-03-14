@@ -1,12 +1,14 @@
 #include<iostream>
 #include"bateau.h"
 
+using namespace std;
+
 Bateau::Bateau(int x,int y)
 {
     en_vie=true;
     largeur=1;
     longueur=2;
-    taille_tableau_sauvegarde = largeur * longueur;
+    sauvegarde_degat.resize(largeur*longueur);
     if((x<0)||(x>16-longueur)||(y>16-largeur)||(y<0))
     {
         std::cout<<"erreur de placement"<<std::endl;
@@ -16,16 +18,13 @@ Bateau::Bateau(int x,int y)
         position[0]=x;
         position[1]=y;
     }
-    for(int i = 0;i<taille_tableau_sauvegarde;i++)
+    for(long unsigned int i = 0;i<sauvegarde_degat.size();i++)
     {
         sauvegarde_degat[i]=true;   //true signifie qu'il est en vie
     }
 }
 
-Bateau::~Bateau(){
-    delete [] position;
-    delete [] sauvegarde_degat;
-}
+Bateau::~Bateau(){}
 
 bool Bateau::get_vie() const{return en_vie;}
 
@@ -40,7 +39,7 @@ void Bateau::touche(const Attaque &atq)
 {
     if((atq.coord[0]==get_pos_x())&&(atq.coord[1]==get_pos_y()))
     {
-        for(int i = 0;i<taille_tableau_sauvegarde;i++)
+        for(long unsigned int i = 0;i<sauvegarde_degat.size();i++)
         {
             if(sauvegarde_degat[i]==true) 
             { 
@@ -55,8 +54,8 @@ void Bateau::touche(const Attaque &atq)
 
 bool Bateau::est_en_vie() 
 {
-    int compteur_vie = taille_tableau_sauvegarde;
-    for (int i=0; i<taille_tableau_sauvegarde;i++)
+    int compteur_vie = sauvegarde_degat.size();
+    for (long unsigned int i=0; i<sauvegarde_degat.size();i++)
     {
         if (sauvegarde_degat[i]== false)
         {

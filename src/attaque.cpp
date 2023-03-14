@@ -7,7 +7,6 @@ Attaque::Attaque(int coordx, int coordy) {
 }
 
 Attaque::~Attaque(){
-    delete [] coord;
 }
 void Attaque::attaquable(const Terrain& ter) {
     if(ter.attaquable(coord[0],coord[1]))

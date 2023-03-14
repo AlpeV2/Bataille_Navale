@@ -2,8 +2,6 @@
 #include <cstdlib>
 #include "ordinateur.h"
 
-
-
 Attaque ordinateur::tirer(int aleatoire_x, int aleatoire_y)
 
 
