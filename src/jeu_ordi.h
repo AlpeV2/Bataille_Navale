@@ -5,24 +5,28 @@
 #include "terrain.h"
 #include "bateau.h"
 
+class Attaque;
+
 class Jeu_ordi{
 
 private :
-    ordinateur ordi;
+    Ordinateur ordi;
     Terrain map;
     int x;
     int y;
     std::vector<Bateau> ship;
+    int nombre_bateau;
     bool pret;
     bool fin_tour;
     bool fin_jeu;
 
 public :
-    jeu_ordi();
-    ~jeu_ordi();
+    Jeu_ordi();
+    ~Jeu_ordi();
     void perdu();
     void tour_fini(const Attaque &atq);
-    void bateau_alea();
+    void rand_x_y();
+    Attaque attaquer();
 };
 
 
