@@ -27,6 +27,7 @@ public :
     void tour_fini(const Attaque &atq);
     void rand_x_y();
     Attaque attaquer();
+    bool mauvais_placement(const Bateau& B,int i);
 };
 
 

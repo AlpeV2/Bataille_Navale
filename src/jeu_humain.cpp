@@ -24,21 +24,19 @@ Jeu_humain::Jeu_humain(){
             cout << "entrer coordonnee y du bateau " << i << endl;
             cin >> y;
             B.set_coord(x,y);
-            cout<<B.get_pos_x()<<B.get_pos_y()<<endl;
+            cout<< "x: " << B.get_pos_x()<<"y: " << B.get_pos_y()<<endl;
         }
-        while(B.mauvais_placement(map,x,y));
+        while(mauvais_placement(B));
+        map.modif_case_bateau(B);
         ship.push_back(B);
-        map.modif_case_bateau(ship[i]);
-
-         
     }
-    for(unsigned int i= 0 ;i<map.get_taille_terrain();i++)
-    {
+   for(unsigned int i= 0 ;i<map.get_taille_terrain();i++)
+        {
         for (unsigned int j= 0 ;j<map.get_taille_terrain();j++)
         {
-            cout<<i<<" "<<j<<" = "<<(map.get_case(i,j)==Terrain::VIDE)<<endl;
+            cout<<i<<" "<<j<<" = "<<(map.get_case(i,j))<<endl;
         }
-    }
+      }
 }
 
 Jeu_humain::~Jeu_humain(){}
@@ -68,4 +66,35 @@ Attaque Jeu_humain::attaquer(){
     }
     while(a.tir_pret == false);
     return a;
+}
+
+bool Jeu_humain::mauvais_placement(const Bateau& B)
+{
+    bool local = false;
+
+    if(((B.get_pos_x()<0+B.get_longueur())||(B.get_pos_x()>16-B.get_longueur())||(B.get_pos_y()>16-B.get_largeur())||(B.get_pos_y()<0+B.get_largeur()))){
+        cout << "Bateau hors du terrain" << endl;
+        return local = true;
+    }
+    
+    cout << "bateau sur autre : " << (map.get_case(B.get_pos_x(),B.get_pos_y())==Terrain::OCCUPE) << endl;
+    if(map.get_case(B.get_pos_x(),B.get_pos_y())==Terrain::OCCUPE)
+    {
+        cout<<"Bateau sur un autre"<<endl;
+        return local = true;
+    }
+
+    for(int i = B.get_pos_x();i<B.get_largeur()+B.get_pos_x();i++)
+    {
+        for(int j = B.get_pos_y();j>B.get_pos_y()-B.get_longueur();j--)
+        {
+           if(map.get_case(i,j)==Terrain::OCCUPE)
+            {
+                cout<<"Bateau sur un autre"<<endl;
+                return local = true;
+            }
+        }
+    }
+
+    return local;
 }

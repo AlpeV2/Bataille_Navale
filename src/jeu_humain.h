@@ -25,6 +25,7 @@ public :
     void perdu();
     void tour_fini(const Attaque &atq);
     Attaque attaquer();
+    bool mauvais_placement(const Bateau& B);
 };
 
 

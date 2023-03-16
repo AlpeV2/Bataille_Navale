@@ -16,10 +16,7 @@ class Bateau {
     void test_regression();
     bool est_en_vie();
     void touche(const Attaque &a);
-    bool mauvais_placement(const Terrain &ter, int x, int y);
     void set_coord(int x, int y);
-
-    
     bool get_vie()const;
     int get_largeur()const;
     int get_longueur()const;

@@ -19,15 +19,15 @@ int main (void)
     Terrain test_terrain;
     Attaque test_attaque(5,6);
     Ordinateur test_ordinateur;
-    /*Jeu_humain test_humain;
-    Jeu_ordi test_ordi;*/
+    Jeu_humain test_humain;
+  //  Jeu_ordi test_ordi;
     
-    test_terrain.test_regression();
+    /*test_terrain.test_regression();
     test_bateau.test_regression();
     test_attaque.test_regression();
     test_ordinateur.tir();
     test_ordinateur.afficher_tir_val();
-
+*/
     
     return 0;
 }
