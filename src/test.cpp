@@ -20,6 +20,8 @@ int main (void)
     Attaque test_attaque(5,6);
     Ordinateur test_ordinateur;
     Jeu_humain test_humain;
+    test_humain.affiche_vector();
+  // test_humain.test_regression();
   //  Jeu_ordi test_ordi;
     
     /*test_terrain.test_regression();

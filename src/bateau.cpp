@@ -11,8 +11,8 @@ Bateau::Bateau()
     largeur=1;
     longueur=2;
     sauvegarde_degat.resize(largeur*longueur);
-        position[0]=2;
-        position[1]=1;
+    position[0]=0;
+    position[1]=1;
     for(long unsigned int i = 0;i<sauvegarde_degat.size();i++)
     {
         sauvegarde_degat[i]=true;   //true signifie qu'il est en vie
@@ -46,7 +46,12 @@ Bateau::Bateau(int x,int y)
     //cout<<"constructeur pour Bateau"<<endl;
 }
 
-Bateau::~Bateau(){/*cout<<"destructeur pour Bateau"<<endl;*/}
+Bateau::~Bateau()
+{
+    
+}
+
+
 
 bool Bateau::get_vie() const{return en_vie;}
 

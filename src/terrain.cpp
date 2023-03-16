@@ -45,6 +45,21 @@ void Terrain::modif_case_attaque (const Attaque &att){
     Tableau2D[att.get_coord_x()][att.get_coord_y()] = TIRER;
 }
 
+void Terrain::affichage_terrain()
+{
+    for(unsigned int i= 0 ;i<taille_terrain;i++)
+        {
+        for (unsigned int j= 0 ;j<taille_terrain;j++)
+        {
+            cout<<Tableau2D[j][i]<<" ";
+        }
+        cout<<endl;
+      }
+}
+
+
+
+
 void Terrain::test_regression()
 {
     Terrain test_terrain; 

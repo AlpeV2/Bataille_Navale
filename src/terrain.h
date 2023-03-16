@@ -20,6 +20,7 @@ public:
     CaseEtat get_case(int x, int y)const {return Tableau2D[x][y];}
     void modif_case_bateau (const Bateau &bat);
     void modif_case_attaque (const Attaque &att);
+    void affichage_terrain();
 
 private:
     CaseEtat **Tableau2D;

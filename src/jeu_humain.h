@@ -16,6 +16,7 @@ private :
     std::vector<Bateau> ship;
     int nombre_bateau;
     bool pret;
+    bool peut_positionner;
     bool fin_tour;
     bool fin_jeu;
 
@@ -26,6 +27,10 @@ public :
     void tour_fini(const Attaque &atq);
     Attaque attaquer();
     bool mauvais_placement(const Bateau& B);
+    void test_regression();
+    void affiche_vector()const;
+
+    
 };
 
 

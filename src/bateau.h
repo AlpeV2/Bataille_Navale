@@ -23,12 +23,13 @@ class Bateau {
     int get_pos_x()const;
     int get_pos_y()const;
     
+    
 
     private: 
         bool en_vie;
         int largeur;
         int longueur;
-        int position[2]; 
+        int position[2];
         std::vector<bool> sauvegarde_degat;
         //std::vector< vector<bool> > sauvegarde_degat; //[taille_tableau_sauvegarde];
 };
