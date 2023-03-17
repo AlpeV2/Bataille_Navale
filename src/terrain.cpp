@@ -6,6 +6,7 @@
 
 using namespace std ;
 
+//Constructeur par defaut de la classe Terrain
 Terrain::Terrain()
 {
     taille_terrain = 16;
@@ -15,13 +16,12 @@ Terrain::Terrain()
     for (unsigned int i=0 ; i<taille_terrain ; i++)
     {
         for (unsigned int j=0 ; j<taille_terrain ; j++){
-            //cout << "essaye de remplir : " << i << j << endl;
             Tableau2D[i][j] = VIDE;
         }
     }
-    //cout<<"constructeur terrain"<<endl;
 }
 
+//Destructeur de la classe Terrain
 Terrain::~Terrain(){
     for(unsigned int i=0;i<taille_terrain;i++)
         delete [] Tableau2D[i];
@@ -30,21 +30,23 @@ Terrain::~Terrain(){
     //cout<<"destructeur terrain"<<endl;
 }
 
-
- void Terrain::modif_case_bateau (const Bateau &bat) {
-    for(int i = bat.get_pos_x();i<bat.get_largeur()+bat.get_pos_x();i++)
+//Permet de modifier la case du terrain en plaçant un bateau
+void Terrain::modif_case_bateau (const Bateau &bat) {
+    for(unsigned int i = bat.get_pos_x();i<bat.get_largeur()+bat.get_pos_x();i++)
     {
-        for(int j = bat.get_pos_y();j>bat.get_pos_y()-bat.get_longueur();j--)
+        for(unsigned int j = bat.get_pos_y();j>bat.get_pos_y()-bat.get_longueur();j--)
         {
             Tableau2D[i][j]=OCCUPE;
         }
     }
 
 }
+//Permet de modifier la case du terrain en plaçant un tir
 void Terrain::modif_case_attaque (const Attaque &att){
     Tableau2D[att.get_coord_x()][att.get_coord_y()] = TIRER;
 }
 
+//Permet d'afficher le terrain
 void Terrain::affichage_terrain()
 {
     for(unsigned int i= 0 ;i<taille_terrain;i++)
@@ -62,43 +64,36 @@ void Terrain::affichage_terrain()
 
 void Terrain::test_regression()
 {
-    Terrain test_terrain; 
+    Terrain test_terrain;       //Declaration d'un terrain test, de 2 bateaux test et d'une attaque, permettant de verifier les differentes focntionnalites
     Bateau test_bateau(4,5);
     Bateau test_bateau1(6,5);
+    Attaque test_attaque(1,2);
     
-    for(unsigned int i= 0 ;i<test_terrain.taille_terrain;i++)
+    for(unsigned int i= 0 ;i<test_terrain.taille_terrain;i++) //On verifie si le terrain est bien initailisé en case VIDE
     {
         for (unsigned int j= 0 ;j<test_terrain.taille_terrain;j++)
         {
             assert(test_terrain.Tableau2D[i][j]==VIDE);
         }
     }
-    test_terrain.modif_case_bateau(test_bateau);
+
+    test_terrain.modif_case_bateau(test_bateau); //On verifie si la case a bien été modifie en OCCUPE pour le bateau (et aux bonnes coordonnees)
     assert((test_terrain.Tableau2D[4][5]==OCCUPE)&&(test_terrain.Tableau2D[4][4]==OCCUPE));
 
     test_terrain.modif_case_bateau(test_bateau1);
     assert((test_terrain.Tableau2D[6][5]==OCCUPE)&&(test_terrain.Tableau2D[6][4]==OCCUPE)&&(test_terrain.Tableau2D[6][7]==VIDE));;
   
-  for(unsigned int i= 0 ;i<test_terrain.taille_terrain;i++)
-    {
-        for (unsigned int j= 0 ;j<test_terrain.taille_terrain;j++)
-        {
-            cout<<(test_terrain.Tableau2D[i][j]);
-        }
-    }
-    
-
-    for(unsigned int i=0;i<test_terrain.taille_terrain;i++)
+    for(unsigned int i=0;i<test_terrain.taille_terrain;i++) //On verife si le terrain est bien attaquable
     {
         for(unsigned int j=0;j<test_terrain.taille_terrain;j++)
         {
-            //cout<<"coordonne "<< i<<" "<<j<<" "<<test_terrain.attaquable_terrain(i,j)<<endl;
-            assert((test_terrain.attaquable_terrain(i,j)== true));//||(test_terrain.attaquable_terrain(i,j)== true));
+            assert((test_terrain.attaquable_terrain(i,j)== true));
         }
     }
-    Attaque test_attaque(1,2);
-    test_terrain.modif_case_attaque(test_attaque);
+
+    test_terrain.modif_case_attaque(test_attaque); //On verifie si la case a bien été modifie en TIRER
     assert(test_terrain.Tableau2D[1][2]==TIRER);
+    
 
     cout<<"fin du test de regression pour terrain passe correctement"<<endl;
 }

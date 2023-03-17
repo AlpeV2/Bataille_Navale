@@ -6,20 +6,19 @@ class Attaque {
 
 public:
 
-    int coord[2];
-    bool tir_pret;
+    unsigned int coord[2];   //coordonnées pour l'attaque
+    bool tir_pret;  //booléen pour la confirmation du tir
 
-    Attaque(int coordx = 0, int coordy = 0);
+    Attaque(unsigned int coordx, unsigned int coordy);
     ~Attaque();
 
     void test_regression();
     void attaquable(const Terrain& ter);
-
-    void set_attaque(int x, int y);
-    //accesseur
-    int get_coord_x()const;
-    int get_coord_y()const;
-
+    void set_attaque(unsigned int x,unsigned int y);
+    
+    //accesseur pour les coordonnées
+    unsigned int get_coord_x()const;
+    unsigned int get_coord_y()const;
 
 };
 

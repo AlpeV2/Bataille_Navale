@@ -7,12 +7,13 @@
 class Ordinateur {
 
     public:
-    int aleatoire_x;
-    int aleatoire_y;
+    unsigned int aleatoire_x;        //valeur aléatoire de coordonnee x
+    unsigned int aleatoire_y;        //valeur aléatoire de coordonnee y
 
     Ordinateur(){aleatoire_x =0, aleatoire_y = 0;};
     void tir();
     void afficher_tir_val();
+    void test_regression();
     
 };
 

@@ -5,64 +5,45 @@
 
 using namespace std;
 
+//Constructeur par defaut du bateau
 Bateau::Bateau()
 {
-    en_vie=true;
-    largeur=1;
-    longueur=2;
-    sauvegarde_degat.resize(largeur*longueur);
-    position[0]=0;
-    position[1]=1;
-    for(long unsigned int i = 0;i<sauvegarde_degat.size();i++)
-    {
-        sauvegarde_degat[i]=true;   //true signifie qu'il est en vie
-    }
-    //cout<<"constructeur pour Bateau"<<endl;
+    en_vie=true;                                //bateau en vie
+    largeur=1;                                  //largeur du bateau 
+    longueur=2;                                 //longueur du bateau 
+    position[0]=0;                              //coordonnee par defaut en x 
+    position[1]=1;                              //coordonnee par defaut en y
+    nombre_vie_restant = largeur * longueur ;   //nombre de vie dépend de la taille du bateau
 }
 
 
 
-
-Bateau::Bateau(int x,int y)
+//Constructeur du bateau avec coordonnées
+Bateau::Bateau(unsigned int x,unsigned int y)
 {
-    en_vie=true;
-    largeur=1;
-    longueur=2;
-    sauvegarde_degat.resize(largeur*longueur);
-    if((x<0+longueur)||(x>16-longueur)||(y>16-largeur)||(y<0+largeur))
-    {
-        //std::cout<<"erreur de placement"<<std::endl;
-
-    }
-    else
-    {
-        position[0]=x;
-        position[1]=y;
-    }
-    for(long unsigned int i = 0;i<sauvegarde_degat.size();i++)
-    {
-        sauvegarde_degat[i]=true;   //true signifie qu'il est en vie
-    }
-    //cout<<"constructeur pour Bateau"<<endl;
+    en_vie=true;            //bateau en vie 
+    largeur=1;              //largeur du bateau
+    longueur=2;             //longueur du bateau
+    position[0]=x;          //coordonnee donnee par x            
+    position[1]=y;          // 
+    nombre_vie_restant = largeur * longueur ;
 }
 
-Bateau::~Bateau()
-{
-    
-}
+Bateau::~Bateau(){}
 
-
-
+//Permet de recuperer l'état de vie du bateau
 bool Bateau::get_vie() const{return en_vie;}
 
-int Bateau::get_largeur()const{return largeur;}
-int Bateau::get_longueur()const{return longueur;}
+//Permet de recuperer la longueur et la largeur du bateau
+unsigned int Bateau::get_largeur()const{return largeur;}
+unsigned int Bateau::get_longueur()const{return longueur;}
 
-int Bateau::get_pos_x()const{return position[0]; }
-int Bateau::get_pos_y()const{return position[1]; }
+//Permet de recuperer les coordonnées du bateau
+unsigned int Bateau::get_pos_x()const{return position[0]; }
+unsigned int Bateau::get_pos_y()const{return position[1]; }
 
-
-void Bateau::set_coord(int x, int y)
+//Pemet de modifier les coordonnées du bateau
+void Bateau::set_coord(unsigned int x,unsigned int y)
 {
     position[0]=x;
     position[1]=y;
@@ -70,38 +51,32 @@ void Bateau::set_coord(int x, int y)
 
 
 
-
-void Bateau::touche(const Attaque &atq)//modif correctement 
+// permet de savoir si le bateau est touché, et modifie son état de santé
+bool Bateau::touche(const Attaque &atq)
 {
-    if((atq.coord[0]==get_pos_x())&&(atq.coord[1]==get_pos_y()))
+   for(unsigned int i =get_pos_x();i<get_largeur()+get_pos_x();i++)
     {
-        for(long unsigned int i = 0;i<sauvegarde_degat.size();i++)
+        for(unsigned int j = get_pos_y();j>get_pos_y()-get_longueur();j--)
         {
-            if(sauvegarde_degat[i]==true) 
-            { 
-                sauvegarde_degat[i]=false;
-                break;
-            }
+           if((atq.get_coord_x()==i)&&(atq.get_coord_y()==j))
+           {
+                cout<<"bateau touche"<<endl;
+                nombre_vie_restant--;
+                return true;           
+           }
         }
     }
+    return false;
 }
 
+// permet de savoir si le bateau est toujours en vie 
 bool Bateau::est_en_vie() 
 {
-    int compteur_vie = sauvegarde_degat.size();
-    for (long unsigned int i=0; i<sauvegarde_degat.size();i++)
+    if(nombre_vie_restant!=0)
     {
-        if (sauvegarde_degat[i]== false)
-        {
-            compteur_vie = compteur_vie - 1;
-
-        }
+        return true; 
     }
-    if (compteur_vie !=0)
-    {
-        return true;
-    } 
-    else 
+    else
     {
         return false;
     }
@@ -109,9 +84,9 @@ bool Bateau::est_en_vie()
 
 void Bateau::test_regression()
 {
-    Bateau test1_bateau(5,6);
-    assert(test1_bateau.est_en_vie()==1);
-    assert(test1_bateau.get_longueur()==2);
+    Bateau test1_bateau(5,6);                       //Declaration de plusieurs bateau test, on verifie leurs coordonnées si elles correspondent
+    assert(test1_bateau.est_en_vie()==1);           // On verifie les positions et coordonnees
+    assert(test1_bateau.get_longueur()==2); 
     assert(test1_bateau.get_largeur()==1);
     assert(test1_bateau.get_pos_x()==5);
     assert(test1_bateau.get_pos_y()==6);
@@ -123,12 +98,34 @@ void Bateau::test_regression()
     assert(test2_bateau.get_pos_x()==14);
     assert(test2_bateau.get_pos_y()==2);
 
-    Terrain test_terrain;
+    Terrain test_terrain;                            // Declaration d'un terrain test et de 2 attaques pour tester les 2 fonctions     
+    Attaque test_atq(7,8);
+    Attaque test_atq2(7,7);
     Bateau test3_bateau;
     Bateau test4_bateau;
     Bateau test5_bateau(7,8);
     Bateau test6_bateau(7,7);
-    test_terrain.modif_case_bateau(test5_bateau);
+    test_terrain.modif_case_bateau(test5_bateau);   //On verifie si le terrain modifie correctement selon la position du bateau
     assert((test_terrain.get_case(7,8)==Terrain::OCCUPE)&&(test_terrain.get_case(7,7)==Terrain::OCCUPE)); 
+
+    test5_bateau.touche(test_atq);                  //On verifie si le bateau à reçu l'attaque, et on regarde s'il est toujours en vie
+    if(test5_bateau.est_en_vie())
+    {
+        cout<<"vie de bateau5_test = "<<test5_bateau.nombre_vie_restant<<endl;
+    }
+    else
+    {
+        cout<<"bateau5_test mort"<<endl;
+    }
+    test5_bateau.touche(test_atq2);
+    if(test5_bateau.est_en_vie())
+    {
+        cout<<"vie de bateau5_test = "<<test5_bateau.nombre_vie_restant<<endl;
+    }
+    else
+    {
+        cout<<"bateau5_test mort"<<endl;
+    }
+
     cout<<"fin du test de regression pour bateau passe correctement"<<endl;
 }

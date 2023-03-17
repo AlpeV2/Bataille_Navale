@@ -10,27 +10,34 @@ class Bateau {
     public: 
 
     Bateau();
-    Bateau(int x,int y);
+    Bateau(unsigned int x,unsigned int y);
     ~Bateau();
 
     void test_regression();
     bool est_en_vie();
-    void touche(const Attaque &a);
-    void set_coord(int x, int y);
+    bool touche(const Attaque &a);
+    
+    //Mutateur
+    void set_coord(unsigned int x,unsigned int y);
+    
+    //Accesseur
     bool get_vie()const;
-    int get_largeur()const;
-    int get_longueur()const;
-    int get_pos_x()const;
-    int get_pos_y()const;
+    unsigned int get_largeur()const;
+    unsigned int get_longueur()const;
+    unsigned int get_pos_x()const;
+    unsigned int get_pos_y()const;
     
     
 
     private: 
-        bool en_vie;
-        int largeur;
-        int longueur;
-        int position[2];
-        std::vector<bool> sauvegarde_degat;
+        bool en_vie;            //booléen permet de savoir si le bateau est en vie
+        int nombre_vie_restant; // nombre de vie pour le bateau
+        unsigned int largeur;            // largeur du bateau
+        unsigned int longueur;           // longueur du bateau
+        unsigned int position[2];        // coordonees du bateau (x,y)
+        
+        
+        //std::vector<bool> sauvegarde_degat; //tableau stockant les dégats avec des Booléen (abandonnés)
         //std::vector< vector<bool> > sauvegarde_degat; //[taille_tableau_sauvegarde];
 };
 
