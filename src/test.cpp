@@ -19,12 +19,11 @@ int main (void)
     Terrain test_terrain;
     Attaque test_attaque(5,6);
     Ordinateur test_ordinateur;
-    //Jeu_humain test_humain;
-    //test_humain.affiche_vector();
-    //test_humain.test_regression();
-    //Jeu_ordi test_ordi;
+    Jeu_humain test_humain;
+    Jeu_ordi test_ordi;
+    test_ordi.affiche_vector();
     
-int val_utilisateur;
+/*int val_utilisateur;
 cout<<"voulez faire le test de regressions de Terrain = 1, Pour bateau = 2, Pour Attaque = 3, Pour Ordinateur = 4, Pour les tous = 5, Pour quitter = 6"<<endl;
 cin>>val_utilisateur;    
     do{
@@ -34,6 +33,6 @@ cin>>val_utilisateur;
     if(val_utilisateur==4 || val_utilisateur==5){test_ordinateur.test_regression();}
     val_utilisateur=6;
     }while(val_utilisateur!=6);
-
+*/
     return 0;
 }

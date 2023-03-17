@@ -12,22 +12,21 @@ class Jeu_ordi{
 private :
     Ordinateur ordi;
     Terrain map;
-    int x;
-    int y;
+    unsigned int x;
+    unsigned int y;
     std::vector<Bateau> ship;
-    int nombre_bateau;
-    bool pret;
-    bool fin_tour;
-    bool fin_jeu;
+    unsigned int nombre_bateau;
+
 
 public :
     Jeu_ordi();
     ~Jeu_ordi();
-    void perdu();
-    void tour_fini(const Attaque &atq);
+    bool perdu();
+    bool tour_fini(const Attaque &atq);
     void rand_x_y();
     Attaque attaquer();
-    bool mauvais_placement(const Bateau& B,int i);
+    bool mauvais_placement(const Bateau& B);
+    void affiche_vector()const;
 };
 
 

@@ -5,46 +5,43 @@
 
 using namespace std;
 
-Jeu_humain::Jeu_humain(){
-    Terrain map;
+Jeu_humain::Jeu_humain()
+{
     nombre_bateau = 6;
-    //ship.resize(nombre_bateau);
-    cout<<" size avant boucle"<<ship.size()<<endl;
-    
     Bateau B;
-    for (int i=0;i<nombre_bateau;i++){
-        do{
-
+    for (unsigned int i=0;i<nombre_bateau;i++)
+    {
+        do
+        {
             cout << "entrer coordonnee x du bateau " << i << endl;
             cin >> x;
             cout << "entrer coordonnee y du bateau " << i << endl;
             cin >> y;
             B.set_coord(x,y);
-            cout<< "x: " << B.get_pos_x()<<" y: " << B.get_pos_y()<<endl;
         }
-        while(mauvais_placement(B)==true);
+        while(mauvais_placement(B));
         map.modif_case_bateau(B);
         ship.push_back(B);
-        cout<<" size pendant la boucle boucle"<<ship.size()<<endl;
     }
-    cout<<"size fin boucle"<<ship.size()<<endl;
-    map.affichage_terrain();
+    affiche_vector();
 }
 
 Jeu_humain::~Jeu_humain(){}
 
-void Jeu_humain::perdu(){
-    fin_jeu = true;
-    for(long unsigned int i = 0; i<ship.size(); i++){
+bool Jeu_humain::perdu()
+{
+    for(long unsigned int i = 0; i<ship.size(); i++)
+    {
         if (ship[i].est_en_vie() == 1){
-            fin_jeu = false;
+            return false;
         }
     } 
+    return true;
 }
 
-void Jeu_humain::tour_fini(const Attaque &atq){
-    if (atq.tir_pret == true)
-        fin_tour = true;
+bool Jeu_humain::tour_fini(const Attaque &atq)
+{
+    return (atq.tir_pret);
 }
 
 Attaque Jeu_humain::attaquer(){
@@ -62,52 +59,39 @@ Attaque Jeu_humain::attaquer(){
 
 bool Jeu_humain::mauvais_placement(const Bateau& B)
 {
-    bool local = false;
-
-    if(((B.get_pos_x()<0+B.get_longueur())||(B.get_pos_x()>16-B.get_longueur())||(B.get_pos_y()>16-B.get_largeur())||(B.get_pos_y()<0+B.get_largeur()))){
+    if(((B.get_pos_x()<0)
+    ||(B.get_pos_x()>map.get_taille_terrain()-B.get_largeur())
+    ||(B.get_pos_y()>map.get_taille_terrain()-1)
+    ||(B.get_pos_y()<B.get_longueur()-1)))
+    {
         cout << "Bateau hors du terrain" << endl;
-        
-        return local = true;
-    }
-    
-    cout << "bateau sur autre : " << (map.get_case(B.get_pos_x(),B.get_pos_y())==Terrain::OCCUPE) << endl;
-    if(map.get_case(B.get_pos_x(),B.get_pos_y())==Terrain::OCCUPE)
-    {
-        cout<<"Bateau sur un autre"<<endl;
-        return local = true;
+        return true;
     }
 
-    for(int i = B.get_pos_x();i<B.get_largeur()+B.get_pos_x();i++)
+    for(unsigned int i = B.get_pos_x();i<B.get_largeur()+B.get_pos_x();i++)
     {
-        for(int j = B.get_pos_y();j>B.get_pos_y()-B.get_longueur();j--)
+        for(unsigned int j = B.get_pos_y();j>B.get_pos_y()-B.get_longueur();j--)
         {
            if(map.get_case(i,j)==Terrain::OCCUPE)
             {
                 cout<<"Bateau sur un autre"<<endl;
-                return local = true;
+                return true;
             }
         }
     }
 
-    return local;
+    return false;
 }
-
-
-
-
-
 
 void Jeu_humain::affiche_vector()const
 {
+    cout << "bateaux du joueur : " << endl;
     for(long unsigned int i = 0; i< ship.size();i++)
     {
         cout<<"bateau numero "<<i<<" x:"<<ship[i].get_pos_x()<<" "<<"y:"<<ship[i].get_pos_y()<<endl;
     }
+    cout << endl;
 }
-
-
-
-
 
 
 void Jeu_humain::test_regression()
