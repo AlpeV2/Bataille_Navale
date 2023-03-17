@@ -48,15 +48,87 @@ void Terrain::modif_case_attaque (const Attaque &att){
 
 //Permet d'afficher le terrain
 void Terrain::affichage_terrain()
-{
-    for(unsigned int i= 0 ;i<taille_terrain;i++)
+{  
+            cout<<"debut de l'appelle"<<endl;
+            
+
+    for (unsigned int i= taille_terrain -1 ; i >0 ; i--) //{cout<<i<<" ";}
+    {  
+        if(i<10)
         {
-        for (unsigned int j= 0 ;j<taille_terrain;j++)
-        {
-            cout<<Tableau2D[j][i]<<" ";
+            cout<<i<<"  ";
         }
-        cout<<endl;
-      }
+        else
+        {
+            cout<<i<<" ";
+        }
+        
+        for ( unsigned int j= 0; j < taille_terrain ; j++) //{cout<<j<<" ";}
+        {
+            if(Tableau2D[j][i] == Terrain::TIRER) 
+            {
+                cout<<"X   ";
+            }
+            if(Tableau2D[j][i]  == Terrain::OCCUPE) 
+            {
+                cout<<"O   ";
+            }
+            if(Tableau2D[j][i]  == Terrain::VIDE)
+            {
+                cout<<"~   ";
+            }
+           
+        }
+
+            cout<<endl;
+            if(i==1)
+        {
+
+             cout<<0<<"  ";
+
+            for(unsigned int j=0 ; j<taille_terrain ; j++) 
+            {
+            if(Tableau2D[j][0] == Terrain::TIRER) 
+            {
+                cout<<"X   ";
+            }
+            if(Tableau2D[j][0] == Terrain::OCCUPE) 
+            {
+                cout<<"O   ";
+            }
+            if(Tableau2D[j][0] == Terrain::VIDE)
+            {
+                
+                cout<<"~   ";
+            
+            }
+
+            }
+            cout<<endl;
+        }  
+
+       
+        
+    }
+        
+        
+
+    
+ 
+    for (unsigned int i =0 ; i<taille_terrain ; i++)
+    { 
+         if(i<10)
+        {
+            cout<<"   "<<i;
+        }
+        else
+        {
+            cout<<"  "<<i;
+        }
+        
+    }
+
+    cout<<endl;
 }
 
 

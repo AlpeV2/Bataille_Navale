@@ -6,20 +6,22 @@
 using namespace std;
 
 
-Jeu_ordi::Jeu_ordi()
+Jeu_ordi::Jeu_ordi(bool pour_lancer)
 {
-    nombre_bateau = 6;
-    Bateau B;
-    for (unsigned int i=0;i<nombre_bateau;i++)
+    if(pour_lancer==0)
     {
-        do
-        {
-            rand_x_y();
-            B.set_coord(x,y);
+        nombre_bateau = 6;
+        Bateau B;
+        for (unsigned int i=0;i<nombre_bateau;i++)
+            {
+                do
+                    {
+                        rand_x_y();
+                        B.set_coord(x,y);
+                }while(mauvais_placement(B));
+            map.modif_case_bateau(B);
+            ship.push_back(B);
         }
-        while(mauvais_placement(B));
-        map.modif_case_bateau(B);
-        ship.push_back(B);
     }
 }
 
@@ -51,11 +53,8 @@ bool Jeu_ordi::tour_fini(const Attaque &atq)
 
 Attaque Jeu_ordi::attaquer(){
     Attaque a(x,y);
-    do{
-        rand_x_y();
-        a.set_attaque(x,y);
-    }
-    while(a.tir_pret == false);
+    rand_x_y();
+    a.set_attaque(x,y);
     return a;
 }
 
@@ -93,4 +92,14 @@ void Jeu_ordi::affiche_vector()const
         cout<<"bateau numero "<<i<<" x:"<<ship[i].get_pos_x()<<" "<<"y:"<<ship[i].get_pos_y()<<endl;
     }
     cout << endl;
+}
+
+void Jeu_ordi::test_regression()
+{
+    Jeu_ordi test_ordi(0);
+    cout<<"";
+
+
+
+
 }

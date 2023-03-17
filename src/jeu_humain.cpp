@@ -5,8 +5,8 @@
 
 using namespace std;
 
-Jeu_humain::Jeu_humain()
-{
+Jeu_humain::Jeu_humain(bool pour_jouer)
+{   if(pour_jouer==0){
     nombre_bateau = 6;
     Bateau B;
     for (unsigned int i=0;i<nombre_bateau;i++)
@@ -24,6 +24,7 @@ Jeu_humain::Jeu_humain()
         ship.push_back(B);
     }
     affiche_vector();
+    }
 }
 
 Jeu_humain::~Jeu_humain(){}
@@ -47,13 +48,12 @@ bool Jeu_humain::tour_fini(const Attaque &atq)
 Attaque Jeu_humain::attaquer(){
     Attaque a(x,y);
     do{
-        cout << "entrer coordonnee x de l'attaque " << endl;
-        cin >> x;
-        cout << "entrer coordonnee y de l'attaque " << endl;
-        cin >> y;
-        a.set_attaque(x,y);
-    }
-    while(a.tir_pret == false);
+    cout << "entrer coordonnee x de l'attaque " << endl;
+    cin >> x;
+    cout << "entrer coordonnee y de l'attaque " << endl;
+    cin >> y;
+    }while((x<0)||(x>16)||(y<0)||(y>15));
+    a.set_attaque(x,y);
     return a;
 }
 
@@ -96,50 +96,37 @@ void Jeu_humain::affiche_vector()const
 
 void Jeu_humain::test_regression()
 {
+    char skip;
+    cout<<"debut test de regression pour jeu_humain, passez l'etape de selection manuelle = S"<<endl;
+    cin>> skip;
+    if(skip!='S')
+    {
+        Jeu_humain test_humain(0);
+        if(test_humain.perdu())
+        {
+            cout<<"vous êtes mort"<<endl;
+        }
+        else
+        {
+            cout<<"toujours en vie"<<endl;
+        }
+        test_humain.map.modif_case_attaque(test_humain.attaquer());
+        cout<<"affichage du terrain local pour le jeu huamin"<<endl;
+        test_humain.map.affichage_terrain();
+    }
     
     Bateau test1_bateau(4,2);
-    if(mauvais_placement(test1_bateau))
-    {
-        cout<<"impossible ship 1"<<endl;
-    }
-    else
-    {
-        cout<<"modif 1"<<endl;
-        map.modif_case_bateau(test1_bateau);
-    }
-    
-    Bateau test2_bateau(4,2);
-    if(mauvais_placement(test2_bateau))
-    {
-        cout<<"impossible ship 2"<<endl;
-    }
-    else
-    {
-        cout<<"modif 2"<<endl;
-        map.modif_case_bateau(test2_bateau);
-    }
-    
-    Bateau test3_bateau(8,2);
-    if(mauvais_placement(test3_bateau))
-    {
-        cout<<"impossible ship 3"<<endl;
-    }
-    else
-    {
-        cout<<"modif 3 "<<endl;
-        map.modif_case_bateau(test3_bateau);
-    }
+    assert((mauvais_placement(test1_bateau))==false);
+    map.modif_case_bateau(test1_bateau);
 
-    Bateau test4_bateau(4,3);
-    if(mauvais_placement(test4_bateau))
-    {
-        cout<<"impossible ship 4"<<endl;
-    }
-    else
-    {
-        cout<<"modif 4"<<endl;
-        map.modif_case_bateau(test4_bateau);
-    }
+    Bateau test2_bateau(4,2);
+    assert((mauvais_placement(test2_bateau))==true);
+
+    Bateau test3_bateau(8,2);
+    assert((mauvais_placement(test3_bateau))==false);
     
-    map.affichage_terrain();
+    Bateau test4_bateau(4,3);
+    assert((mauvais_placement(test1_bateau))==true);
+
+    cout<<"fin du test de regression de Jeu_humain passe correctement"<<endl;
 }

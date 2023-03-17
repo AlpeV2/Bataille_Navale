@@ -10,14 +10,15 @@ class Attaque;
 class Jeu_humain{
 
 private :
-    Terrain map;
+    
     unsigned int x;
     unsigned int y;
     std::vector<Bateau> ship;
     unsigned int nombre_bateau;
 
 public :
-    Jeu_humain();
+    Terrain map;
+    Jeu_humain(bool pour_jouer);
     ~Jeu_humain();
     bool perdu();
     bool tour_fini(const Attaque &atq);

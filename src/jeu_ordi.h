@@ -11,7 +11,7 @@ class Jeu_ordi{
 
 private :
     Ordinateur ordi;
-    Terrain map;
+    
     unsigned int x;
     unsigned int y;
     std::vector<Bateau> ship;
@@ -19,7 +19,8 @@ private :
 
 
 public :
-    Jeu_ordi();
+    Terrain map;
+    Jeu_ordi(bool pour_lancer);
     ~Jeu_ordi();
     bool perdu();
     bool tour_fini(const Attaque &atq);
@@ -27,6 +28,7 @@ public :
     Attaque attaquer();
     bool mauvais_placement(const Bateau& B);
     void affiche_vector()const;
+    void test_regression();
 };
 
 
