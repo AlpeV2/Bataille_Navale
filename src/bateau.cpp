@@ -54,17 +54,40 @@ void Bateau::set_coord(unsigned int x,unsigned int y)
 // permet de savoir si le bateau est touché, et modifie son état de santé
 bool Bateau::touche(const Attaque &atq)
 {
-   for(unsigned int i =get_pos_x();i<get_largeur()+get_pos_x();i++)
+    if(atq.get_coord_y()==get_longueur()-1)
     {
-        for(unsigned int j = get_pos_y();j>get_pos_y()-get_longueur();j--)
-        {
-           if((atq.get_coord_x()==i)&&(atq.get_coord_y()==j))
-           {
-                cout<<"bateau touche"<<endl;
-                nombre_vie_restant--;
-                return true;           
-           }
+        if((atq.get_coord_x()==get_pos_x())&&(atq.get_coord_y()==get_pos_y()))
+        {    
+            cout<<"bateau touche"<<endl;
+            nombre_vie_restant--;
+            return true;
         }
+    }
+    if(atq.get_coord_y()==get_longueur()-get_longueur())
+    {
+        if((atq.get_coord_x()==get_pos_x())&&(atq.get_coord_y()==0))
+        {
+            cout<<"bateau touche"<<endl;
+            nombre_vie_restant--;
+            return true;
+        }
+    }
+
+
+
+    {
+        for(unsigned int i =get_pos_x();i<get_largeur()+get_pos_x();i++)
+            {
+                for(unsigned int j = get_pos_y();j>get_pos_y()-get_longueur();j--)
+                    {
+                        if((atq.get_coord_x()==i)&&(atq.get_coord_y()==j))
+                            {
+                                cout<<"bateau touche"<<endl;
+                                nombre_vie_restant--;
+                                return true;           
+                            }
+                    }
+            }
     }
     return false;
 }
