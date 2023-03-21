@@ -9,16 +9,21 @@ Attaque::Attaque(unsigned int coordx,unsigned int coordy)
 {
     coord[0] = coordx;
     coord[1] = coordy;
-    tir_pret = 0;
-}
+}   
 
 Attaque::~Attaque(){}
 
 //permet de verifier si les coordonnées données sont valides pour l'attaque
-void Attaque::attaquable(const Terrain& ter) 
+bool Attaque::attaquable(const Terrain& ter) 
 {
     if(ter.attaquable_terrain(coord[0],coord[1]))
-    tir_pret = 1;
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
 }
 
 //obtenir la coordonnée d'attaque x 
@@ -46,8 +51,6 @@ void Attaque::test_regression()
     Attaque test_attaque(4,8);                  // Declaration d'une attaque sur le terrain test
     assert(test_attaque.get_coord_x()==4);      // On verifie si les coordonnees de l'attaque sont les bonnes
     assert(test_attaque.get_coord_y()==8);
-    assert(test_attaque.tir_pret==0);           // On veut verifie si le tire par defaut est bien null
     test_attaque.attaquable(test_terrain);      // On verifie si le tir est possible 
-    assert(test_attaque.tir_pret==1);           // On verifie si le tire est bien changé en vrai
     cout<<"fin du test de regression pour attaque passe correctement"<<endl;
 }

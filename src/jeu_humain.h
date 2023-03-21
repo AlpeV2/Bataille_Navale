@@ -20,8 +20,8 @@ public :
     Terrain map;
     Jeu_humain();
     ~Jeu_humain();
+    unsigned int get_nombre_bateau()const;
     bool perdu();
-    bool tour_fini(const Attaque &atq);
     Attaque attaquer();
     bool mauvais_placement(const Bateau& B);
     void test_regression();

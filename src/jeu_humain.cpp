@@ -29,6 +29,14 @@ Jeu_humain::Jeu_humain()
 
 Jeu_humain::~Jeu_humain(){}
 
+
+unsigned int Jeu_humain::get_nombre_bateau()const
+{
+    return nombre_bateau;
+
+}
+
+
 bool Jeu_humain::perdu()
 {
     for(long unsigned int i = 0; i<ship.size(); i++)
@@ -40,10 +48,6 @@ bool Jeu_humain::perdu()
     return true;
 }
 
-bool Jeu_humain::tour_fini(const Attaque &atq)
-{
-    return (atq.tir_pret);
-}
 
 Attaque Jeu_humain::attaquer(){
     Attaque a(x,y);

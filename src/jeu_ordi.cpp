@@ -25,6 +25,12 @@ Jeu_ordi::Jeu_ordi()
 
 Jeu_ordi::~Jeu_ordi(){}
 
+unsigned int Jeu_ordi::get_nombre_bateau()const
+{
+    return nombre_bateau;
+
+}
+
 bool Jeu_ordi::perdu()
 {
     for(long unsigned int i = 0; i<ship.size(); i++)
@@ -41,11 +47,6 @@ void Jeu_ordi::rand_x_y()
     ordi.tir();
     x = ordi.aleatoire_x;
     y = ordi.aleatoire_y;
-}
-
-bool Jeu_ordi::tour_fini(const Attaque &atq)
-{
-    return (atq.tir_pret);
 }
 
 Attaque Jeu_ordi::attaquer(){

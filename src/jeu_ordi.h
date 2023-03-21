@@ -22,8 +22,8 @@ public :
     Terrain map;
     Jeu_ordi();
     ~Jeu_ordi();
+    unsigned int get_nombre_bateau()const;
     bool perdu();
-    bool tour_fini(const Attaque &atq);
     void rand_x_y();
     Attaque attaquer();
     bool mauvais_placement(const Bateau& B);
