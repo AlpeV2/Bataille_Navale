@@ -23,13 +23,12 @@ void Jeu::run()
         do 
         {
             tempH = JH.attaquer();
-            tempH.attaquable(JO.map);
 
-         }while(!tempH.tir_pret);
+         }while(!tempH.attaquable(JO.map));
 
          est_toucheH = false;
 
-         for (int i = 0; i < 6 ; i++)
+         for (unsigned int i = 0; i < JO.get_nombre_bateau() ; i++)
          {
             if(JO.ship[i].touche(tempH))
             {
@@ -50,7 +49,7 @@ void Jeu::run()
         }
 
         cout << "terrain adverse : " << endl;
-        JO.map.affichage_terrain();
+        JO.map.affichage_terrain_ordi();
 
 
         if (JO.perdu())
@@ -69,14 +68,13 @@ void Jeu::run()
         do
         {
             tempO = JO.attaquer();
-            tempO.attaquable(JH.map);
-
-        }while(!tempO.tir_pret);
+        
+        }while(!tempO.attaquable(JH.map));
 
 
         est_toucheO = false;
 
-        for (int i = 0; i < 6 ; i++)
+        for (unsigned int i = 0; i < JH.get_nombre_bateau() ; i++)
         {
             if(JH.ship[i].touche(tempO))
             {
@@ -88,11 +86,13 @@ void Jeu::run()
         if (est_toucheO)
         {
             JH.map.modif_case_touche(tempO);
+            cout << "l'ordi a tiré en : (" << tempO.get_coord_x() << "," << tempO.get_coord_y() << ")" << endl;
             cout << "bateau touché !" << endl;
         }
         else
         {
             JH.map.modif_case_attaque(tempO);
+            cout << "l'ordi a tiré en : (" << tempO.get_coord_x() << "," << tempO.get_coord_y() << ")" << endl;
             cout << "bateau raté !" << endl;
         }
 

@@ -3,6 +3,7 @@
 
 #include "jeu_humain.h"
 #include "jeu_ordi.h"
+#include "attaque.h"
 #include "bateau.h"
 #include "terrain.h"
 #include <iostream>
