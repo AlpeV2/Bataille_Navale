@@ -20,7 +20,7 @@ private :
 
 public :
     Terrain map;
-    Jeu_ordi(bool pour_lancer);
+    Jeu_ordi();
     ~Jeu_ordi();
     bool perdu();
     bool tour_fini(const Attaque &atq);

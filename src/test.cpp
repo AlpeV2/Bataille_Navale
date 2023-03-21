@@ -19,7 +19,7 @@ int main (void)
     Terrain test_terrain;
     Attaque test_attaque(5,6);
     Ordinateur test_ordinateur;
-    Jeu_humain test_humain(1);
+    
     
     //Jeu_ordi test_ordi;
     //test_ordi.affiche_vector();
@@ -33,7 +33,11 @@ cin>>val_utilisateur;
     if(val_utilisateur=='2' || val_utilisateur=='A'){test_bateau.test_regression();}
     if(val_utilisateur=='3' || val_utilisateur=='A'){test_attaque.test_regression();}
     if(val_utilisateur=='4' || val_utilisateur=='A'){test_ordinateur.test_regression();}
-    if(val_utilisateur=='5'|| val_utilisateur=='A'){test_humain.test_regression();}
+    if(val_utilisateur=='5'|| val_utilisateur=='A')
+    {
+        Jeu_humain test_humain;    
+        test_humain.test_regression();
+    }
     val_utilisateur='Q';
     }while(val_utilisateur!='Q');
 

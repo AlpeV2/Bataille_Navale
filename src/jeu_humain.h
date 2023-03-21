@@ -18,7 +18,7 @@ private :
 
 public :
     Terrain map;
-    Jeu_humain(bool pour_jouer);
+    Jeu_humain();
     ~Jeu_humain();
     bool perdu();
     bool tour_fini(const Attaque &atq);

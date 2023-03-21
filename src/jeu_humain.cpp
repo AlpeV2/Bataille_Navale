@@ -5,8 +5,8 @@
 
 using namespace std;
 
-Jeu_humain::Jeu_humain(bool pour_jouer)
-{   if(pour_jouer==0){
+Jeu_humain::Jeu_humain()
+{   
     nombre_bateau = 6;
     Bateau B;
     for (unsigned int i=0;i<nombre_bateau;i++)
@@ -24,7 +24,7 @@ Jeu_humain::Jeu_humain(bool pour_jouer)
         ship.push_back(B);
     }
     affiche_vector();
-    }
+    
 }
 
 Jeu_humain::~Jeu_humain(){}
@@ -101,7 +101,7 @@ void Jeu_humain::test_regression()
     cin>> skip;
     if(skip!='S')
     {
-        Jeu_humain test_humain(0);
+        Jeu_humain test_humain;
         if(test_humain.perdu())
         {
             cout<<"vous êtes mort"<<endl;

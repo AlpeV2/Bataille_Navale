@@ -91,7 +91,7 @@ void Terrain::affichage_terrain()
             }
             if(Tableau2D[j][i]  == Terrain::OCCUPE) 
             {
-                cout<<"~   ";
+                cout<<"O   ";
             }
             if(Tableau2D[j][i]  == Terrain::VIDE)
             {
@@ -117,7 +117,7 @@ void Terrain::affichage_terrain()
             }
             if(Tableau2D[j][0] == Terrain::OCCUPE) 
             {
-                cout<<"~   ";
+                cout<<"O   ";
             }
             if(Tableau2D[j][0] == Terrain::VIDE)
             {
