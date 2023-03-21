@@ -23,7 +23,7 @@ Jeu_humain::Jeu_humain()
         map.modif_case_bateau(B);
         ship.push_back(B);
     }
-    affiche_vector();
+    //affiche_vector();
     
 }
 

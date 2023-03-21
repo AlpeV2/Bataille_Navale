@@ -69,7 +69,7 @@ void Terrain::modif_case_touche(const Attaque &atq)
 //Permet d'afficher le terrain
 void Terrain::affichage_terrain()
 {  
-            cout<<"debut de l'appelle"<<endl;
+            //cout<<"debut de l'appelle"<<endl;
             
 
     for (unsigned int i= taille_terrain -1 ; i >0 ; i--) //{cout<<i<<" ";}
@@ -160,7 +160,7 @@ void Terrain::affichage_terrain()
 
 void Terrain::affichage_terrain_ordi()
 {  
-            cout<<"debut de l'appelle"<<endl;
+            //cout<<"debut de l'appelle"<<endl;
             
 
     for (unsigned int i= taille_terrain -1 ; i >0 ; i--) //{cout<<i<<" ";}
@@ -256,6 +256,8 @@ void Terrain::test_regression()
     Bateau test_bateau(4,5);
     Bateau test_bateau1(6,5);
     Attaque test_attaque(4,4);
+    Attaque test_attaque2(1,1);
+    Attaque test_attaque3(0,0);
     Bateau test_bateau2(1,1);
     Bateau test_bateau3(0,1);
     
@@ -288,7 +290,11 @@ void Terrain::test_regression()
 
     test_terrain.modif_case_bateau(test_bateau2);
     test_terrain.modif_case_bateau(test_bateau3);
+    test_terrain.modif_case_attaque(test_attaque2);
+    test_terrain.modif_case_attaque(test_attaque3);
 
+    test_terrain.modif_case_touche(test_attaque2);
+    test_terrain.modif_case_touche(test_attaque3);
     test_terrain.affichage_terrain();
     
 
