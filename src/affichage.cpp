@@ -38,6 +38,10 @@ void Affichage::affichage_jeu(const Terrain &ter)
             {
                 cout<<"~   ";
             }
+            if(ter.get_case(i,j) == Terrain::TOUCHE)
+            {
+                cout<<"/   ";
+            }
            
         }
 
@@ -62,6 +66,10 @@ void Affichage::affichage_jeu(const Terrain &ter)
                 
                 cout<<"~   ";
             
+            }
+            if(ter.get_case(j,0) == Terrain::TOUCHE)
+            {
+                cout<<"/   ";
             }
 
             }

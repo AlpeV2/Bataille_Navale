@@ -9,7 +9,7 @@ class Attaque;
 class Terrain {
 
 public: 
-    enum CaseEtat { VIDE=0, OCCUPE=1, TIRER=2 };
+    enum CaseEtat { VIDE=0, OCCUPE=1, TIRER=2 , TOUCHE=3};
 
     Terrain();
     ~Terrain();
@@ -17,6 +17,8 @@ public:
     bool attaquable_terrain(int x, int y) const { return Tableau2D[x][y]!=TIRER; } 
     void modif_case_bateau (const Bateau &bat);
     void modif_case_attaque (const Attaque &att);
+    void modif_case_touche (const Attaque &atq);
+    void affichage_terrain_ordi();
     void affichage_terrain();
 
     //ACCESSEUR

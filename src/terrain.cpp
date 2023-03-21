@@ -31,12 +31,23 @@ Terrain::~Terrain(){
 }
 
 //Permet de modifier la case du terrain en plaçant un bateau
-void Terrain::modif_case_bateau (const Bateau &bat) {
-    for(unsigned int i = bat.get_pos_x();i<bat.get_largeur()+bat.get_pos_x();i++)
+void Terrain::modif_case_bateau (const Bateau &bat) 
+{
+    if(bat.get_pos_y()==bat.get_longueur()-1)
     {
-        for(unsigned int j = bat.get_pos_y();j>bat.get_pos_y()-bat.get_longueur();j--)
+        Tableau2D[bat.get_pos_x()][bat.get_pos_y()]=OCCUPE;
+        Tableau2D[bat.get_pos_x()][bat.get_longueur()-bat.get_longueur()]=OCCUPE;
+
+
+    }
+    else
+    {
+        for(unsigned int i = bat.get_pos_x();i<bat.get_largeur()+bat.get_pos_x();i++)
         {
-            Tableau2D[i][j]=OCCUPE;
+            for(unsigned int j = bat.get_pos_y();j>bat.get_pos_y()-bat.get_longueur();j--)
+            {
+                Tableau2D[i][j]=OCCUPE;
+            }
         }
     }
 
@@ -45,6 +56,15 @@ void Terrain::modif_case_bateau (const Bateau &bat) {
 void Terrain::modif_case_attaque (const Attaque &att){
     Tableau2D[att.get_coord_x()][att.get_coord_y()] = TIRER;
 }
+
+
+void Terrain::modif_case_touche(const Attaque &atq)
+{
+    Tableau2D[atq.get_coord_x()][atq.get_coord_y()] = TOUCHE;
+
+}
+
+
 
 //Permet d'afficher le terrain
 void Terrain::affichage_terrain()
@@ -71,13 +91,16 @@ void Terrain::affichage_terrain()
             }
             if(Tableau2D[j][i]  == Terrain::OCCUPE) 
             {
-                cout<<"O   ";
+                cout<<"~   ";
             }
             if(Tableau2D[j][i]  == Terrain::VIDE)
             {
                 cout<<"~   ";
             }
-           
+            if(Tableau2D[j][i] == Terrain::TOUCHE)
+            {
+                cout<<"/   ";
+            }           
         }
 
             cout<<endl;
@@ -94,13 +117,108 @@ void Terrain::affichage_terrain()
             }
             if(Tableau2D[j][0] == Terrain::OCCUPE) 
             {
-                cout<<"O   ";
+                cout<<"~   ";
             }
             if(Tableau2D[j][0] == Terrain::VIDE)
             {
                 
                 cout<<"~   ";
             
+            }
+            if(Tableau2D[j][0] == Terrain::TOUCHE)
+            {
+                cout<<"/   ";
+            }
+
+            }
+            cout<<endl;
+        }  
+
+       
+        
+    }
+        
+        
+
+    
+ 
+    for (unsigned int i =0 ; i<taille_terrain ; i++)
+    { 
+         if(i<10)
+        {
+            cout<<"   "<<i;
+        }
+        else
+        {
+            cout<<"  "<<i;
+        }
+        
+    }
+
+    cout<<endl;
+}
+
+void Terrain::affichage_terrain_ordi()
+{  
+            cout<<"debut de l'appelle"<<endl;
+            
+
+    for (unsigned int i= taille_terrain -1 ; i >0 ; i--) //{cout<<i<<" ";}
+    {  
+        if(i<10)
+        {
+            cout<<i<<"  ";
+        }
+        else
+        {
+            cout<<i<<" ";
+        }
+        
+        for ( unsigned int j= 0; j < taille_terrain ; j++) //{cout<<j<<" ";}
+        {
+            if(Tableau2D[j][i] == Terrain::TIRER) 
+            {
+                cout<<"X   ";
+            }
+            if(Tableau2D[j][i]  == Terrain::OCCUPE) 
+            {
+                cout<<"~   ";
+            }
+            if(Tableau2D[j][i]  == Terrain::VIDE)
+            {
+                cout<<"~   ";
+            }
+            if(Tableau2D[j][i] == Terrain::TOUCHE)
+            {
+                cout<<"/   ";
+            }           
+        }
+
+            cout<<endl;
+            if(i==1)
+        {
+
+             cout<<0<<"  ";
+
+            for(unsigned int j=0 ; j<taille_terrain ; j++) 
+            {
+            if(Tableau2D[j][0] == Terrain::TIRER) 
+            {
+                cout<<"X   ";
+            }
+            if(Tableau2D[j][0] == Terrain::OCCUPE) 
+            {
+                cout<<"~   ";
+            }
+            if(Tableau2D[j][0] == Terrain::VIDE)
+            {
+                
+                cout<<"~   ";
+            
+            }
+            if(Tableau2D[j][0] == Terrain::TOUCHE)
+            {
+                cout<<"/   ";
             }
 
             }
@@ -132,14 +250,14 @@ void Terrain::affichage_terrain()
 }
 
 
-
-
 void Terrain::test_regression()
 {
     Terrain test_terrain;       //Declaration d'un terrain test, de 2 bateaux test et d'une attaque, permettant de verifier les differentes focntionnalites
     Bateau test_bateau(4,5);
     Bateau test_bateau1(6,5);
-    Attaque test_attaque(1,2);
+    Attaque test_attaque(4,4);
+    Bateau test_bateau2(1,1);
+    Bateau test_bateau3(0,1);
     
     for(unsigned int i= 0 ;i<test_terrain.taille_terrain;i++) //On verifie si le terrain est bien initailisé en case VIDE
     {
@@ -164,7 +282,14 @@ void Terrain::test_regression()
     }
 
     test_terrain.modif_case_attaque(test_attaque); //On verifie si la case a bien été modifie en TIRER
-    assert(test_terrain.Tableau2D[1][2]==TIRER);
+    assert(test_terrain.Tableau2D[4][4]==TIRER);
+    test_terrain.modif_case_touche(test_attaque);
+    assert(test_terrain.Tableau2D[4][4]==TOUCHE);
+
+    test_terrain.modif_case_bateau(test_bateau2);
+    test_terrain.modif_case_bateau(test_bateau3);
+
+    test_terrain.affichage_terrain();
     
 
     cout<<"fin du test de regression pour terrain passe correctement"<<endl;
