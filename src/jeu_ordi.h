@@ -14,11 +14,11 @@ private :
     
     unsigned int x;
     unsigned int y;
-    std::vector<Bateau> ship;
     unsigned int nombre_bateau;
 
 
 public :
+    std::vector<Bateau> ship;
     Terrain map;
     Jeu_ordi();
     ~Jeu_ordi();

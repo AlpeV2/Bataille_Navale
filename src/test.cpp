@@ -5,6 +5,7 @@
 #include "jeu_ordi.h"
 #include "ordinateur.h"
 #include "terrain.h"
+#include "jeu.h"
 #include <stdlib.h>
 #include <time.h>
 
@@ -15,6 +16,8 @@ int main (void)
 {
     srand(time(NULL));
     cout << "début du main " << endl;
+
+
     Bateau test_bateau;
     Terrain test_terrain;
     Attaque test_attaque(5,6);
