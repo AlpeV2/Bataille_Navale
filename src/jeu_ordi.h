@@ -23,6 +23,8 @@ public :
     Jeu_ordi();
     ~Jeu_ordi();
     unsigned int get_nombre_bateau()const;
+    bool bateau_detruit();
+    void bateau_modif_detruit();
     bool perdu();
     void rand_x_y();
     Attaque attaquer();

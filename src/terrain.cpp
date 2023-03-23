@@ -64,6 +64,28 @@ void Terrain::modif_case_touche(const Attaque &atq)
 
 }
 
+void Terrain::modif_case_detruit( Bateau &bat)
+{
+    if(bat.est_en_vie()==false)
+    {
+        if(bat.get_pos_y()==bat.get_longueur()-1)
+        {
+            Tableau2D[bat.get_pos_x()][bat.get_pos_y()]=DETRUIT;
+            Tableau2D[bat.get_pos_x()][bat.get_longueur()-bat.get_longueur()]=DETRUIT;
+        }
+        else
+        {
+            for(unsigned int i = bat.get_pos_x();i<bat.get_largeur()+bat.get_pos_x();i++)
+            {
+                for(unsigned int j = bat.get_pos_y();j>bat.get_pos_y()-bat.get_longueur();j--)
+                {
+                    Tableau2D[i][j]=DETRUIT;
+                }
+            }
+        }
+    }
+}
+
 
 
 //Permet d'afficher le terrain
@@ -100,6 +122,10 @@ void Terrain::affichage_terrain()
             if(Tableau2D[j][i] == Terrain::TOUCHE)
             {
                 cout<<"/   ";
+            }
+            if(Tableau2D[j][i] == Terrain::DETRUIT)
+            {
+                cout<<"%   ";
             }           
         }
 
@@ -128,6 +154,10 @@ void Terrain::affichage_terrain()
             if(Tableau2D[j][0] == Terrain::TOUCHE)
             {
                 cout<<"/   ";
+            }
+            if(Tableau2D[j][i] == Terrain::DETRUIT)
+            {
+                cout<<"%   ";
             }
 
             }
@@ -182,7 +212,7 @@ void Terrain::affichage_terrain_ordi()
             }
             if(Tableau2D[j][i]  == Terrain::OCCUPE) 
             {
-                cout<<"~   ";
+                cout<<"O   ";
             }
             if(Tableau2D[j][i]  == Terrain::VIDE)
             {
@@ -191,6 +221,10 @@ void Terrain::affichage_terrain_ordi()
             if(Tableau2D[j][i] == Terrain::TOUCHE)
             {
                 cout<<"/   ";
+            }
+            if(Tableau2D[j][i] == Terrain::DETRUIT)
+            {
+                cout<<"%   ";
             }           
         }
 
@@ -208,7 +242,7 @@ void Terrain::affichage_terrain_ordi()
             }
             if(Tableau2D[j][0] == Terrain::OCCUPE) 
             {
-                cout<<"~   ";
+                cout<<"O   ";
             }
             if(Tableau2D[j][0] == Terrain::VIDE)
             {
@@ -219,6 +253,10 @@ void Terrain::affichage_terrain_ordi()
             if(Tableau2D[j][0] == Terrain::TOUCHE)
             {
                 cout<<"/   ";
+            }
+            if(Tableau2D[j][i] == Terrain::DETRUIT)
+            {
+                cout<<"%   ";
             }
 
             }

@@ -9,7 +9,7 @@ class Attaque;
 class Terrain {
 
 public: 
-    enum CaseEtat { VIDE=0, OCCUPE=1, TIRER=2 , TOUCHE=3};
+    enum CaseEtat { VIDE=0, OCCUPE=1, TIRER=2 , TOUCHE=3, DETRUIT = 4};
 
     Terrain();
     ~Terrain();
@@ -18,6 +18,7 @@ public:
     void modif_case_bateau (const Bateau &bat);
     void modif_case_attaque (const Attaque &att);
     void modif_case_touche (const Attaque &atq);
+    void modif_case_detruit ( Bateau &bat);
     void affichage_terrain_ordi();
     void affichage_terrain();
 

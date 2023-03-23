@@ -12,6 +12,7 @@ class Ordinateur {
 
     Ordinateur(){aleatoire_x =0, aleatoire_y = 0;};
     void tir();
+    void precision();
     void afficher_tir_val();
     void test_regression();
     

@@ -39,8 +39,16 @@ void Jeu::run()
     
         if (est_toucheH)
         {
-            JO.map.modif_case_touche(tempH);
-            cout << "bateau touché !" << endl;
+            if(JO.bateau_detruit())
+            {
+                JO.bateau_modif_detruit();
+                cout<<"bien joué bateau détruit"<<endl;
+            }
+            else
+            {
+                JO.map.modif_case_touche(tempH);
+                cout << "bateau touché !" << endl;
+            }
         }
         else
         {
@@ -85,9 +93,19 @@ void Jeu::run()
     
         if (est_toucheO)
         {
-            JH.map.modif_case_touche(tempO);
-            cout << "l'ordi a tiré en : (" << tempO.get_coord_x() << "," << tempO.get_coord_y() << ")" << endl;
-            cout << "bateau touché !" << endl;
+            if(JH.bateau_detruit())
+            {
+                JH.bateau_modif_detruit();
+                cout << "l'ordi a tiré en : (" << tempO.get_coord_x() << "," << tempO.get_coord_y() << ")" << endl;
+                cout<<"l'ordinateur à détruit un de vos bateau"<<endl;
+            }
+            else
+            {
+                JH.map.modif_case_touche(tempO);
+                cout << "l'ordi a tiré en : (" << tempO.get_coord_x() << "," << tempO.get_coord_y() << ")" << endl;
+                cout << "bateau touché !" << endl;  
+            }
+            
         }
         else
         {

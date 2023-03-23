@@ -22,6 +22,8 @@ public :
     ~Jeu_humain();
     unsigned int get_nombre_bateau()const;
     bool perdu();
+    bool bateau_detruit();
+    void bateau_modif_detruit();
     Attaque attaquer();
     bool mauvais_placement(const Bateau& B);
     void test_regression();

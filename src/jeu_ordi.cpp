@@ -42,6 +42,33 @@ bool Jeu_ordi::perdu()
     return true;
 }
 
+bool Jeu_ordi::bateau_detruit()
+{
+    for (long unsigned int i = 0; i<ship.size();i++)
+    {
+        if(ship[i].est_en_vie()==false)
+        {
+           return true;
+        }
+    }
+    return false;
+}
+
+void Jeu_ordi::bateau_modif_detruit()
+{
+    for (long unsigned int i = 0; i<ship.size();i++)
+    {
+        if(ship[i].est_en_vie()==false)
+        {
+            map.modif_case_detruit(ship[i]);
+            ship.erase(ship.begin()+i);
+        }
+    }
+
+}
+
+
+
 void Jeu_ordi::rand_x_y()
 {
     ordi.tir();

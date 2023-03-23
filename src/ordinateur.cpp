@@ -19,6 +19,15 @@ void Ordinateur :: afficher_tir_val()
     cout<<"val de y= "<<aleatoire_y<<endl;
 }
 
+void Ordinateur::precision()
+{
+    //if (tir()==Terrain::TOUCHE)
+
+
+}
+
+
+
 void Ordinateur::test_regression()
 {
     Ordinateur test_ordi;

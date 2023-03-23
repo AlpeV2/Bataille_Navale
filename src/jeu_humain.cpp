@@ -48,6 +48,35 @@ bool Jeu_humain::perdu()
     return true;
 }
 
+bool Jeu_humain::bateau_detruit()
+{
+    for (long unsigned int i = 0; i<ship.size();i++)
+    {
+        if(ship[i].est_en_vie()==false)
+        {
+           return true;
+        }
+    }
+    return false;
+}
+
+void Jeu_humain::bateau_modif_detruit()
+{
+    for (long unsigned int i = 0; i<ship.size();i++)
+    {
+        if(ship[i].est_en_vie()==false)
+        {
+            map.modif_case_detruit(ship[i]);
+            ship.erase(ship.begin()+i);
+        }
+    }
+
+}
+
+
+
+
+
 
 Attaque Jeu_humain::attaquer(){
     Attaque a(x,y);
