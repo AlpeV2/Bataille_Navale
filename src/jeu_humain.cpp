@@ -10,7 +10,7 @@ Jeu_humain::Jeu_humain()
     string choix_placement;
 
     cout<<"choix placement : 'O' autre chose sinon "<<endl;
-    cin>>choix_placement;
+    getline(cin, choix_placement);
    
     
     nombre_bateau = 6;
