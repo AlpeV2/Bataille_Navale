@@ -35,10 +35,15 @@ void Terrain::modif_case_bateau (const Bateau &bat)
 {
     if(bat.get_pos_y()==bat.get_longueur()-1)
     {
-        Tableau2D[bat.get_pos_x()][bat.get_pos_y()]=OCCUPE;
-        Tableau2D[bat.get_pos_x()][bat.get_longueur()-bat.get_longueur()]=OCCUPE;
-
-
+        for (unsigned int i = 0;i<=bat.get_pos_y();i++)
+        {
+            for(unsigned int j = bat.get_pos_x();j<bat.get_largeur()+bat.get_pos_x();j++)
+            {
+                Tableau2D[j][bat.get_pos_y()-i]=OCCUPE;
+            }
+        }
+         
+     
     }
     else
     {

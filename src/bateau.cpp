@@ -42,13 +42,19 @@ unsigned int Bateau::get_longueur()const{return longueur;}
 unsigned int Bateau::get_pos_x()const{return position[0]; }
 unsigned int Bateau::get_pos_y()const{return position[1]; }
 
-//Pemet de modifier les coordonnées du bateau
+//Permet de modifier les coordonnées du bateau
 void Bateau::set_coord(unsigned int x,unsigned int y)
 {
     position[0]=x;
     position[1]=y;
 }
 
+//Permet de modifier la largeur et la longueur du bateau
+void Bateau::set_largeur_longueur(unsigned int lar, unsigned int lon)
+{
+    largeur = lar;
+    longueur = lon;
+}
 
 
 // permet de savoir si le bateau est touché, et modifie son état de santé

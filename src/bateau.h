@@ -19,6 +19,7 @@ class Bateau {
     
     //Mutateur
     void set_coord(unsigned int x,unsigned int y);
+    void set_largeur_longueur(unsigned int lar, unsigned int lon);
     
     //Accesseur
     bool get_vie()const;

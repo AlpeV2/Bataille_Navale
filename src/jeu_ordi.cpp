@@ -13,9 +13,21 @@ Jeu_ordi::Jeu_ordi()
     for (unsigned int i=0;i<nombre_bateau;i++)
         {
             do
+            {
+                rand_x_y();
+                B.set_coord(x,y);
+                if(i<nombre_bateau/3)
                 {
-                    rand_x_y();
-                    B.set_coord(x,y);
+                    B.set_largeur_longueur(1,4);
+                }
+                else if (i<2*(nombre_bateau/3))
+                {
+                    B.set_largeur_longueur(4,4);
+                }
+                else
+                {
+                    B.set_largeur_longueur(3,1);   
+                }
                 }while(mauvais_placement(B));
             map.modif_case_bateau(B);
             ship.push_back(B);
