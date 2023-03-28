@@ -84,7 +84,6 @@ bool Jeu_ordi::mauvais_placement(const Bateau& B)
     ||(B.get_pos_y()>map.get_taille_terrain()-1)
     ||(B.get_pos_y()<B.get_longueur()-1)))
     {
-        cout << "Bateau hors du terrain" << endl;
         return true;
     }
 
@@ -94,7 +93,6 @@ bool Jeu_ordi::mauvais_placement(const Bateau& B)
         {
            if(map.get_case(i,j)==Terrain::OCCUPE)
             {
-                cout<<"Bateau sur un autre"<<endl;
                 return true;
             }
         }

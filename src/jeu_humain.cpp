@@ -33,7 +33,7 @@ Jeu_humain::Jeu_humain()
                 y = atoi(stry.c_str());
                 B.set_coord(x,y);
             }
-        while(mauvais_placement(B));
+        while(mauvais_placement(B)||(strx != "0" && x == 0)||(stry != "0" && y == 0));
         map.modif_case_bateau(B);
         ship.push_back(B);
         }
@@ -113,7 +113,7 @@ Attaque Jeu_humain::attaquer(){
     cout << "entrer coordonnee y de l'attaque " << endl;
     getline(cin, stry);
     y = atoi(stry.c_str());
-    }while((x<0)||(x>16)||(y<0)||(y>15));
+    }while((x<0)||(x>15)||(y<0)||(y>15)||(strx != "0" && x == 0)||(stry != "0" && y == 0)); 
     a.set_attaque(x,y);
     return a;
 }
@@ -136,6 +136,7 @@ bool Jeu_humain::mauvais_placement(const Bateau& B)
            if(map.get_case(i,j)==Terrain::OCCUPE)
             {
                 cout<<"Bateau sur un autre"<<endl;
+                std::cout << "En: " << i << ", " << j << std::endl;
                 return true;
             }
         }

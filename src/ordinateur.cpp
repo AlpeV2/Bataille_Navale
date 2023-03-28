@@ -31,7 +31,7 @@ void Ordinateur::tir_precis()
 void Ordinateur::test_regression()
 {
     Ordinateur test_ordi;
-    test_ordi.tir();
+    test_ordi.tir_simple();
     test_ordi.afficher_tir_val();
 }
 
