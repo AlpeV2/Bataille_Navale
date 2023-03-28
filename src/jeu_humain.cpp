@@ -3,28 +3,34 @@
 #include <iostream>
 #include <assert.h>
 #include <string.h>
+#include <stdlib.h>
+
 using namespace std;
 
 Jeu_humain::Jeu_humain()
 {   
     string choix_placement;
+    string strx;
+    string stry;
 
-    cout<<"choix placement : 'O' autre chose sinon "<<endl;
+    cout<<"choix placement : 'oui' autre chose sinon "<<endl;
     getline(cin, choix_placement);
    
     
     nombre_bateau = 6;
     Bateau B;
-    if(choix_placement == "O")
+    if(choix_placement == "oui")
     {   
         for (unsigned int i=0;i<nombre_bateau;i++)
         {
             do
             {
                 cout << "entrer coordonnee x du bateau " << i << endl;
-                cin >> x;
+                getline(cin, strx);
+                x = atoi(strx.c_str());
                 cout << "entrer coordonnee y du bateau " << i << endl;
-                cin >> y;
+                getline(cin, stry);
+                y = atoi(stry.c_str());
                 B.set_coord(x,y);
             }
         while(mauvais_placement(B));
@@ -97,12 +103,16 @@ void Jeu_humain::enleve_bateau_vector(int i)
 
 
 Attaque Jeu_humain::attaquer(){
+    string strx;
+    string stry;
     Attaque a(x,y);
     do{
     cout << "entrer coordonnee x de l'attaque " << endl;
-    cin >> x;
+    getline(cin, strx);
+    x = atoi(strx.c_str());
     cout << "entrer coordonnee y de l'attaque " << endl;
-    cin >> y;
+    getline(cin, stry);
+    y = atoi(stry.c_str());
     }while((x<0)||(x>16)||(y<0)||(y>15));
     a.set_attaque(x,y);
     return a;

@@ -65,7 +65,7 @@ void Jeu_ordi::enleve_bateau_vector(int i)
 
 void Jeu_ordi::rand_x_y()
 {
-    ordi.tir();
+    ordi.tir_simple();
     x = ordi.aleatoire_x;
     y = ordi.aleatoire_y;
 }

@@ -11,8 +11,8 @@ class Ordinateur {
     unsigned int aleatoire_y;        //valeur aléatoire de coordonnee y
 
     Ordinateur(){aleatoire_x =0, aleatoire_y = 0;};
-    void tir();
-    void precision();
+    void tir_simple();
+    void tir_precis();
     void afficher_tir_val();
     void test_regression();
     

@@ -5,7 +5,7 @@
 using namespace std;
 
 //Permet d'affecter des valeurs aleatoire pour le tir
-void Ordinateur::tir()
+void Ordinateur::tir_simple()
 {
     aleatoire_x = rand()%16;
     aleatoire_y = rand()%16;
@@ -19,7 +19,7 @@ void Ordinateur :: afficher_tir_val()
     cout<<"val de y= "<<aleatoire_y<<endl;
 }
 
-void Ordinateur::precision()
+void Ordinateur::tir_precis()
 {
     //if (tir()==Terrain::TOUCHE)
 
