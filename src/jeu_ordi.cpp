@@ -35,7 +35,7 @@ bool Jeu_ordi::perdu()
 {
     for(long unsigned int i = 0; i<ship.size(); i++)
     {
-        if (ship[i].est_en_vie() == 1){
+        if (ship[i].est_en_vie()){
             return false;
         }
     } 
@@ -44,8 +44,10 @@ bool Jeu_ordi::perdu()
 
 bool Jeu_ordi::bateau_detruit()
 {
+    //cout<<"bateau_detruit"<<endl;
     for (long unsigned int i = 0; i<ship.size();i++)
     {
+        //cout<<i<<" "<<ship[i].est_en_vie()<<endl;
         if(ship[i].est_en_vie()==false)
         {
            return true;
@@ -54,17 +56,9 @@ bool Jeu_ordi::bateau_detruit()
     return false;
 }
 
-void Jeu_ordi::bateau_modif_detruit()
+void Jeu_ordi::enleve_bateau_vector(int i)
 {
-    for (long unsigned int i = 0; i<ship.size();i++)
-    {
-        if(ship[i].est_en_vie()==false)
-        {
-            map.modif_case_detruit(ship[i]);
-            ship.erase(ship.begin()+i);
-        }
-    }
-
+    ship.erase(ship.begin()+i);
 }
 
 

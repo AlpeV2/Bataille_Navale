@@ -17,23 +17,25 @@ void Jeu::run()
 
     
         cout << "votre tour " << endl;
-        Attaque tempH(0,0);
+        Attaque atqtempH(0,0);
         bool est_toucheH;
+        int id_bateau_touche=-1;
 
         do 
         {
-            tempH = JH.attaquer();
+            atqtempH = JH.attaquer();
 
-         }while(!tempH.attaquable(JO.map));
+         }while(!atqtempH.attaquable(JO.map));
 
          est_toucheH = false;
 
          for (unsigned int i = 0; i < JO.get_nombre_bateau() ; i++)
          {
-            if(JO.ship[i].touche(tempH))
+            if(JO.GetBateau(i).touche(atqtempH))
             {
-            est_toucheH = true;
-            break;
+                id_bateau_touche = i;
+                est_toucheH = true;
+                break;
             }
         }
     
@@ -41,18 +43,19 @@ void Jeu::run()
         {
             if(JO.bateau_detruit())
             {
-                JO.bateau_modif_detruit();
+                JO.map.modif_case_detruit(JO.GetBateau(id_bateau_touche));
                 cout<<"bien joué bateau détruit"<<endl;
+                JO.enleve_bateau_vector(id_bateau_touche);
             }
             else
             {
-                JO.map.modif_case_touche(tempH);
+                JO.map.modif_case_touche(atqtempH);
                 cout << "bateau touché !" << endl;
             }
         }
         else
         {
-            JO.map.modif_case_attaque(tempH);
+            JO.map.modif_case_attaque(atqtempH);
             cout << "bateau raté !" << endl;
         }
 
@@ -69,22 +72,22 @@ void Jeu::run()
 
         sleep(5);
 
-        Attaque tempO(0,0);
+        Attaque atqtempO(0,0);
         bool est_toucheO;
         cout << "tour adverse " << endl;
 
         do
         {
-            tempO = JO.attaquer();
+            atqtempO = JO.attaquer();
         
-        }while(!tempO.attaquable(JH.map));
+        }while(!atqtempO.attaquable(JH.map));
 
 
         est_toucheO = false;
 
         for (unsigned int i = 0; i < JH.get_nombre_bateau() ; i++)
         {
-            if(JH.ship[i].touche(tempO))
+            if(JH.GetBateau(i).touche(atqtempO))
             {
                 est_toucheO = true;
                 break;
@@ -95,22 +98,23 @@ void Jeu::run()
         {
             if(JH.bateau_detruit())
             {
-                JH.bateau_modif_detruit();
-                cout << "l'ordi a tiré en : (" << tempO.get_coord_x() << "," << tempO.get_coord_y() << ")" << endl;
+                JH.map.modif_case_detruit(JH.GetBateau(id_bateau_touche));
+                JH.enleve_bateau_vector(id_bateau_touche);
+                cout << "l'ordi a tiré en : (" << atqtempO.get_coord_x() << "," << atqtempO.get_coord_y() << ")" << endl;
                 cout<<"l'ordinateur à détruit un de vos bateau"<<endl;
             }
             else
             {
-                JH.map.modif_case_touche(tempO);
-                cout << "l'ordi a tiré en : (" << tempO.get_coord_x() << "," << tempO.get_coord_y() << ")" << endl;
+                JH.map.modif_case_touche(atqtempO);
+                cout << "l'ordi a tiré en : (" << atqtempO.get_coord_x() << "," << atqtempO.get_coord_y() << ")" << endl;
                 cout << "bateau touché !" << endl;  
             }
             
         }
         else
         {
-            JH.map.modif_case_attaque(tempO);
-            cout << "l'ordi a tiré en : (" << tempO.get_coord_x() << "," << tempO.get_coord_y() << ")" << endl;
+            JH.map.modif_case_attaque(atqtempO);
+            cout << "l'ordi a tiré en : (" << atqtempO.get_coord_x() << "," << atqtempO.get_coord_y() << ")" << endl;
             cout << "bateau raté !" << endl;
         }
 

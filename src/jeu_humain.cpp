@@ -1,34 +1,61 @@
 #include "jeu_humain.h"
 #include "attaque.h"
 #include <iostream>
-#include<assert.h>
-
+#include <assert.h>
+#include <string.h>
 using namespace std;
 
 Jeu_humain::Jeu_humain()
 {   
+    string choix_placement;
+
+    cout<<"choix placement : 'O' autre chose sinon "<<endl;
+    cin>>choix_placement;
+   
+    
     nombre_bateau = 6;
     Bateau B;
-    for (unsigned int i=0;i<nombre_bateau;i++)
-    {
-        do
+    if(choix_placement == "O")
+    {   
+        for (unsigned int i=0;i<nombre_bateau;i++)
         {
-            cout << "entrer coordonnee x du bateau " << i << endl;
-            cin >> x;
-            cout << "entrer coordonnee y du bateau " << i << endl;
-            cin >> y;
-            B.set_coord(x,y);
-        }
+            do
+            {
+                cout << "entrer coordonnee x du bateau " << i << endl;
+                cin >> x;
+                cout << "entrer coordonnee y du bateau " << i << endl;
+                cin >> y;
+                B.set_coord(x,y);
+            }
         while(mauvais_placement(B));
         map.modif_case_bateau(B);
         ship.push_back(B);
-    }
+        }
     //affiche_vector();
-    
+    }
+    else
+    {
+        for (unsigned int i=0;i<nombre_bateau;i++)
+        {
+            do
+                {
+                    rand_x_y();
+                    B.set_coord(x,y);
+                }while(mauvais_placement(B));
+            map.modif_case_bateau(B);
+            ship.push_back(B);
+        }
+    }
+
 }
 
 Jeu_humain::~Jeu_humain(){}
 
+void Jeu_humain::rand_x_y()
+{
+    x = rand()%16;
+    y = rand()%16;
+}
 
 unsigned int Jeu_humain::get_nombre_bateau()const
 {
@@ -41,7 +68,7 @@ bool Jeu_humain::perdu()
 {
     for(long unsigned int i = 0; i<ship.size(); i++)
     {
-        if (ship[i].est_en_vie() == 1){
+        if (ship[i].est_en_vie()){
             return false;
         }
     } 
@@ -60,19 +87,10 @@ bool Jeu_humain::bateau_detruit()
     return false;
 }
 
-void Jeu_humain::bateau_modif_detruit()
+void Jeu_humain::enleve_bateau_vector(int i)
 {
-    for (long unsigned int i = 0; i<ship.size();i++)
-    {
-        if(ship[i].est_en_vie()==false)
-        {
-            map.modif_case_detruit(ship[i]);
-            ship.erase(ship.begin()+i);
-        }
-    }
-
+    ship.erase(ship.begin()+i);
 }
-
 
 
 
@@ -125,6 +143,10 @@ void Jeu_humain::affiche_vector()const
     }
     cout << endl;
 }
+
+
+
+
 
 
 void Jeu_humain::test_regression()

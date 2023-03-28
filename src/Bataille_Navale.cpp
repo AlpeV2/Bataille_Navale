@@ -14,7 +14,7 @@ using namespace std ;
 
 int main (void)
 {
-    srand(time(NULL));
+    //srand(time(NULL));
     cout << "début du main " << endl;
 
 

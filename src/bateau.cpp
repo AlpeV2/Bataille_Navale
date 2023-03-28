@@ -84,6 +84,7 @@ bool Bateau::touche(const Attaque &atq)
 // permet de savoir si le bateau est toujours en vie 
 bool Bateau::est_en_vie() 
 {
+    //cout<<"bateau_en_vie"<<nombre_vie_restant<<endl;
     if(nombre_vie_restant!=0)
     {
         return true; 
