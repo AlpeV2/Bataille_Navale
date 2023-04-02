@@ -33,7 +33,16 @@ Terrain::~Terrain(){
 //Permet de modifier la case du terrain en plaçant un bateau
 void Terrain::modif_case_bateau (const Bateau &bat) 
 {
-    if(bat.get_pos_y()==bat.get_longueur()-1)
+
+    for(unsigned int i = bat.get_pos_x();i<bat.get_pos_x()+bat.get_largeur();i++)
+    {
+        for (unsigned int j = bat.get_pos_y()-bat.get_longueur()+1;j<=bat.get_pos_y();j++)
+        {
+            Tableau2D[i][j]=OCCUPE;
+        }
+    }
+
+    /*if(bat.get_pos_y()==bat.get_longueur()-1)
     {
         for (unsigned int i = 0;i<=bat.get_pos_y();i++)
         {
@@ -55,7 +64,7 @@ void Terrain::modif_case_bateau (const Bateau &bat)
             }
         }
     }
-
+*/
 }
 //Permet de modifier la case du terrain en plaçant un tir
 void Terrain::modif_case_attaque (const Attaque &att){
@@ -69,10 +78,21 @@ void Terrain::modif_case_touche(const Attaque &atq)
 
 }
 
-void Terrain::modif_case_detruit( Bateau &bat)
+void Terrain::modif_case_detruit(Bateau &bat)
 {
     if(bat.est_en_vie()==false)
     {
+        for(unsigned int i = bat.get_pos_x();i<bat.get_pos_x()+bat.get_largeur();i++)
+        {
+            for (unsigned int j = bat.get_pos_y()-bat.get_longueur()+1;j<=bat.get_pos_y();j++)
+            {
+                Tableau2D[i][j]=DETRUIT;
+            }
+        }
+
+
+
+        /*
         if(bat.get_pos_y()==bat.get_longueur()-1)
         {
             Tableau2D[bat.get_pos_x()][bat.get_pos_y()]=DETRUIT;
@@ -88,6 +108,7 @@ void Terrain::modif_case_detruit( Bateau &bat)
                 }
             }
         }
+        */
     }
 }
 

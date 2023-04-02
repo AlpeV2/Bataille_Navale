@@ -26,7 +26,7 @@ Bateau::Bateau(unsigned int x,unsigned int y)
     longueur=2;             //longueur du bateau
     position[0]=x;          //coordonnee donnee par x            
     position[1]=y;          // 
-    nombre_vie_restant = largeur * longueur ;
+    nombre_vie_restant = largeur * longueur;
 }
 
 Bateau::~Bateau(){}
@@ -54,13 +54,27 @@ void Bateau::set_largeur_longueur(unsigned int lar, unsigned int lon)
 {
     largeur = lar;
     longueur = lon;
+    nombre_vie_restant = largeur * longueur;
 }
 
 
 // permet de savoir si le bateau est touché, et modifie son état de santé
 bool Bateau::touche(const Attaque &atq)
 {
-   for (unsigned int i=get_pos_x();i<=get_pos_x();i++)
+
+    for(unsigned int i = get_pos_x();i<get_pos_x()+get_largeur();i++)
+    {
+        for (unsigned int j = get_pos_y()-get_longueur()+1;j<=get_pos_y();j++)
+        {
+            if((atq.get_coord_x()==i)&&(atq.get_coord_y()==j))
+                {
+                    nombre_vie_restant--;
+                    cout << "nombre de vie restant : " << nombre_vie_restant << endl;
+                    return true;           
+                }
+        }
+    }
+   /*for (unsigned int i=get_pos_x();i<=get_pos_x();i++)
    {
         for (unsigned int j= get_pos_y()-get_largeur();j<get_longueur();j++)
         {
@@ -83,7 +97,7 @@ bool Bateau::touche(const Attaque &atq)
                         return true;           
                     }
                 }
-        }
+        }*/
     return false;
 }
 

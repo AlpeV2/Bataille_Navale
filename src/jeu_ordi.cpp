@@ -98,7 +98,17 @@ bool Jeu_ordi::mauvais_placement(const Bateau& B)
     {
         return true;
     }
-
+    for(unsigned int i = B.get_pos_x();i<B.get_pos_x()+B.get_largeur();i++)
+    {
+        for (unsigned int j = B.get_pos_y()-B.get_longueur()+1;j<=B.get_pos_y();j++)
+        {
+            if(map.get_case(i,j)==Terrain::OCCUPE)
+            {
+                return true;
+            }
+        }
+    }
+    /*
     for(unsigned int i = B.get_pos_x();i<B.get_largeur()+B.get_pos_x();i++)
     {
         for(unsigned int j = B.get_pos_y();j>B.get_pos_y()-B.get_longueur();j--)
@@ -108,7 +118,7 @@ bool Jeu_ordi::mauvais_placement(const Bateau& B)
                 return true;
             }
         }
-    }
+    }*/
 
     return false;
 }
