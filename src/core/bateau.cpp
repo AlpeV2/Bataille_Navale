@@ -1,7 +1,7 @@
-#include<iostream>
-#include<assert.h>
-#include"bateau.h"
-#include"terrain.h"
+#include <iostream>
+#include <assert.h>
+#include "bateau.h"
+#include "terrain.h"
 
 using namespace std;
 
@@ -69,7 +69,7 @@ bool Bateau::touche(const Attaque &atq)
             if((atq.get_coord_x()==i)&&(atq.get_coord_y()==j))
                 {
                     nombre_vie_restant--;
-                    cout << "nombre de vie restant : " << nombre_vie_restant << endl;
+                    //cout << "nombre de vie restant : " << nombre_vie_restant << endl;
                     return true;           
                 }
         }

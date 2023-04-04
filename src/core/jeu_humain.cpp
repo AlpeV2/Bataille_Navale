@@ -1,4 +1,5 @@
 #include "jeu_humain.h"
+#include "jeu_ordi.h"
 #include "attaque.h"
 #include <iostream>
 #include <assert.h>
@@ -12,11 +13,10 @@ Jeu_humain::Jeu_humain()
     string choix_placement;
     string strx;
     string stry;
-
+    
     cout<<"choix placement : 'oui' autre chose sinon "<<endl;
     getline(cin, choix_placement);
    
-    
     nombre_bateau = 6;
     Bateau B;
     if(choix_placement == "oui")
@@ -87,6 +87,53 @@ void Jeu_humain::rand_x_y()
     y = rand()%16;
 }
 
+void Jeu_humain::action_humain(Jeu_ordi &JO)
+{
+    cout << "votre tour " << endl;
+    Attaque atqtempH(0,0);
+    bool est_toucheH;
+    int id_bateau_touche=-1;
+
+    do 
+    {
+        atqtempH = attaquer();
+
+    }while(!atqtempH.attaquable(JO.map));
+
+    est_toucheH = false;
+
+    for (unsigned int i = 0; i < JO.get_nombre_bateau() ; i++)
+    {
+        if(JO.GetBateau(i).touche(atqtempH))
+        {
+            id_bateau_touche = i;
+            est_toucheH = true;
+            break;
+        }
+    }
+    
+    if (est_toucheH)
+    {
+        if(JO.bateau_detruit())
+        {
+            JO.map.modif_case_detruit(JO.GetBateau(id_bateau_touche));
+            cout<<"bien joué bateau détruit"<<endl;
+            JO.enleve_bateau_vector(id_bateau_touche);
+        }
+        else
+        {
+            JO.map.modif_case_touche(atqtempH);
+            cout << "bateau touché !" << endl;
+        }
+    }
+    else
+    {
+        JO.map.modif_case_attaque(atqtempH);
+        cout << "bateau raté !" << endl;
+    }
+}
+
+
 unsigned int Jeu_humain::get_nombre_bateau()const
 {
     return nombre_bateau;
@@ -121,9 +168,6 @@ void Jeu_humain::enleve_bateau_vector(int i)
 {
     ship.erase(ship.begin()+i);
 }
-
-
-
 
 
 Attaque Jeu_humain::attaquer(){
@@ -202,7 +246,6 @@ void Jeu_humain::test_regression()
         }
         test_humain.map.modif_case_attaque(test_humain.attaquer());
         cout<<"affichage du terrain local pour le jeu huamin"<<endl;
-        test_humain.map.affichage_terrain();
     }
     
     Bateau test1_bateau(4,2);

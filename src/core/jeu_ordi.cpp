@@ -1,7 +1,7 @@
 #include "jeu_ordi.h"
-#include "attaque.h"
+#include "jeu_humain.h"
 #include <iostream>
-#include<assert.h>
+#include <assert.h>
 
 using namespace std;
 
@@ -36,6 +36,56 @@ Jeu_ordi::Jeu_ordi()
 
 
 Jeu_ordi::~Jeu_ordi(){}
+
+void Jeu_ordi::action_ordi(Jeu_humain& JH)
+{
+    Attaque atqtempO(0,0);
+    int id_bateau_touche=-1;
+    bool est_toucheO;
+    cout << "tour adverse " << endl;
+
+    do
+    {
+        atqtempO = attaquer();
+        
+    }while(!atqtempO.attaquable(JH.map));
+
+    est_toucheO = false;
+
+    for (unsigned int i = 0; i < JH.get_nombre_bateau() ; i++)
+    {
+        if(JH.GetBateau(i).touche(atqtempO))
+        {
+            est_toucheO = true;
+            break;
+        }
+    }
+    
+    if (est_toucheO)
+    {
+        if(JH.bateau_detruit())
+        {
+            JH.map.modif_case_detruit(JH.GetBateau(id_bateau_touche));
+            JH.enleve_bateau_vector(id_bateau_touche);
+            cout << "l'ordi a tiré en : (" << atqtempO.get_coord_x() << "," << atqtempO.get_coord_y() << ")" << endl;
+            cout<<"l'ordinateur à détruit un de vos bateau"<<endl;
+        }
+        else
+        {
+            JH.map.modif_case_touche(atqtempO);
+            cout << "l'ordi a tiré en : (" << atqtempO.get_coord_x() << "," << atqtempO.get_coord_y() << ")" << endl;
+            cout << "bateau touché !" << endl;  
+        }
+            
+    }
+    else
+    {
+        JH.map.modif_case_attaque(atqtempO);
+        cout << "l'ordi a tiré en : (" << atqtempO.get_coord_x() << "," << atqtempO.get_coord_y() << ")" << endl;
+        cout << "bateau raté !" << endl;
+    }
+}
+
 
 unsigned int Jeu_ordi::get_nombre_bateau()const
 {

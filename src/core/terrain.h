@@ -19,8 +19,6 @@ public:
     void modif_case_attaque (const Attaque &att);
     void modif_case_touche (const Attaque &atq);
     void modif_case_detruit ( Bateau &bat);
-    void affichage_terrain_ordi();
-    void affichage_terrain();
 
     //ACCESSEUR
     unsigned int get_taille_terrain()const{return taille_terrain;}

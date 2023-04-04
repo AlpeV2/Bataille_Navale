@@ -1,15 +1,18 @@
-#ifndef JEU_HUMAIN_H
-#define JEU_HUMAIN_H
+#ifndef JEU_ORDI_H
+#define JEU_ORDI_H
 
 #include "ordinateur.h"
 #include "terrain.h"
 #include "bateau.h"
+#include "jeu_humain.h"
 
 class Attaque;
 
-class Jeu_humain{
+
+class Jeu_ordi{
 
 private :
+    Ordinateur ordi;
     
     unsigned int x;
     unsigned int y;
@@ -19,21 +22,20 @@ private :
 public :
     
     Terrain map;
-    Jeu_humain();
-    ~Jeu_humain();
-    const Bateau& GetBateau(int i )const {return ship[i];}
+    Jeu_ordi();
+    ~Jeu_ordi();
+    const Bateau& GetBateau(int i )const{return ship[i];}
     Bateau& GetBateau(int i ) {return ship[i];}
     unsigned int get_nombre_bateau()const;
-    bool perdu();
     bool bateau_detruit();
-    void enleve_bateau_vector(int i);
+    void enleve_bateau_vector(int i );
+    bool perdu();
+    void rand_x_y();
     Attaque attaquer();
     bool mauvais_placement(const Bateau& B);
-    void test_regression();
     void affiche_vector()const;
-
-    void rand_x_y();
-
+    void action_ordi(Jeu_humain& JH);
+    void test_regression();
 };
 
 

@@ -1,7 +1,7 @@
-#include<iostream>
-#include<assert.h>
+#include <iostream>
+#include <assert.h>
 #include "attaque.h"
-#include"terrain.h"
+#include "terrain.h"
 
 using namespace std;
 
