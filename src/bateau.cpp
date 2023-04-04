@@ -74,30 +74,7 @@ bool Bateau::touche(const Attaque &atq)
                 }
         }
     }
-   /*for (unsigned int i=get_pos_x();i<=get_pos_x();i++)
-   {
-        for (unsigned int j= get_pos_y()-get_largeur();j<get_longueur();j++)
-        {
-            if((atq.get_coord_x()==i)&&(atq.get_coord_y()==j))
-                {
-                    
-                    nombre_vie_restant--;
-                    return true;           
-                }
-        }
-   }
-   for(unsigned int i =get_pos_x();i<get_largeur()+get_pos_x();i++)
-        {
-            for(unsigned int j = get_pos_y();j>get_pos_y()-get_longueur();j--)
-                {
-                    if((atq.get_coord_x()==i)&&(atq.get_coord_y()==j))
-                    {
-                        
-                        nombre_vie_restant--;
-                        return true;           
-                    }
-                }
-        }*/
+
     return false;
 }
 

@@ -1,4 +1,4 @@
-#include "jeu.h"
+#include "texte/jeu.h"
 #include <iostream>
 #include <unistd.h>
 

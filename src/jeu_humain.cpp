@@ -166,21 +166,6 @@ bool Jeu_humain::mauvais_placement(const Bateau& B)
         }
     }
     
-
-    /*
-    for(unsigned int i = B.get_pos_x();i<B.get_largeur()+B.get_pos_x();i++)
-    {
-        for(unsigned int j = B.get_pos_y();j>B.get_pos_y()-B.get_longueur();j--)
-        {
-           if(map.get_case(i,j)==Terrain::OCCUPE)
-            {
-                cout<<"Bateau sur un autre"<<endl;
-                cout << "En: " << i << ", " << j << std::endl;
-                return true;
-            }
-        }
-    }*/
-
     return false;
 }
 

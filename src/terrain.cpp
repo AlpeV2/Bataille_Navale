@@ -41,30 +41,6 @@ void Terrain::modif_case_bateau (const Bateau &bat)
             Tableau2D[i][j]=OCCUPE;
         }
     }
-
-    /*if(bat.get_pos_y()==bat.get_longueur()-1)
-    {
-        for (unsigned int i = 0;i<=bat.get_pos_y();i++)
-        {
-            for(unsigned int j = bat.get_pos_x();j<bat.get_largeur()+bat.get_pos_x();j++)
-            {
-                Tableau2D[j][bat.get_pos_y()-i]=OCCUPE;
-            }
-        }
-         
-     
-    }
-    else
-    {
-        for(unsigned int i = bat.get_pos_x();i<bat.get_largeur()+bat.get_pos_x();i++)
-        {
-            for(unsigned int j = bat.get_pos_y();j>bat.get_pos_y()-bat.get_longueur();j--)
-            {
-                Tableau2D[i][j]=OCCUPE;
-            }
-        }
-    }
-*/
 }
 //Permet de modifier la case du terrain en plaçant un tir
 void Terrain::modif_case_attaque (const Attaque &att){
@@ -89,26 +65,6 @@ void Terrain::modif_case_detruit(Bateau &bat)
                 Tableau2D[i][j]=DETRUIT;
             }
         }
-
-
-
-        /*
-        if(bat.get_pos_y()==bat.get_longueur()-1)
-        {
-            Tableau2D[bat.get_pos_x()][bat.get_pos_y()]=DETRUIT;
-            Tableau2D[bat.get_pos_x()][bat.get_longueur()-bat.get_longueur()]=DETRUIT;
-        }
-        else
-        {
-            for(unsigned int i = bat.get_pos_x();i<bat.get_largeur()+bat.get_pos_x();i++)
-            {
-                for(unsigned int j = bat.get_pos_y();j>bat.get_pos_y()-bat.get_longueur();j--)
-                {
-                    Tableau2D[i][j]=DETRUIT;
-                }
-            }
-        }
-        */
     }
 }
 

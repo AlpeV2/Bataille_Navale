@@ -5,7 +5,7 @@
 #include "jeu_ordi.h"
 #include "ordinateur.h"
 #include "terrain.h"
-#include "jeu.h"
+#include "texte/jeu.h"
 #include <stdlib.h>
 #include <time.h>
 
