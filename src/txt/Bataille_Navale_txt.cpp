@@ -19,7 +19,8 @@ int main (void)
     cout << "début du main " << endl;
 
 
-    Jeu j;
+    Jeu_txt j;
+    j.settings();
     j.run();
 
     return 0;

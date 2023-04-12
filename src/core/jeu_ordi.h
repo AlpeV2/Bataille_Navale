@@ -29,7 +29,10 @@ public :
     const Bateau& get_bateau(int i)const;
     Bateau& get_bateau(int i);
     unsigned int get_nombre_bateau()const;
+
+    void set_nbr_bateau(unsigned int n);
     
+    void set_bateau();
     bool bateau_detruit();
     void enleve_bateau_vector(int i );
     bool perdu();

@@ -5,6 +5,12 @@
 
 using namespace std;
 
+Attaque::Attaque()
+{
+    coord[0] = 0;
+    coord[1] = 0;
+}
+
 Attaque::Attaque(unsigned int coordx,unsigned int coordy) 
 {
     coord[0] = coordx;

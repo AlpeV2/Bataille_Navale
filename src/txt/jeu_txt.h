@@ -12,14 +12,14 @@
 using namespace std;
 
 
-class Jeu {
+class Jeu_txt {
 
 public :
     Jeu_humain JH;
     Jeu_ordi JO;
-    Jeu();
+    Jeu_txt();
+    void settings();
     void run();
-
 };
 
 #endif

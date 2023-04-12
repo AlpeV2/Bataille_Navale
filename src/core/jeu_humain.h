@@ -5,6 +5,8 @@
 #include "terrain.h"
 #include "bateau.h"
 
+using namespace std;
+
 class Attaque;
 class Jeu_ordi;
 
@@ -12,11 +14,12 @@ class Jeu_humain{
 
 private :
     
-    unsigned int x;
-    unsigned int y;
     unsigned int nombre_bateau;
-    std::vector<Bateau> ship;
     Terrain map;
+    Attaque attaque_membre;
+    unsigned int nbr_bat;
+
+    vector<Bateau> ship;
 
 public :
     
@@ -28,16 +31,19 @@ public :
     Bateau& get_bateau(int i);
     unsigned int get_nombre_bateau()const;
 
+    void set_bateau(Bateau B);
+    void set_nbr_bateau(unsigned int n);
+
+    void update_map();
     bool perdu();
     bool bateau_detruit();
     void enleve_bateau_vector(int i);
-    Attaque attaquer();
+    void attaquer(const Attaque &A);
     bool mauvais_placement(const Bateau& B);
+    bool mauvaise_attaque(Attaque A, const Jeu_ordi &JO);
     void test_regression();
     void affiche_vector()const;
     void action_humain(Jeu_ordi& JO);
-    void rand_x_y();
-
 
     void modif_case_detruit(const Bateau& B);
     void modif_case_touche(const Attaque& atq);

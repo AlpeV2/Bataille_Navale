@@ -6,7 +6,7 @@ class Attaque {
 
 public:
 
-    
+    Attaque();
     Attaque(unsigned int coordx, unsigned int coordy);
     ~Attaque();
 

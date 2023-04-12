@@ -33,7 +33,6 @@ Terrain::~Terrain(){
 //Permet de modifier la case du terrain en plaçant un bateau
 void Terrain::modif_case_bateau (const Bateau &bat) 
 {
-
     for(unsigned int i = bat.get_pos_x();i<bat.get_pos_x()+bat.get_largeur();i++)
     {
         for (unsigned int j = bat.get_pos_y()-bat.get_longueur()+1;j<=bat.get_pos_y();j++)

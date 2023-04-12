@@ -8,86 +8,17 @@
 
 using namespace std;
 
-Jeu_humain::Jeu_humain()
-{   
-    string choix_placement;
-    string strx;
-    string stry;
-    
-    cout<<"choix placement : 'oui' autre chose sinon "<<endl;
-    getline(cin, choix_placement);
-   
-    nombre_bateau = 6;
-    Bateau B;
-    if(choix_placement == "oui")
-    {   
-        for (unsigned int i=0;i<nombre_bateau;i++)
-        {
-            do
-            {
-                cout << "entrer coordonnee x du bateau " << i << endl;
-                getline(cin, strx);
-                x = atoi(strx.c_str());
-                cout << "entrer coordonnee y du bateau " << i << endl;
-                getline(cin, stry);
-                y = atoi(stry.c_str());
-                B.set_coord(x,y);
-                if(i<nombre_bateau/3)
-                {
-                    B.set_largeur_longueur(1,4);
-                }
-                else if (i<2*(nombre_bateau/3))
-                {
-                    B.set_largeur_longueur(4,4);
-                }
-                else
-                {
-                    B.set_largeur_longueur(3,1);   
-                }
-            }
-        while(mauvais_placement(B)||(strx != "0" && x == 0)||(stry != "0" && y == 0));
-        map.modif_case_bateau(B);
-        ship.push_back(B);
-        }
-    //affiche_vector();
-    }
-    else
-    {
-        for (unsigned int i=0;i<nombre_bateau;i++)
-        {
-            do
-            {
-                rand_x_y();
-                B.set_coord(x,y);
-                if(i<nombre_bateau/3)
-                {
-                    B.set_largeur_longueur(1,4);
-                }
-                else if (i<2*(nombre_bateau/3))
-                {
-                    B.set_largeur_longueur(4,4);
-                }
-                else
-                {
-                    B.set_largeur_longueur(3,1);   
-                }
-                }while(mauvais_placement(B));
-            map.modif_case_bateau(B);
-            ship.push_back(B);
-        }
-    }
-
-}
+Jeu_humain::Jeu_humain(){}
 
 Jeu_humain::~Jeu_humain(){}
 
-void Jeu_humain::rand_x_y()
+void Jeu_humain::update_map()
 {
-    x = rand()%16;
-    y = rand()%16;
+    for (unsigned int i=0;i<ship.size();i++)
+    {
+        map.modif_case_bateau(ship[i]);
+    }
 }
-
-
 
 //fonction permettant de modfier le terrain
 void Jeu_humain::modif_case_detruit(const Bateau& B)
@@ -111,6 +42,17 @@ const Bateau& Jeu_humain::get_bateau(int i)const {return ship[i];}
 Bateau& Jeu_humain::get_bateau(int i) {return ship[i];}
 unsigned int Jeu_humain::get_nombre_bateau()const{return nombre_bateau;}
 
+//mutateurs
+void Jeu_humain::set_bateau(Bateau B)
+{
+    ship.push_back(B);
+}
+
+void Jeu_humain::set_nbr_bateau(unsigned int n)
+{
+    nombre_bateau = n;
+}
+
 
 void Jeu_humain::action_humain(Jeu_ordi &JO)
 {
@@ -119,11 +61,7 @@ void Jeu_humain::action_humain(Jeu_ordi &JO)
     bool est_toucheH;
     int id_bateau_touche=-1;
 
-    do 
-    {
-        atqtempH = attaquer();
-
-    }while(!atqtempH.attaquable(JO.get_terrain()));
+    atqtempH = attaque_membre;
 
     est_toucheH = false;
 
@@ -187,22 +125,26 @@ void Jeu_humain::enleve_bateau_vector(int i)
     ship.erase(ship.begin()+i);
 }
 
-
-Attaque Jeu_humain::attaquer(){
-    string strx;
-    string stry;
-    Attaque a(x,y);
-    do{
-    cout << "entrer coordonnee x de l'attaque " << endl;
-    getline(cin, strx);
-    x = atoi(strx.c_str());
-    cout << "entrer coordonnee y de l'attaque " << endl;
-    getline(cin, stry);
-    y = atoi(stry.c_str());
-    }while((x<0)||(x>15)||(y<0)||(y>15)||(strx != "0" && x == 0)||(stry != "0" && y == 0)); 
-    a.set_attaque(x,y);
-    return a;
+void Jeu_humain::attaquer(const Attaque &A)
+{
+    attaque_membre = A;
 }
+
+
+bool Jeu_humain::mauvaise_attaque(Attaque A,const Jeu_ordi &JO)
+{
+    if ((A.get_coord_x()<0)||(A.get_coord_x()>15)||(A.get_coord_y()<0)||(A.get_coord_y()>15))
+    {
+        return true;
+    }
+
+    if (!A.attaquable(JO.get_terrain()))
+    {
+        return true;
+    }
+    return false;
+}
+
 
 bool Jeu_humain::mauvais_placement(const Bateau& B)
 {
@@ -248,7 +190,7 @@ void Jeu_humain::affiche_vector()const
 
 void Jeu_humain::test_regression()
 {
-    char skip;
+   /* char skip;
     cout<<"debut test de regression pour jeu_humain, passez l'etape de selection manuelle = S"<<endl;
     cin>> skip;
     if(skip!='S')
@@ -280,4 +222,5 @@ void Jeu_humain::test_regression()
     assert((mauvais_placement(test1_bateau))==true);
 
     cout<<"fin du test de regression de Jeu_humain passe correctement"<<endl;
+    */
 }

@@ -6,38 +6,25 @@
 using namespace std;
 
 
-Jeu_ordi::Jeu_ordi()
-{
-    nombre_bateau = 6;
-    Bateau B;
-    for (unsigned int i=0;i<nombre_bateau;i++)
-        {
-            do
-            {
-                rand_x_y();
-                B.set_coord(x,y);
-                if(i<nombre_bateau/3)
-                {
-                    B.set_largeur_longueur(1,4);
-                }
-                else if (i<2*(nombre_bateau/3))
-                {
-                    B.set_largeur_longueur(4,4);
-                }
-                else
-                {
-                    B.set_largeur_longueur(3,1);   
-                }
-                }while(mauvais_placement(B));
-            map.modif_case_bateau(B);
-            ship.push_back(B);
-        }
-}
-
+Jeu_ordi::Jeu_ordi(){}
 
 Jeu_ordi::~Jeu_ordi(){}
 
 
+void Jeu_ordi::set_bateau()
+{
+    Bateau B;
+    do
+    {
+        rand_x_y();
+        B.set_coord(x,y);
+        B.set_largeur_longueur(1,3);   
+
+    }while(mauvais_placement(B));
+    map.modif_case_bateau(B);
+    ship.push_back(B);
+
+}
 
 //fonction permettant de modfier le terrain
 void Jeu_ordi::modif_case_detruit(const Bateau& B)
@@ -57,11 +44,15 @@ void Jeu_ordi::modif_case_attaque(const Attaque& atq)
 
 //accesseurs
 const Terrain& Jeu_ordi::get_terrain()const {return map;}
-const Bateau& Jeu_ordi::get_bateau(int i)const {return ship[i];}
+const Bateau& Jeu_ordi::get_bateau(int i)const {cout << "j'ai get ce bat " << i << endl;return ship[i];}
 Bateau& Jeu_ordi::get_bateau(int i) {return ship[i];}
 unsigned int Jeu_ordi::get_nombre_bateau()const {return nombre_bateau;}
 
-
+//mutateurs
+void Jeu_ordi::set_nbr_bateau(unsigned int n)
+{
+    nombre_bateau = n;
+}
 
 void Jeu_ordi::action_ordi(Jeu_humain& JH)
 {
