@@ -38,11 +38,11 @@ void Affichage_jeu::boucle_jeu()
         afficher_menu(menu);
     }while(menu);
 
-    bool fini = false;
+    /*bool fini = false;
     do
     {
         afficher_jeu(fini);
-    }while(!fini)
+    }while(!fini)*/
     
 
 }
@@ -108,8 +108,8 @@ void Affichage_jeu::afficher_menu(bool &menu)
 
 void Affichage_jeu::afficher_jeu(bool &fini)
 {
-    afficher_terrainH();
-    afficher_terrainO();    
+    //afficher_terrainH();
+   // afficher_terrainO();    
 }
 
 

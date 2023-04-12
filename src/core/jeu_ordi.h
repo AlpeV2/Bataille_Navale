@@ -18,15 +18,18 @@ private :
     unsigned int y;
     unsigned int nombre_bateau;
     std::vector<Bateau> ship;
-
+    Terrain map;
 public :
     
-    Terrain map;
+    
     Jeu_ordi();
     ~Jeu_ordi();
-    const Bateau& GetBateau(int i )const{return ship[i];}
-    Bateau& GetBateau(int i ) {return ship[i];}
+
+    const Terrain& get_terrain()const;
+    const Bateau& get_bateau(int i)const;
+    Bateau& get_bateau(int i);
     unsigned int get_nombre_bateau()const;
+    
     bool bateau_detruit();
     void enleve_bateau_vector(int i );
     bool perdu();
@@ -36,6 +39,10 @@ public :
     void affiche_vector()const;
     void action_ordi(Jeu_humain& JH);
     void test_regression();
+
+    void modif_case_detruit(const Bateau& B);
+    void modif_case_touche(const Attaque& atq);
+    void modif_case_attaque(const Attaque& atq);
 };
 
 

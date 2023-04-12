@@ -1,13 +1,13 @@
-all: bin/Bataille_Navale bin/test obj/terrain.o obj/bateau.o obj/attaque.o obj/ordinateur.o obj/jeu_ordi.o obj/jeu_humain.o obj/jeu.o obj/affichage_texte.o obj/Bataille_Navale.o
+txt : bin/Bataille_Navale_txt bin/test obj/terrain.o obj/bateau.o obj/attaque.o obj/ordinateur.o obj/jeu_ordi.o obj/jeu_humain.o obj/jeu_txt.o obj/affichage_texte.o obj/Bataille_Navale_txt.o
 
-bin/Bataille_Navale : obj/Bataille_Navale.o obj/ordinateur.o obj/attaque.o obj/bateau.o obj/terrain.o obj/jeu_humain.o obj/jeu_ordi.o  obj/jeu.o obj/affichage_texte.o
-	g++ -g obj/Bataille_Navale.o obj/ordinateur.o obj/attaque.o obj/bateau.o obj/terrain.o obj/jeu_humain.o obj/jeu_ordi.o  obj/jeu.o obj/affichage_texte.o -o bin/Bataille_Navale
+bin/Bataille_Navale_txt : obj/Bataille_Navale_txt.o obj/ordinateur.o obj/attaque.o obj/bateau.o obj/terrain.o obj/jeu_humain.o obj/jeu_ordi.o  obj/jeu_txt.o obj/affichage_texte.o
+	g++ -g obj/Bataille_Navale_txt.o obj/ordinateur.o obj/attaque.o obj/bateau.o obj/terrain.o obj/jeu_humain.o obj/jeu_ordi.o  obj/jeu_txt.o obj/affichage_texte.o -o bin/Bataille_Navale_txt
 
-bin/test : obj/test.o obj/ordinateur.o obj/attaque.o obj/bateau.o obj/terrain.o obj/jeu_humain.o obj/jeu_ordi.o  obj/jeu.o obj/affichage_texte.o
-	g++ -g obj/test.o obj/ordinateur.o obj/attaque.o obj/bateau.o obj/terrain.o obj/jeu_humain.o obj/jeu_ordi.o  obj/jeu.o obj/affichage_texte.o -o bin/test
+bin/test : obj/test.o obj/ordinateur.o obj/attaque.o obj/bateau.o obj/terrain.o obj/jeu_humain.o obj/jeu_ordi.o  obj/jeu_txt.o obj/affichage_texte.o
+	g++ -g obj/test.o obj/ordinateur.o obj/attaque.o obj/bateau.o obj/terrain.o obj/jeu_humain.o obj/jeu_ordi.o  obj/jeu_txt.o obj/affichage_texte.o -o bin/test
 
-obj/Bataille_Navale.o : src/core/Bataille_Navale.cpp src/core/ordinateur.h src/core/attaque.h src/core/bateau.h src/core/terrain.h  src/core/jeu_humain.h src/core/jeu_ordi.h src/core/jeu.h
-	g++ -g -c -Wall src/core/Bataille_Navale.cpp -o obj/Bataille_Navale.o
+obj/Bataille_Navale_txt.o : src/txt/Bataille_Navale_txt.cpp src/core/ordinateur.h src/core/attaque.h src/core/bateau.h src/core/terrain.h  src/core/jeu_humain.h src/core/jeu_ordi.h src/txt/jeu_txt.h
+	g++ -g -c -Wall src/txt/Bataille_Navale_txt.cpp -o obj/Bataille_Navale_txt.o
 
 obj/test.o : src/core/ordinateur.h src/core/attaque.h src/core/bateau.h src/core/terrain.h src/txt/affichage_texte.h
 	g++ -g -c -Wall src/core/test.cpp -o obj/test.o
@@ -30,8 +30,8 @@ obj/jeu_ordi.o : src/core/bateau.h src/core/terrain.h src/core/jeu_humain.h
 obj/jeu_humain.o : src/core/bateau.h src/core/terrain.h src/core/jeu_ordi.h
 	g++ -g -c -Wall src/core/jeu_humain.cpp -o obj/jeu_humain.o
 
-obj/jeu.o : src/core/jeu_ordi.h src/core/jeu_humain.h src/core/bateau.h src/txt/affichage_texte.h
-	g++ -g -c -Wall src/core/jeu.cpp -o obj/jeu.o
+obj/jeu_txt.o : src/core/jeu_ordi.h src/core/jeu_humain.h src/core/bateau.h src/txt/affichage_texte.h
+	g++ -g -c -Wall src/txt/jeu_txt.cpp -o obj/jeu_txt.o
 
 obj/affichage_texte.o : src/core/terrain.h
 	g++ -g -c -Wall src/txt/affichage_texte.cpp -o obj/affichage_texte.o

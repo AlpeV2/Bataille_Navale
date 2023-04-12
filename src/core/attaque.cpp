@@ -16,27 +16,14 @@ Attaque::~Attaque(){}
 //permet de verifier si les coordonnées données sont valides pour l'attaque
 bool Attaque::attaquable(const Terrain& ter) 
 {
-    if(ter.attaquable_terrain(coord[0],coord[1]))
-    {
-        return true;
-    }
-    else
-    {
-        return false;
-    }
+    return ter.attaquable_terrain(coord[0],coord[1]);
 }
 
 //obtenir la coordonnée d'attaque x 
-unsigned int Attaque::get_coord_x()const 
-{
-    return coord[0];
-}
+unsigned int Attaque::get_coord_x()const {return coord[0];}
 
 //obtenir la coordonnée d'attaque y 
-unsigned int Attaque::get_coord_y()const 
-{
-    return coord[1];
-}
+unsigned int Attaque::get_coord_y()const {return coord[1];}
 
 //modifie les coordonnées de l'attaque
 void Attaque:: set_attaque(unsigned int x,unsigned int y)

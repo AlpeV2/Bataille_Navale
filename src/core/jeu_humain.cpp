@@ -87,6 +87,31 @@ void Jeu_humain::rand_x_y()
     y = rand()%16;
 }
 
+
+
+//fonction permettant de modfier le terrain
+void Jeu_humain::modif_case_detruit(const Bateau& B)
+{
+    map.modif_case_detruit(B);
+}
+
+void Jeu_humain::modif_case_touche(const Attaque& atq)
+{
+    map.modif_case_touche(atq);
+}
+
+void Jeu_humain::modif_case_attaque(const Attaque& atq)
+{
+    map.modif_case_attaque(atq);
+}
+
+//accesseurs
+const Terrain& Jeu_humain::get_terrain()const {return map;}
+const Bateau& Jeu_humain::get_bateau(int i)const {return ship[i];}
+Bateau& Jeu_humain::get_bateau(int i) {return ship[i];}
+unsigned int Jeu_humain::get_nombre_bateau()const{return nombre_bateau;}
+
+
 void Jeu_humain::action_humain(Jeu_ordi &JO)
 {
     cout << "votre tour " << endl;
@@ -98,13 +123,13 @@ void Jeu_humain::action_humain(Jeu_ordi &JO)
     {
         atqtempH = attaquer();
 
-    }while(!atqtempH.attaquable(JO.map));
+    }while(!atqtempH.attaquable(JO.get_terrain()));
 
     est_toucheH = false;
 
     for (unsigned int i = 0; i < JO.get_nombre_bateau() ; i++)
     {
-        if(JO.GetBateau(i).touche(atqtempH))
+        if(JO.get_bateau(i).touche(atqtempH))
         {
             id_bateau_touche = i;
             est_toucheH = true;
@@ -116,28 +141,21 @@ void Jeu_humain::action_humain(Jeu_ordi &JO)
     {
         if(JO.bateau_detruit())
         {
-            JO.map.modif_case_detruit(JO.GetBateau(id_bateau_touche));
+            JO.modif_case_detruit(JO.get_bateau(id_bateau_touche));
             cout<<"bien joué bateau détruit"<<endl;
             JO.enleve_bateau_vector(id_bateau_touche);
         }
         else
         {
-            JO.map.modif_case_touche(atqtempH);
+            JO.modif_case_touche(atqtempH);
             cout << "bateau touché !" << endl;
         }
     }
     else
     {
-        JO.map.modif_case_attaque(atqtempH);
+        JO.modif_case_attaque(atqtempH);
         cout << "bateau raté !" << endl;
     }
-}
-
-
-unsigned int Jeu_humain::get_nombre_bateau()const
-{
-    return nombre_bateau;
-
 }
 
 

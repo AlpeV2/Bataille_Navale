@@ -54,19 +54,26 @@ void Terrain::modif_case_touche(const Attaque &atq)
 
 }
 
-void Terrain::modif_case_detruit(Bateau &bat)
+void Terrain::modif_case_detruit(const Bateau &bat)
 {
-    if(bat.est_en_vie()==false)
+    for(unsigned int i = bat.get_pos_x();i<bat.get_pos_x()+bat.get_largeur();i++)
     {
-        for(unsigned int i = bat.get_pos_x();i<bat.get_pos_x()+bat.get_largeur();i++)
+        for (unsigned int j = bat.get_pos_y()-bat.get_longueur()+1;j<=bat.get_pos_y();j++)
         {
-            for (unsigned int j = bat.get_pos_y()-bat.get_longueur()+1;j<=bat.get_pos_y();j++)
-            {
-                Tableau2D[i][j]=DETRUIT;
-            }
+            Tableau2D[i][j]=DETRUIT;
         }
     }
+    
 }
+
+bool Terrain::attaquable_terrain(int x, int y) const 
+{ 
+    return (Tableau2D[x][y]==OCCUPE || Tableau2D[x][y]==VIDE); 
+} 
+
+
+//accesseur
+unsigned int Terrain::get_taille_terrain()const{return taille_terrain;}
 
 void Terrain::test_regression()
 {

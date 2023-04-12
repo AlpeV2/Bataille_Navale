@@ -1,4 +1,4 @@
-#include "jeu.h"
+#include "jeu_txt.h"
 #include <iostream>
 #include <unistd.h>
 
@@ -12,14 +12,14 @@ void Jeu::run()
     do
     {
         JH.action_humain(JO);
-        Affichage_texte(JO.map,0);
+        Affichage_texte(JO.get_terrain(),1); //1 pour afficher les bateau 0 sinon
 
-        sleep(5);
+        //sleep(5);
 
         JO.action_ordi(JH);
-        Affichage_texte(JH.map,1);
+        Affichage_texte(JH.get_terrain(),1);
 
-        sleep(5);
+        //sleep(5);
 
     } while (!JH.perdu() && !JO.perdu());
     

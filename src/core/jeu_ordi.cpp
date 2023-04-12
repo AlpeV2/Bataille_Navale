@@ -37,6 +37,32 @@ Jeu_ordi::Jeu_ordi()
 
 Jeu_ordi::~Jeu_ordi(){}
 
+
+
+//fonction permettant de modfier le terrain
+void Jeu_ordi::modif_case_detruit(const Bateau& B)
+{
+    map.modif_case_detruit(B);
+}
+
+void Jeu_ordi::modif_case_touche(const Attaque& atq)
+{
+    map.modif_case_touche(atq);
+}
+
+void Jeu_ordi::modif_case_attaque(const Attaque& atq)
+{
+    map.modif_case_attaque(atq);
+}
+
+//accesseurs
+const Terrain& Jeu_ordi::get_terrain()const {return map;}
+const Bateau& Jeu_ordi::get_bateau(int i)const {return ship[i];}
+Bateau& Jeu_ordi::get_bateau(int i) {return ship[i];}
+unsigned int Jeu_ordi::get_nombre_bateau()const {return nombre_bateau;}
+
+
+
 void Jeu_ordi::action_ordi(Jeu_humain& JH)
 {
     Attaque atqtempO(0,0);
@@ -48,13 +74,13 @@ void Jeu_ordi::action_ordi(Jeu_humain& JH)
     {
         atqtempO = attaquer();
         
-    }while(!atqtempO.attaquable(JH.map));
+    }while(!atqtempO.attaquable(JH.get_terrain()));
 
     est_toucheO = false;
 
     for (unsigned int i = 0; i < JH.get_nombre_bateau() ; i++)
     {
-        if(JH.GetBateau(i).touche(atqtempO))
+        if(JH.get_bateau(i).touche(atqtempO))
         {
             est_toucheO = true;
             break;
@@ -65,14 +91,14 @@ void Jeu_ordi::action_ordi(Jeu_humain& JH)
     {
         if(JH.bateau_detruit())
         {
-            JH.map.modif_case_detruit(JH.GetBateau(id_bateau_touche));
+            JH.modif_case_detruit(JH.get_bateau(id_bateau_touche));
             JH.enleve_bateau_vector(id_bateau_touche);
             cout << "l'ordi a tiré en : (" << atqtempO.get_coord_x() << "," << atqtempO.get_coord_y() << ")" << endl;
             cout<<"l'ordinateur à détruit un de vos bateau"<<endl;
         }
         else
         {
-            JH.map.modif_case_touche(atqtempO);
+            JH.modif_case_touche(atqtempO);
             cout << "l'ordi a tiré en : (" << atqtempO.get_coord_x() << "," << atqtempO.get_coord_y() << ")" << endl;
             cout << "bateau touché !" << endl;  
         }
@@ -80,17 +106,10 @@ void Jeu_ordi::action_ordi(Jeu_humain& JH)
     }
     else
     {
-        JH.map.modif_case_attaque(atqtempO);
+        JH.modif_case_attaque(atqtempO);
         cout << "l'ordi a tiré en : (" << atqtempO.get_coord_x() << "," << atqtempO.get_coord_y() << ")" << endl;
         cout << "bateau raté !" << endl;
     }
-}
-
-
-unsigned int Jeu_ordi::get_nombre_bateau()const
-{
-    return nombre_bateau;
-
 }
 
 bool Jeu_ordi::perdu()
@@ -176,8 +195,4 @@ void Jeu_ordi::test_regression()
 {
     Jeu_ordi test_ordi;
     cout<<"";
-
-
-
-
 }
