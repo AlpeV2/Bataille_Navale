@@ -3,7 +3,7 @@
 
 int main (int argc, char** argv) {
 
-	Affichage_jeu aj(600,400);
+	Affichage_jeu aj(800,600);
 	aj.boucle_jeu();
 	return 0;
 }
