@@ -8,10 +8,13 @@
 
 using namespace std;
 
+//constructeur par défaut de Jeu_humain
 Jeu_humain::Jeu_humain(){}
 
+//destructeur de Jeu_humain
 Jeu_humain::~Jeu_humain(){}
 
+//procédure qui met à jour les bateaux sur le terrain
 void Jeu_humain::update_map()
 {
     for (unsigned int i=0;i<ship.size();i++)
@@ -33,8 +36,9 @@ void Jeu_humain::modif_case_touche(const Attaque& atq)
 
 void Jeu_humain::modif_case_attaque(const Attaque& atq)
 {
-    map.modif_case_attaque(atq);
+    map.modif_case_tirer(atq);
 }
+
 
 //accesseurs
 const Terrain& Jeu_humain::get_terrain()const {return map;}
@@ -53,7 +57,7 @@ void Jeu_humain::set_nbr_bateau(unsigned int n)
     nombre_bateau = n;
 }
 
-
+//boucle de jeu pour le jeu_humain
 void Jeu_humain::action_humain(Jeu_ordi &JO)
 {
     cout << "votre tour " << endl;
@@ -96,7 +100,7 @@ void Jeu_humain::action_humain(Jeu_ordi &JO)
     }
 }
 
-
+//fonction qui permet de savoir si l'humain à perdu
 bool Jeu_humain::perdu()
 {
     for(long unsigned int i = 0; i<ship.size(); i++)
@@ -108,6 +112,7 @@ bool Jeu_humain::perdu()
     return true;
 }
 
+//fonction qui permet de savoir si un batau est détruit
 bool Jeu_humain::bateau_detruit()
 {
     for (long unsigned int i = 0; i<ship.size();i++)
@@ -120,17 +125,19 @@ bool Jeu_humain::bateau_detruit()
     return false;
 }
 
+//procédure pour enlever le bateau du vector
 void Jeu_humain::enleve_bateau_vector(int i)
 {
     ship.erase(ship.begin()+i);
 }
 
+//procédure pour affecter une attaque à l'attaque membre
 void Jeu_humain::attaquer(const Attaque &A)
 {
     attaque_membre = A;
 }
 
-
+//fonction qui permet de savoir si l'attaque est juste
 bool Jeu_humain::mauvaise_attaque(Attaque A,const Jeu_ordi &JO)
 {
     if ((A.get_coord_x()<0)||(A.get_coord_x()>15)||(A.get_coord_y()<0)||(A.get_coord_y()>15))
@@ -145,7 +152,7 @@ bool Jeu_humain::mauvaise_attaque(Attaque A,const Jeu_ordi &JO)
     return false;
 }
 
-
+//fonction qui permet de savoir si le bateau est bien positionné
 bool Jeu_humain::mauvais_placement(const Bateau& B)
 {
     if(((B.get_pos_x()<0)
@@ -173,6 +180,7 @@ bool Jeu_humain::mauvais_placement(const Bateau& B)
     return false;
 }
 
+//procedure pour afficher le vector de bateau et leurs coordonnées
 void Jeu_humain::affiche_vector()const
 {
     cout << "bateaux du joueur : " << endl;
@@ -190,37 +198,5 @@ void Jeu_humain::affiche_vector()const
 
 void Jeu_humain::test_regression()
 {
-   /* char skip;
-    cout<<"debut test de regression pour jeu_humain, passez l'etape de selection manuelle = S"<<endl;
-    cin>> skip;
-    if(skip!='S')
-    {
-        Jeu_humain test_humain;
-        if(test_humain.perdu())
-        {
-            cout<<"vous êtes mort"<<endl;
-        }
-        else
-        {
-            cout<<"toujours en vie"<<endl;
-        }
-        test_humain.map.modif_case_attaque(test_humain.attaquer());
-        cout<<"affichage du terrain local pour le jeu huamin"<<endl;
-    }
-    
-    Bateau test1_bateau(4,2);
-    assert((mauvais_placement(test1_bateau))==false);
-    map.modif_case_bateau(test1_bateau);
 
-    Bateau test2_bateau(4,2);
-    assert((mauvais_placement(test2_bateau))==true);
-
-    Bateau test3_bateau(8,2);
-    assert((mauvais_placement(test3_bateau))==false);
-    
-    Bateau test4_bateau(4,3);
-    assert((mauvais_placement(test1_bateau))==true);
-
-    cout<<"fin du test de regression de Jeu_humain passe correctement"<<endl;
-    */
 }

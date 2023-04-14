@@ -39,7 +39,7 @@ void Jeu_ordi::modif_case_touche(const Attaque& atq)
 
 void Jeu_ordi::modif_case_attaque(const Attaque& atq)
 {
-    map.modif_case_attaque(atq);
+    map.modif_case_tirer(atq);
 }
 
 //accesseurs

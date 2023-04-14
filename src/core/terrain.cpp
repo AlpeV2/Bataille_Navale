@@ -42,7 +42,7 @@ void Terrain::modif_case_bateau (const Bateau &bat)
     }
 }
 //Permet de modifier la case du terrain en plaçant un tir
-void Terrain::modif_case_attaque (const Attaque &att){
+void Terrain::modif_case_tirer (const Attaque &att){
     Tableau2D[att.get_coord_x()][att.get_coord_y()] = TIRER;
 }
 
@@ -107,15 +107,15 @@ void Terrain::test_regression()
         }
     }
 
-    test_terrain.modif_case_attaque(test_attaque); //On verifie si la case a bien été modifie en TIRER
+    test_terrain.modif_case_tirer(test_attaque); //On verifie si la case a bien été modifie en TIRER
     assert(test_terrain.Tableau2D[4][4]==TIRER);
     test_terrain.modif_case_touche(test_attaque);
     assert(test_terrain.Tableau2D[4][4]==TOUCHE);
 
     test_terrain.modif_case_bateau(test_bateau2);
     test_terrain.modif_case_bateau(test_bateau3);
-    test_terrain.modif_case_attaque(test_attaque2);
-    test_terrain.modif_case_attaque(test_attaque3);
+    test_terrain.modif_case_tirer(test_attaque2);
+    test_terrain.modif_case_tirer(test_attaque3);
 
     test_terrain.modif_case_touche(test_attaque2);
     test_terrain.modif_case_touche(test_attaque3);

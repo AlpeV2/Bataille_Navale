@@ -4,9 +4,10 @@
 
 using namespace std;
 
-
+//constructeur par defaut de Jeu_txt
 Jeu_txt::Jeu_txt(){}
 
+//procédure pour gérer les paramètres du jeu
 void Jeu_txt::settings()
 {
     unsigned int nbr_bat;
@@ -80,7 +81,7 @@ void Jeu_txt::settings()
 
 }
 
-
+//procédure pour lancer la boucle de jeu
 void Jeu_txt::run()
 {
     string strx;

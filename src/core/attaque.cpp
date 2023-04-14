@@ -25,6 +25,12 @@ bool Attaque::attaquable(const Terrain& ter)
     return ter.attaquable_terrain(coord[0],coord[1]);
 }
 
+//permet d'afficher les coordonnée de l'attaque
+void Attaque::affiche_atq()const
+{
+    cout<<"coord x "<<coord[0]<<" coord y "<<coord[1]<<endl;
+}
+
 //obtenir la coordonnée d'attaque x 
 unsigned int Attaque::get_coord_x()const {return coord[0];}
 

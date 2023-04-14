@@ -3,7 +3,7 @@
 
 using namespace std;
 
-
+//constructeur de la classe affichage texte
 Affichage_texte::Affichage_texte(const Terrain& map, bool joueur)
 {
         if(joueur)
@@ -17,7 +17,7 @@ Affichage_texte::Affichage_texte(const Terrain& map, bool joueur)
         afficher_map(map,joueur);
 }
 
-
+//procédure qui permet l'affichage en mode texte
 void Affichage_texte::afficher_map(const Terrain& map, bool joueur)
 {  
     for (unsigned int i= map.get_taille_terrain() -1 ; i >0 ; i--)

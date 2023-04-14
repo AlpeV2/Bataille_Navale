@@ -36,5 +36,13 @@ obj/jeu_txt.o : src/core/jeu_ordi.h src/core/jeu_humain.h src/core/bateau.h src/
 obj/affichage_texte.o : src/core/terrain.h
 	g++ -g -c -Wall src/txt/affichage_texte.cpp -o obj/affichage_texte.o
 
+doc: ./doc/bataille_navale.doxy ./doc/html/index.html
+	doxygen doc/bataille_navale.doxy
+	firefox doc/html/index.html
+
 clean :
 	rm obj/*.o bin/*
+
+veryclean: clean
+	rm -rf bin/* obj/*.o
+
