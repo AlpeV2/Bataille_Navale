@@ -27,7 +27,26 @@ void Affichage_jeu::init(unsigned int h, unsigned int w)
         SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "[DEBUG] > %s", SDL_GetError());        
         SDL_Quit(); 
     }
-  
+
+        fond_menu = IMG_Load("data/Fond_menu.jpg");
+        Menu_Text = SDL_CreateTextureFromSurface(renderer, fond_menu);
+        SDL_FreeSurface(fond_menu);
+
+
+
+        fond_jouer = IMG_Load("data/menu_jouer.png");
+        Jouer_Text = SDL_CreateTextureFromSurface(renderer, fond_jouer);
+        SDL_FreeSurface(fond_jouer);
+
+
+        
+
+        fond_quitter = IMG_Load("data/menu_quitter.png");
+        Quitter_Text = SDL_CreateTextureFromSurface(renderer, fond_quitter);
+        SDL_FreeSurface(fond_quitter);
+
+
+
 }
 
 void Affichage_jeu::boucle_jeu()
@@ -53,6 +72,7 @@ void Affichage_jeu::afficher_menu(bool &menu)
 
     // Position et taille du bouton "Quitter"
     SDL_Rect quit_rect = { 175, 350, 450, 200 };
+    SDL_Rect quit_rect_image = { 175, 350, 450, 200 };
 
     bool quit = false;
     SDL_Event event;
@@ -87,24 +107,17 @@ void Affichage_jeu::afficher_menu(bool &menu)
             }
         }
          // Effacement de l'écran
-        
+        SDL_RenderClear(renderer);
         
 
 
         //Affichage du background du menu
-
-        SDL_Surface* fond_menu = IMG_Load("data/Fond_menu.jpg");
-        SDL_Texture* Menu_Text = SDL_CreateTextureFromSurface(renderer, fond_menu);
-        SDL_FreeSurface(fond_menu);
         SDL_RenderCopy(renderer ,Menu_Text, NULL,NULL);
     
 
         // Affichage du bouton "Jouer"
         //SDL_SetRenderDrawColor(renderer, 0, 255, 0, 255);
         //SDL_RenderFillRect(renderer, &play_rect);
-        SDL_Surface* fond_jouer = IMG_Load("data/menu_jouer.png");
-        SDL_Texture* Jouer_Text = SDL_CreateTextureFromSurface(renderer, fond_jouer);
-        SDL_FreeSurface(fond_jouer);
         SDL_RenderCopy(renderer ,Jouer_Text, NULL, &play_rect);
         
         
@@ -112,15 +125,13 @@ void Affichage_jeu::afficher_menu(bool &menu)
         // Affichage du bouton "Quitter"
         //SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255);
         //SDL_RenderFillRect(renderer, &quit_rect);
-        SDL_Surface* fond_quitter = IMG_Load("data/menu_quitter.png");
-        SDL_Texture* Quitter_Text = SDL_CreateTextureFromSurface(renderer, fond_quitter);
-        SDL_FreeSurface(fond_quitter);
+        
         SDL_RenderCopy(renderer ,Quitter_Text, NULL, &quit_rect);
 
 
         // Rafraîchissement de l'écran
         SDL_RenderPresent(renderer);
-        SDL_RenderClear(renderer);
+        
 
         //
     }

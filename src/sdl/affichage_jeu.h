@@ -20,7 +20,12 @@ public :
 
 private :
 
-    
+    SDL_Surface* fond_menu;
+    SDL_Surface* fond_jouer;
+    SDL_Surface* fond_quitter;
+    SDL_Texture* Menu_Text;
+    SDL_Texture* Jouer_Text;
+    SDL_Texture* Quitter_Text;
     SDL_Window * window;
     SDL_Renderer * renderer;
     
