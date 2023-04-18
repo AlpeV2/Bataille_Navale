@@ -73,6 +73,7 @@ void Jeu_ordi::action_ordi(Jeu_humain& JH)
     {
         if(JH.get_bateau(i).touche(atqtempO))
         {
+            id_bateau_touche = i;
             est_toucheO = true;
             break;
         }

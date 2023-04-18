@@ -13,21 +13,42 @@ public :
     Affichage_jeu(unsigned int h, unsigned int w);
     void init(unsigned int h, unsigned int w);
     void boucle_jeu();
-    void afficher_menu(bool &menu);
-    void afficher_jeu(bool &fini);
+    void evenement_jeu(bool &quit);
+    void afficher_jeu();
 
-
+    void action_menu(bool &quit);
+    void afficher_menu();
+    
+    void action_placement_bateau(bool &quit);
+    void afficher_placement_bat();
+    
+    enum ecran {
+        MENU=0,
+        PLACEMENT_BATEAU=1,
+        ATTAQUE=2,
+        DEFENSE=3,
+        FIN_JEU=4
+    };
 
 private :
 
+    ecran e;
     SDL_Surface* fond_menu;
     SDL_Surface* fond_jouer;
     SDL_Surface* fond_quitter;
+    SDL_Surface* placement_bat;
+        
     SDL_Texture* Menu_Text;
     SDL_Texture* Jouer_Text;
     SDL_Texture* Quitter_Text;
+    SDL_Texture* placement_Text;
+
+
+
+
     SDL_Window * window;
     SDL_Renderer * renderer;
+    SDL_Event event;
     
 
 };
