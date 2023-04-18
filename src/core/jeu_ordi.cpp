@@ -13,6 +13,7 @@ Jeu_ordi::~Jeu_ordi(){}
 
 void Jeu_ordi::set_bateau()
 {
+    tir_precis = false;
     Bateau B;
     do
     {
@@ -44,7 +45,7 @@ void Jeu_ordi::modif_case_attaque(const Attaque& atq)
 
 //accesseurs
 const Terrain& Jeu_ordi::get_terrain()const {return map;}
-const Bateau& Jeu_ordi::get_bateau(int i)const {cout << "j'ai get ce bat " << i << endl;return ship[i];}
+const Bateau& Jeu_ordi::get_bateau(int i)const {cout << "j'ai get ce bat " << i << endl;assert((unsigned int)i<ship.size()); return ship[i];}
 Bateau& Jeu_ordi::get_bateau(int i) {return ship[i];}
 unsigned int Jeu_ordi::get_nombre_bateau()const {return nombre_bateau;}
 
@@ -54,18 +55,27 @@ void Jeu_ordi::set_nbr_bateau(unsigned int n)
     nombre_bateau = n;
 }
 
+void Jeu_ordi::set_tir_precis_f()
+{
+    tir_precis = false;
+}
+
+void Jeu_ordi::set_tir_precis_t()
+{
+    tir_precis = true;
+}
+
 void Jeu_ordi::action_ordi(Jeu_humain& JH)
 {
     Attaque atqtempO(0,0);
     int id_bateau_touche=-1;
     bool est_toucheO;
     cout << "tour adverse " << endl;
+    
+    cout<<"dans le tir precis"<<endl;
+    ordi.liste_coord(JH.get_terrain());
+    atqtempO.set_attaque(ordi.aleatoire_x,ordi.aleatoire_y);
 
-    do
-    {
-        atqtempO = attaquer();
-        
-    }while(!atqtempO.attaquable(JH.get_terrain()));
 
     est_toucheO = false;
 
@@ -79,19 +89,24 @@ void Jeu_ordi::action_ordi(Jeu_humain& JH)
         }
     }
     
+    cout<<"id_bateau_touche= "<<id_bateau_touche<<endl;
+    cout<<"ship.size avant="<<ship.size()<<endl;
+
     if (est_toucheO)
     {
         if(JH.bateau_detruit())
         {
+            cout<<"id_bateau detruit="<<id_bateau_touche<<endl;
             JH.modif_case_detruit(JH.get_bateau(id_bateau_touche));
             JH.enleve_bateau_vector(id_bateau_touche);
-            cout << "l'ordi a tiré en : (" << atqtempO.get_coord_x() << "," << atqtempO.get_coord_y() << ")" << endl;
+            cout << "(detruit) l'ordi a tiré en : (" << atqtempO.get_coord_x() << "," << atqtempO.get_coord_y() << ")" << endl;
             cout<<"l'ordinateur à détruit un de vos bateau"<<endl;
         }
         else
         {
+            ordi.mise_a_jour_cible_potentiel(JH.get_terrain());
             JH.modif_case_touche(atqtempO);
-            cout << "l'ordi a tiré en : (" << atqtempO.get_coord_x() << "," << atqtempO.get_coord_y() << ")" << endl;
+            cout << "(pas detruit) l'ordi a tiré en : (" << atqtempO.get_coord_x() << "," << atqtempO.get_coord_y() << ")" << endl;
             cout << "bateau touché !" << endl;  
         }
             
@@ -102,6 +117,8 @@ void Jeu_ordi::action_ordi(Jeu_humain& JH)
         cout << "l'ordi a tiré en : (" << atqtempO.get_coord_x() << "," << atqtempO.get_coord_y() << ")" << endl;
         cout << "bateau raté !" << endl;
     }
+
+    cout<<"ship.size apres="<<ship.size()<<endl;
 }
 
 bool Jeu_ordi::perdu()
@@ -131,7 +148,10 @@ bool Jeu_ordi::bateau_detruit()
 
 void Jeu_ordi::enleve_bateau_vector(int i)
 {
+    cout<<"enleve_bateau_vector ship size avant="<<ship.size()<<endl;
     ship.erase(ship.begin()+i);
+    cout<<"enleve_bateau_vector ship size apres="<<ship.size()<<endl;
+    nombre_bateau--;
 }
 
 

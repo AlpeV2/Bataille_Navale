@@ -42,9 +42,10 @@ void Jeu_humain::modif_case_attaque(const Attaque& atq)
 
 //accesseurs
 const Terrain& Jeu_humain::get_terrain()const {return map;}
-const Bateau& Jeu_humain::get_bateau(int i)const {return ship[i];}
-Bateau& Jeu_humain::get_bateau(int i) {return ship[i];}
-unsigned int Jeu_humain::get_nombre_bateau()const{return nombre_bateau;}
+const Bateau& Jeu_humain::get_bateau(int i)const {assert((unsigned int)i<ship.size()); return ship[i];}
+Bateau& Jeu_humain::get_bateau(int i) {assert( (unsigned int)i<ship.size()); return ship[i];}
+unsigned int Jeu_humain::get_nombre_bateau()const{  return nombre_bateau;}
+
 
 //mutateurs
 void Jeu_humain::set_bateau(Bateau B)
@@ -128,7 +129,10 @@ bool Jeu_humain::bateau_detruit()
 //procédure pour enlever le bateau du vector
 void Jeu_humain::enleve_bateau_vector(int i)
 {
+    cout<<"enleve_bateau_vector ship size avant="<<ship.size()<<endl;
     ship.erase(ship.begin()+i);
+    cout<<"enleve_bateau_vector ship size apres="<<ship.size()<<endl;
+    nombre_bateau--;
 }
 
 //procédure pour affecter une attaque à l'attaque membre

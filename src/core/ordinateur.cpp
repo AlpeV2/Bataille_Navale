@@ -40,7 +40,7 @@ void Ordinateur::liste_coord(const Terrain &ter)
             tir_simple();
 
         }while(!ter.attaquable_terrain(aleatoire_x,aleatoire_y));
-        afficher_tir_val();
+        //afficher_tir_val();
     }
     else
     {
@@ -81,13 +81,13 @@ void Ordinateur::affiche_liste() {
 
 
 
-void Ordinateur::mise_a_jour_cible_potentiel(const Coord &local,const Terrain &ter)
+void Ordinateur::mise_a_jour_cible_potentiel(const Terrain &ter)
 {   
     afficher_tir_val();
     cout<<"size : "<<cible_potentiel.size()<<endl;
-    
-    unsigned int x = local.x;
-    unsigned int y = local.y;
+
+    unsigned int x = aleatoire_x;
+    unsigned int y = aleatoire_y;
     
     if(ter.get_case(x,y)==Terrain::DETRUIT) {
         //enleve_bateau_detruit(local,ter);

@@ -77,6 +77,10 @@ class Jeu_ordi{
         */
         bool bateau_detruit();
 
+        void set_tir_precis_f();
+
+        void set_tir_precis_t();
+
         /*!
          * \brief Procédure qui enlève un Bateau du vector
          * \param i : L'indice du Bateau à enlever
@@ -142,7 +146,8 @@ class Jeu_ordi{
     
     private :
         
-        Ordinateur ordi;            
+        Ordinateur ordi;          
+        bool tir_precis;  
         unsigned int x;
         unsigned int y;
         unsigned int nombre_bateau;

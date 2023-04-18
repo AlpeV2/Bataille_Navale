@@ -65,10 +65,9 @@ class Ordinateur {
 
         /*!
          * \brief Procédure qui permet d'ajouter les prochaines cibles potentiels
-         * \param local : Coord qui permet de situer les prochaines Attaque
          * \param ter : Le Terrain sur lequel on obsèrve les prochaines Attaque
         */
-        void mise_a_jour_cible_potentiel(const Coord &local,const Terrain &ter);
+        void mise_a_jour_cible_potentiel(const Terrain &ter);
         
         /*!
          * \brief Procédure qui permet d'enlver les cibles potentiels une fois le Bateau détruit
