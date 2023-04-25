@@ -62,10 +62,10 @@ void Jeu_sdl::init(unsigned int h, unsigned int w)
 void Jeu_sdl::afficher_menu()
 {
     // Position et taille du bouton "Jouer"
-    SDL_Rect play_rect = { 0.5*width - 225, (2.0/3.0)*height - 100, 450, 200 };
+    SDL_Rect play_rect = { (int)(0.5*width - 225), (int)((2.0/3.0)*height - 100), 450, 200 };
 
     // Position et taille du bouton "Quitter"
-    SDL_Rect quit_rect = { 0.5*width - 225, (2.0/3.0)*height + 50, 450, 200 };
+    SDL_Rect quit_rect = { (int)(0.5*width - 225), (int)((2.0/3.0)*height + 50), 450, 200 };
 
     //Effacement de l'écran
     SDL_RenderClear(renderer);
@@ -93,10 +93,10 @@ void Jeu_sdl::action_menu(bool &quit)
 {
 
  // Position et taille du bouton "Jouer"
-    SDL_Rect play_rect = { 0.5*width - 225, (2.0/3.0)*height - 25, 450, 50 };
+    SDL_Rect play_rect = { (int)(0.5*width - 225), (int)((2.0/3.0)*height - 25), 450, 50 };
 
     // Position et taille du bouton "Quitter"
-    SDL_Rect quit_rect = { 0.5*width - 225, (2.0/3.0)*height + 125, 450, 50 };
+    SDL_Rect quit_rect = { (int)(0.5*width - 225), (int)((2.0/3.0)*height + 125), 450, 50 };
      
     // Rafraîchissement de l'écran
     SDL_RenderPresent(renderer);
@@ -116,7 +116,7 @@ void Jeu_sdl::action_menu(bool &quit)
             {
                 // Action à effectuer lorsque le bouton "Jouer" est cliqué
                 printf("Bouton Jouer cliqué !\n");
-                e = PLACEMENT_BATEAU;
+                e = CHOIX_PRESET;
             }
 
             // Vérification si le clic est sur le bouton "Quitter"
@@ -125,6 +125,102 @@ void Jeu_sdl::action_menu(bool &quit)
                 // Action à effectuer lorsque le bouton "Quitter" est cliqué
                 quit = true;
             }
+        }
+        break;
+    }
+}
+
+
+
+void Jeu_sdl::afficher_choix_preset()
+{
+    // Position et taille du bouton "Preset1"
+    SDL_Rect set1 = { (int)((1.0/4.0)*width - 125), (int)((2.0/3.0)*height - 100), 200, 200 };
+
+    // Position et taille du bouton "Preset2"
+    SDL_Rect set2 = { (int)((2.0/4.0)*width - 125), (int)((2.0/3.0)*height - 100), 200, 200 };
+
+    // Position et taille du bouton "Preset2"
+    SDL_Rect set3 = { (int)((3.0/4.0)*width - 125), (int)((2.0/3.0)*height - 100), 200, 200 };
+
+    //Effacement de l'écran
+    SDL_RenderClear(renderer);
+
+    //Affichage du background du menu
+    SDL_RenderCopy(renderer ,Menu_Text, NULL,NULL);
+    
+    // Affichage des boutons "set"
+    SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255);
+    SDL_RenderFillRect(renderer, &set1);
+
+    SDL_SetRenderDrawColor(renderer, 0, 255, 0, 255);
+    SDL_RenderFillRect(renderer, &set2);
+
+    SDL_SetRenderDrawColor(renderer, 0, 0, 255, 255);
+    SDL_RenderFillRect(renderer, &set3);
+
+
+    // Rafraîchissement de l'écran
+    SDL_RenderPresent(renderer);
+
+
+}
+
+
+void Jeu_sdl::action_choix_preset(bool &quit)
+{
+
+    unsigned int nbr_bat;
+
+    // Position et taille du bouton "Preset1"
+    SDL_Rect set1 = { (int)((1.0/4.0)*width - 125), (int)((2.0/3.0)*height - 25), 200, 50 };
+
+    // Position et taille du bouton "Preset2"
+    SDL_Rect set2 = { (int)((2.0/4.0)*width - 125), (int)((2.0/3.0)*height - 25), 200, 50 };
+
+    // Position et taille du bouton "Preset2"
+    SDL_Rect set3 = { (int)((3.0/4.0)*width - 125), (int)((2.0/3.0)*height - 25), 200, 50 };
+
+    SDL_RenderPresent(renderer);
+
+     switch (event.type) 
+    {
+        case SDL_QUIT:
+        quit = true;
+        break;
+
+        case SDL_MOUSEBUTTONDOWN:
+            if (event.button.button == SDL_BUTTON_LEFT)
+            {
+                SDL_Point click_point = { event.button.x, event.button.y };
+                if (SDL_PointInRect(&click_point, &set1)) 
+                {
+                    cout << "preset 1" << endl;
+                    nbr_bat = 4;
+                    JO.set_nbr_bateau(nbr_bat);
+                    JH.set_nbr_bateau(nbr_bat);
+                    p = PRESET1;
+                }
+
+                if (SDL_PointInRect(&click_point, &set2)) 
+                {
+                    cout << "preset 2" << endl;
+                    nbr_bat = 6;
+                    JO.set_nbr_bateau(nbr_bat);
+                    JH.set_nbr_bateau(nbr_bat);
+                    p = PRESET2;
+                }
+
+                if (SDL_PointInRect(&click_point, &set3)) 
+                {
+                    cout << "preset 3" << endl;
+                    nbr_bat = 8;
+                    JO.set_nbr_bateau(nbr_bat);
+                    JH.set_nbr_bateau(nbr_bat);
+                    p = PRESET3;
+                }
+           
+            e = PLACEMENT_BATEAU;
         }
         break;
     }
@@ -159,6 +255,9 @@ void Jeu_sdl::afficher_jeu()
         case(MENU):
             afficher_menu();
             break;
+        case(CHOIX_PRESET):
+            afficher_choix_preset();
+            break;
         case(PLACEMENT_BATEAU):
             afficher_placement_bat();
             break;
@@ -172,8 +271,13 @@ void Jeu_sdl::evenement_jeu(bool &quit)
     {
         case(MENU):
             action_menu(quit);
+            break;
+        case(CHOIX_PRESET):
+            action_choix_preset(quit);
+            break;
         case(PLACEMENT_BATEAU):
             action_placement_bateau(quit);
+            break;
     }
 
 }
