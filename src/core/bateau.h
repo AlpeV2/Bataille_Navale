@@ -17,6 +17,17 @@ class Terrain;
 */
 class Bateau {
 
+    private: 
+
+        bool en_vie;                    /*!<Booléen permettant de dire si le Bateau est en vie*/
+        int nombre_vie_restant;         /*!<Entier permettant de connaitre le nombre de vie restante du Bateau*/
+        unsigned int largeur;           /*!<Entier positif définissant la longueur du Bateau*/
+        unsigned int longueur;          /*!<Entier positif définissant la largeur du Bateau*/
+        unsigned int position[2];       /*!<Tableau d'entier positif permettant de définir les coordonnées du Bateau*/
+        
+        //std::vector<bool> sauvegarde_degat; //tableau stockant les dégats avec des Booléen (abandonnés)
+        //std::vector< vector<bool> > sauvegarde_degat; //[taille_tableau_sauvegarde];
+
     public: 
 
         /*!
@@ -35,8 +46,6 @@ class Bateau {
         * \brief Destructeur de la classe Bateau
         */
         ~Bateau();
-        
-        
         
         /*!
         * \brief Mutateur permettant de changer les coordonnées du Bateau avec x et y données en paramètres 
@@ -81,8 +90,6 @@ class Bateau {
         */
         unsigned int get_pos_y()const;
         
-        
-        
         /*!
         * \brief Fonction qui permet de savoir si le Bateau est en vie
         * \return un booléen qui permet de savoir si le Bateau est en vie
@@ -100,18 +107,6 @@ class Bateau {
         */
         void test_regression();
 
-    
-
-    private: 
-        bool en_vie;                    /*!<Booléen permettant de dire si le Bateau est en vie*/
-        int nombre_vie_restant;         /*!<Entier permettant de connaitre le nombre de vie restante du Bateau*/
-        unsigned int largeur;           /*!<Entier positif définissant la longueur du Bateau*/
-        unsigned int longueur;          /*!<Entier positif définissant la largeur du Bateau*/
-        unsigned int position[2];       /*!<Tableau d'entier positif permettant de définir les coordonnées du Bateau*/
-        
-        
-        //std::vector<bool> sauvegarde_degat; //tableau stockant les dégats avec des Booléen (abandonnés)
-        //std::vector< vector<bool> > sauvegarde_degat; //[taille_tableau_sauvegarde];
 };
 
 #endif 

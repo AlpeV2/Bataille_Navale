@@ -19,7 +19,16 @@ class Attaque;
  * \brief Permet de gérer l'ordinateur (postionnement des Bateaux et tir)
 */
 class Jeu_ordi{
-    
+
+    private :
+        
+        Ordinateur ordi;        /*!<La classe Ordinateur*/     
+        unsigned int x;         /*!<Coord x pour placer Attaque et Bateau*/
+        unsigned int y;         /*!<Coord y pour placer Attaque et Bateau*/
+        unsigned int nombre_bateau; /*!<Le nombre de Bateau*/
+        std::vector<Bateau> ship;   /*!<Le vector de Bateau*/
+        Terrain map;                /*!<Le Terrain de l'Ordinateur*/
+
     public :
     
         /*!
@@ -31,8 +40,6 @@ class Jeu_ordi{
          * \brief Destructeur de la classe Jeu_ordi
         */
         ~Jeu_ordi();
-
-
 
         /*!
          * \brief Accesseur permettant de renvoyer le Terrain
@@ -68,18 +75,16 @@ class Jeu_ordi{
 
         /*!
          * \brief Mutateur permettant de modifier le Bateau
+         * \param x : La largeur 
+         * \param y : La longueur 
         */
-        void set_bateau();
+        void set_bateau(unsigned int x,unsigned int y);
 
         /*!
          * \brief Fonction qui permet de savoir si un Bateau est détruit
          * \return Un booléen qui permet de savoir si un Bateau est détruit
         */
         bool bateau_detruit();
-
-        void set_tir_precis_f();
-
-        void set_tir_precis_t();
 
         /*!
          * \brief Procédure qui enlève un Bateau du vector
@@ -144,15 +149,7 @@ class Jeu_ordi{
         */    
         void test_regression();
     
-    private :
-        
-        Ordinateur ordi;          
-        bool tir_precis;  
-        unsigned int x;
-        unsigned int y;
-        unsigned int nombre_bateau;
-        std::vector<Bateau> ship;
-        Terrain map;
+
 };
 
 

@@ -84,6 +84,7 @@ $ ./bin/test (pour lancer les tests de regressions)<br>
  $ cd doc <br>
  $ doxygen doxyfile <br>
  Puis ouvrir doc/html/index.html avec firefox
+ Aussi possible avec make doc;
 
  ATTENTION : (vide)
 

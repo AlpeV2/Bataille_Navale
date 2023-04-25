@@ -47,29 +47,11 @@ void Ordinateur::liste_coord(const Terrain &ter)
         Coord local = cible_potentiel.front();
         aleatoire_x = local.x;
         aleatoire_y = local.y;
-        afficher_tir_val();
+        //afficher_tir_val();
         cible_potentiel.erase(cible_potentiel.begin());
     }
     
 }
-
-void Ordinateur::enleve_bateau_detruit(const Coord &cod,const Terrain &ter)
-{
-    /*if(ter.get_case(cod.x,cod.y)==Terrain::DETRUIT)
-    {
-        enleve_bateau_detruit(Coord(cod.x,cod.y+1),ter);
-        enleve_bateau_detruit(Coord(cod.x,cod.y-1),ter);
-        enleve_bateau_detruit(Coord(cod.x+1,cod.y),ter);
-        enleve_bateau_detruit(Coord(cod.x-1,cod.y),ter);
-        
-    }
-    else if (ter.attaquable_terrain(cod.x,cod.y))
-    {
-        remove(cible_potentiel.begin(),cible_potentiel.end(),cod);
-    }*/
-
-}
-
 
 void Ordinateur::affiche_liste() {
     cout<<"_____liste________"<<endl;
@@ -83,8 +65,9 @@ void Ordinateur::affiche_liste() {
 
 void Ordinateur::mise_a_jour_cible_potentiel(const Terrain &ter)
 {   
-    afficher_tir_val();
+    /*afficher_tir_val();
     cout<<"size : "<<cible_potentiel.size()<<endl;
+    */
 
     unsigned int x = aleatoire_x;
     unsigned int y = aleatoire_y;
@@ -109,14 +92,10 @@ void Ordinateur::mise_a_jour_cible_potentiel(const Terrain &ter)
                 cible_potentiel.push_back(Coord(x-1,y));
         }
     }
-    affiche_liste();
+    //affiche_liste();
 } 
     
-
-
-
-
-
+//revoir le test de regression
 void Ordinateur::test_regression()
 {
     Ordinateur test_ordi;

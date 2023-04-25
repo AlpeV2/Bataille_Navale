@@ -30,7 +30,6 @@ class Terrain {
             DETRUIT = 4     /*!<Le Bateau est détruit*/
             };
 
-
         /*!
         * \brief Constructeur par défaut de la classe Terrain
         */
@@ -54,8 +53,6 @@ class Terrain {
         * \return l'état de la Case 
         */
         CaseEtat get_case(int x, int y)const{return Tableau2D[x][y];}
-
-
 
         /*!
         * \brief Fonction qui permet de savoir si une coordonnée du Terrain est attaquable
@@ -99,7 +96,6 @@ class Terrain {
         CaseEtat **Tableau2D;           /*!<Tableau de Case d'état*/
         unsigned int taille_terrain;    /*!<taille du Terrain*/
     
-
 };
 
 #endif 

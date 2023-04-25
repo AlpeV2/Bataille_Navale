@@ -14,22 +14,82 @@ void Jeu_txt::settings()
     string nb;
     string strx;
     string stry;
+    int preset;
 
-    do 
+
+    do
     {
-        cout << "Choisissez le nombre de bateaux ! " << endl;
-        getline(cin, nb);
-        nbr_bat = atoi(nb.c_str());
+        cout<<"Choisir parmi les preset suivant, saisir seulement le chiffre "<<endl;
+        cout<<"Preset 1 : 4 Bateaux, 2 bateaux vertical avec longueur 3 et largeur 1, les 2 autres bateaux horizontal avec longueur 1 et largeur 3"<<endl;
+        cout<<"Preset 2 : 6 Bateaux, 3 bateaux vertical avec longueur 4 et largeur 2, les 3 autres bateaux horizontal avec longueur 2 et largeur 4"<<endl;
+        cout<<"Preset 3 : 8 Bateaux, 3 bateaux vertical avec longueur 3 et largeur 1, 2 bateaux horizontal avec longueur 2 et largeur 3 et les 2 autres bateaux horizontal avec longueur 1 et largeur 2"<<endl;   
+        cin>>preset;
+    }while(!((preset ==1)||(preset==2)||(preset==3)));
 
-    }while(!(nbr_bat > 0 && nbr_bat < 10) || (nb != "0" && nbr_bat == 0));
-    JH.set_nbr_bateau(nbr_bat);
+    if(preset==1)
+    {
+        cout<<"preset 1"<<endl;
+        nbr_bat = 4;
+    }
+    else if(preset==2)
+    {
+        cout<<"preset 2"<<endl;
+        nbr_bat = 6;
+    }
+    else if(preset==3)
+    {
+        cout<<"preset 3"<<endl;
+        nbr_bat = 8;
+    }
+
     JO.set_nbr_bateau(nbr_bat);
+    JH.set_nbr_bateau(nbr_bat);
 
-
+    //cout<<"nbr bateaun "<<nbr_bat<<endl;
     for (unsigned int i=0;i<nbr_bat;i++)
     {
-        JO.set_bateau();
+        //cout<<"set ordi "<<i<<endl;
+        //JO.set_bateau();
+        if(preset==1)
+        {
+            if(i<2)
+            {
+                JO.set_bateau(1,3);
+            }
+            if(i>=2)
+            {
+                JO.set_bateau(3,1);
+            }
+        }
+        if(preset==2)
+        {
+            if(i<3)
+            {
+                JO.set_bateau(2,4);
+            }
+            if(i>=3)
+            {   
+                JO.set_bateau(4,2);
+            }
+
+        }
+        if(preset==3)
+        {
+            if(i<3)
+            {
+                JO.set_bateau(1,3);
+            }
+            if((i>=3)&&(i<5))
+            {
+                JO.set_bateau(3,2);
+            }
+            if(i>=5)
+            {
+                JO.set_bateau(2,1);
+            }
+        }
     }
+    //cout<<"fin set ordi"<<endl;
 
 
 
@@ -43,7 +103,7 @@ void Jeu_txt::settings()
 
     if(choix_placement == "oui")
     {
-    
+        cout<<"placement manuel humain"<<endl;
         for (unsigned int i=0;i<nbr_bat;i++)
         {
             do
@@ -55,7 +115,45 @@ void Jeu_txt::settings()
                 getline(cin, stry);
                 y = atoi(stry.c_str());
                 B.set_coord(x,y);
-                B.set_largeur_longueur(1,3);
+                //B.set_largeur_longueur(1,3);
+                if(preset==1)
+                {
+                    if(i<2)
+                    {
+                        B.set_largeur_longueur(1,3);
+                    }
+                    if(i>=2)
+                    {
+                        B.set_largeur_longueur(3,1);
+                    }
+                }
+                if(preset==2)
+                {
+                    if(i<3)
+                    {
+                        B.set_largeur_longueur(2,4);
+                    }
+                    if(i>=3)
+                    {
+                        B.set_largeur_longueur(4,2);
+                    }
+
+                }
+                if(preset==3)
+                {
+                    if(i<3)
+                    {
+                        B.set_largeur_longueur(1,3);
+                    }
+                    if((i>=3)&&(i<5))
+                    {
+                        B.set_largeur_longueur(3,2);
+                    }
+                    if(i>=5)
+                    {
+                        B.set_largeur_longueur(2,1);
+                    }
+                }
 
             }
             while(JH.mauvais_placement(B)||(strx != "0" && x == 0)||(stry != "0" && y == 0));
@@ -65,6 +163,7 @@ void Jeu_txt::settings()
     }
     else
     {
+        cout<<"placement auto"<<endl;
         for (unsigned int i=0;i<nbr_bat;i++)
         {
             do
@@ -72,7 +171,45 @@ void Jeu_txt::settings()
                 x = rand()%16;
                 y = rand()%16;
                 B.set_coord(x,y);
-                B.set_largeur_longueur(1,3);
+                //B.set_largeur_longueur(1,3);
+                if(preset==1)
+                {
+                    if(i<2)
+                    {
+                        B.set_largeur_longueur(1,3);
+                    }
+                    if(i>=2)
+                    {
+                        B.set_largeur_longueur(3,1);
+                    }
+                }
+                if(preset==2)
+                {
+                    if(i<3)
+                    {
+                        B.set_largeur_longueur(2,4);
+                    }
+                    if(i>=3)
+                    {
+                        B.set_largeur_longueur(4,2);
+                    }
+
+                }
+                                if(preset==3)
+                {
+                    if(i<3)
+                    {
+                        B.set_largeur_longueur(1,3);
+                    }
+                    if((i>=3)&&(i<5))
+                    {
+                        B.set_largeur_longueur(3,2);
+                    }
+                    if(i>=5)
+                    {
+                        B.set_largeur_longueur(2,1);
+                    }
+                }
             }while (JH.mauvais_placement(B));  
             JH.set_bateau(B);
             JH.update_map();
@@ -107,7 +244,7 @@ void Jeu_txt::run()
         JH.attaquer(A);
 
         JH.action_humain(JO);
-        Affichage_texte(JO.get_terrain(),0); //1 pour afficher les bateau 0 sinon
+        Affichage_texte(JO.get_terrain(),1); //1 pour afficher les bateau 0 sinon
 
         //sleep(5);
 

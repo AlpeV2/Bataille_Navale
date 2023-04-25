@@ -48,8 +48,6 @@ class Ordinateur {
          * \brief Constructeur par défaut de l'Ordinateur
         */
         Ordinateur(){aleatoire_x =0, aleatoire_y = 0;};
-
-
         
         /*!
          * \brief Procédure qui permet de génerer aléatoirement x et y
@@ -69,12 +67,6 @@ class Ordinateur {
         */
         void mise_a_jour_cible_potentiel(const Terrain &ter);
         
-        /*!
-         * \brief Procédure qui permet d'enlver les cibles potentiels une fois le Bateau détruit
-         * \param cod : Coord qui permet de situer les prochaines Attaque
-         * \param ter : Le Terrain 
-        */
-        void enleve_bateau_detruit(const Coord &cod,const Terrain &ter);
 
         /*!
          * \brief Procédure qui permet d'afficher les cibles potentiels

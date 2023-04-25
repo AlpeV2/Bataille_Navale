@@ -1,4 +1,6 @@
-all : bin/Bataille_Navale_sdl bin/Bataille_Navale_txt bin/test obj/terrain.o obj/bateau.o obj/attaque.o obj/ordinateur.o obj/jeu_ordi.o obj/jeu_humain.o obj/jeu_txt.o obj/affichage_texte.o obj/Bataille_Navale_txt.o obj/jeu_sdl.o obj/Bataille_Navale_sdl.o
+all :   bin/test obj/terrain.o obj/bateau.o obj/attaque.o obj/ordinateur.o obj/jeu_ordi.o obj/jeu_humain.o bin/Bataille_Navale_txt obj/jeu_txt.o obj/affichage_texte.o obj/Bataille_Navale_txt.o 
+ 
+sdl : bin/Bataille_Navale_sdl obj/jeu_sdl.o obj/Bataille_Navale_sdl.o
 
 bin/Bataille_Navale_sdl : obj/Bataille_Navale_sdl.o obj/ordinateur.o obj/attaque.o obj/bateau.o obj/terrain.o obj/jeu_humain.o obj/jeu_ordi.o  obj/jeu_sdl.o
 	g++ -g obj/Bataille_Navale_sdl.o obj/ordinateur.o obj/attaque.o obj/bateau.o obj/terrain.o obj/jeu_humain.o obj/jeu_ordi.o  obj/jeu_sdl.o -o bin/Bataille_Navale_sdl -lSDL2 -lSDL2_image
@@ -45,7 +47,7 @@ obj/jeu_txt.o : src/core/jeu_ordi.h src/core/jeu_humain.h src/core/bateau.h src/
 obj/affichage_texte.o : src/core/terrain.h
 	g++ -g -c -Wall src/txt/affichage_texte.cpp -o obj/affichage_texte.o
 
-doc: ./doc/bataille_navale.doxy ./doc/html/index.html
+docu : ./doc/bataille_navale.doxy ./doc/html/index.html
 	doxygen doc/bataille_navale.doxy
 	firefox doc/html/index.html
 

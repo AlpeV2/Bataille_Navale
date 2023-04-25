@@ -21,7 +21,16 @@ class Jeu_ordi;
  *
 */
 class Jeu_humain{
-    
+
+    private :
+                
+        unsigned int nombre_bateau;     /*!<Le nombre de Bateau*/
+        Terrain map;                    /*!<Le Terrain de l'humain*/
+        Attaque attaque_membre;         /*!<L'Attaque de l'humain*/
+        vector<Bateau> ship;            /*!<Le vector de Bateau*/
+
+
+
     public :
         /*!
          * \brief Constructeur par défaut de la classe Jeu_humain
@@ -32,8 +41,6 @@ class Jeu_humain{
          * \brief Destructeur de la classe Jeu_humain
         */
         ~Jeu_humain();
-
-
 
         /*!
          * \brief Accesseur permettant de renvoyer le Terrain
@@ -72,8 +79,6 @@ class Jeu_humain{
          * \param n : entier positif qui remplaçera le nombre de Bateau 
         */
         void set_nbr_bateau(unsigned int n);
-
-
 
         /*!
          * \brief Procédure qui met à jour le Bateau sur le Terrain
@@ -152,15 +157,6 @@ class Jeu_humain{
         * \brief Test de regression permettant de savoir si l'ensemble des fonctions/procédures sont corrects
         */
         void test_regression();
-        
-    private :
-                
-        unsigned int nombre_bateau;     /*!<Le nombre de Bateau*/
-        Terrain map;                    /*!<Le Terrain de l'humain*/
-        Attaque attaque_membre;         /*!<L'Attaque de l'humain*/
-        vector<Bateau> ship;            /*!<Le vector de Bateau*/
-
-
 
 };
 

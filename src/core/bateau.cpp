@@ -25,7 +25,7 @@ Bateau::Bateau(unsigned int x,unsigned int y)
     largeur=1;              //largeur du bateau
     longueur=2;             //longueur du bateau
     position[0]=x;          //coordonnee donnee par x            
-    position[1]=y;          // 
+    position[1]=y;          // coordonnee donnee par y
     nombre_vie_restant = largeur * longueur;
 }
 

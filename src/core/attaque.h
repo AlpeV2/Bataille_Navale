@@ -14,6 +14,10 @@
 
 class Attaque {
 
+    private :
+        
+        unsigned int coord[2];   /*!<Tableau de coordonnée pour l'Attaque*/
+    
     public:
 
         /*!
@@ -32,8 +36,6 @@ class Attaque {
         * \brief Destructeur par défaut de la classe Attaque
         */
         ~Attaque();
-        
-        
         
         /*!
         * \brief Procédure qui permet de modifier les coordonnées d'une Attaque avec des valeurs données
@@ -54,8 +56,6 @@ class Attaque {
         */
         unsigned int get_coord_y()const;
 
-        
-            
         /*!
         * \brief Fonction qui permet de savoir si une Attaque est valide (ne peut-être tiré sur la même coordonnée) 
         * \param ter : Terrain sur lequel on regarde si l'Attaque est possible
@@ -72,12 +72,7 @@ class Attaque {
         * \brief Test de regression permettant de savoir si l'ensemble des fonctions/procédures sont corrects
         */
         void test_regression();
-
-
     
-    private :
-
-        unsigned int coord[2];   /*!<Tableau de coordonnée pour l'Attaque*/
 };
 
 #endif
