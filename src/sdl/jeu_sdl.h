@@ -1,16 +1,16 @@
-#ifndef _AFFICHAGE_JEU_H
-#define _AFFICHAGE_JEU_H
+#ifndef JEU_SDL_H
+#define JEU_SDL_H
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>
 #include <cstdlib>
 
 using namespace std;
 
-class Affichage_jeu{
+class Jeu_sdl{
 
 public :
 
-    Affichage_jeu(unsigned int h, unsigned int w);
+    Jeu_sdl(unsigned int h, unsigned int w);
     void init(unsigned int h, unsigned int w);
     void boucle_jeu();
     void evenement_jeu(bool &quit);
@@ -25,14 +25,18 @@ public :
     enum ecran {
         MENU=0,
         PLACEMENT_BATEAU=1,
-        ATTAQUE=2,
-        DEFENSE=3,
-        FIN_JEU=4
+        //ATTAQUE=2,
+        //DEFENSE=3,
+        //FIN_JEU=4
     };
 
 private :
 
     ecran e;
+
+    int width;
+    int height;
+
     SDL_Surface* fond_menu;
     SDL_Surface* fond_jouer;
     SDL_Surface* fond_quitter;

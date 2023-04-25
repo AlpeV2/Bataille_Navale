@@ -107,7 +107,7 @@ void Jeu_txt::run()
         JH.attaquer(A);
 
         JH.action_humain(JO);
-        Affichage_texte(JO.get_terrain(),1); //1 pour afficher les bateau 0 sinon
+        Affichage_texte(JO.get_terrain(),0); //1 pour afficher les bateau 0 sinon
 
         //sleep(5);
 

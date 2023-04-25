@@ -1,6 +1,6 @@
 #include <cassert>
 #include <time.h>
-#include "affichage_jeu.h"
+#include "jeu_sdl.h"
 #include <stdlib.h>
 
 #include <iostream>
@@ -8,7 +8,7 @@
 using namespace std;
 
 
-Affichage_jeu::Affichage_jeu(unsigned int h, unsigned int w)
+Jeu_sdl::Jeu_sdl(unsigned int h, unsigned int w)
 {
     e = MENU;
     window = nullptr;
@@ -16,7 +16,7 @@ Affichage_jeu::Affichage_jeu(unsigned int h, unsigned int w)
     init(h,w);
 }
 
-void Affichage_jeu::init(unsigned int h, unsigned int w)
+void Jeu_sdl::init(unsigned int h, unsigned int w)
 {
     if (SDL_Init(SDL_INIT_VIDEO) < 0)
     {
@@ -28,6 +28,9 @@ void Affichage_jeu::init(unsigned int h, unsigned int w)
         SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "[DEBUG] > %s", SDL_GetError());        
         SDL_Quit(); 
     }
+
+    SDL_GetWindowSize(window, &width, &height);
+    cout << "La taille de la fenêtre est : " << w <<" x " << h << endl;
 
         fond_menu = IMG_Load("data/Fond_menu.jpg");
         Menu_Text = SDL_CreateTextureFromSurface(renderer, fond_menu);
@@ -56,13 +59,13 @@ void Affichage_jeu::init(unsigned int h, unsigned int w)
 
 }
 
-void Affichage_jeu::afficher_menu()
+void Jeu_sdl::afficher_menu()
 {
     // Position et taille du bouton "Jouer"
-    SDL_Rect play_rect = { 175, 250, 450, 200 };
+    SDL_Rect play_rect = { 0.5*width - 225, (2.0/3.0)*height - 100, 450, 200 };
 
     // Position et taille du bouton "Quitter"
-    SDL_Rect quit_rect = { 175, 400, 450, 200 };
+    SDL_Rect quit_rect = { 0.5*width - 225, (2.0/3.0)*height + 50, 450, 200 };
 
     //Effacement de l'écran
     SDL_RenderClear(renderer);
@@ -86,14 +89,14 @@ void Affichage_jeu::afficher_menu()
 
 }
 
-void Affichage_jeu::action_menu(bool &quit)
+void Jeu_sdl::action_menu(bool &quit)
 {
 
  // Position et taille du bouton "Jouer"
-    SDL_Rect play_rect = { 200, 250, 400, 150 };
+    SDL_Rect play_rect = { 0.5*width - 225, (2.0/3.0)*height - 25, 450, 50 };
 
     // Position et taille du bouton "Quitter"
-    SDL_Rect quit_rect = { 200, 400, 400, 150 };
+    SDL_Rect quit_rect = { 0.5*width - 225, (2.0/3.0)*height + 125, 450, 50 };
      
     // Rafraîchissement de l'écran
     SDL_RenderPresent(renderer);
@@ -127,7 +130,7 @@ void Affichage_jeu::action_menu(bool &quit)
     }
 }
 
-void Affichage_jeu::afficher_placement_bat()
+void Jeu_sdl::afficher_placement_bat()
 {
     //Effacement de l'écran
     SDL_RenderClear(renderer);
@@ -138,7 +141,7 @@ void Affichage_jeu::afficher_placement_bat()
     SDL_RenderPresent(renderer);
 }
 
-void Affichage_jeu::action_placement_bateau(bool &quit)
+void Jeu_sdl::action_placement_bateau(bool &quit)
 {
     switch (event.type) 
     {
@@ -149,7 +152,7 @@ void Affichage_jeu::action_placement_bateau(bool &quit)
     //TODO
 }
 
-void Affichage_jeu::afficher_jeu()
+void Jeu_sdl::afficher_jeu()
 {
     switch(e)
     {
@@ -163,7 +166,7 @@ void Affichage_jeu::afficher_jeu()
 
 }
 
-void Affichage_jeu::evenement_jeu(bool &quit)
+void Jeu_sdl::evenement_jeu(bool &quit)
 {
     switch(e)
     {
@@ -175,7 +178,7 @@ void Affichage_jeu::evenement_jeu(bool &quit)
 
 }
 
-void Affichage_jeu::boucle_jeu()
+void Jeu_sdl::boucle_jeu()
 {
     bool quit = false;
     do 
