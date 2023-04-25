@@ -68,11 +68,17 @@ void Jeu_sdl::init(unsigned int h, unsigned int w)
 
 void Jeu_sdl::afficher_menu()
 {
+
+    int taille_x = 0.5*min(width,height);
+    int taille_y = (2.0/7.0)*taille_x; 
+    int pos_x = (int)(0.5*width - (taille_x/2));
+    int pos_y = (int)((2.0/3.0)*height - (taille_y/2));
+
     // Position et taille du bouton "Jouer"
-    SDL_Rect play_rect = { (int)(0.5*width - 225), (int)((2.0/3.0)*height - 100), 450, 200 };
+    SDL_Rect play_rect = { pos_x, pos_y, taille_x, taille_y };
 
     // Position et taille du bouton "Quitter"
-    SDL_Rect quit_rect = { (int)(0.5*width - 225), (int)((2.0/3.0)*height + 50), 450, 200 };
+    SDL_Rect quit_rect = {  pos_x, pos_y + (int)(0.2*height), taille_x, taille_y };
 
     //Effacement de l'écran
     SDL_RenderClear(renderer);
@@ -99,11 +105,16 @@ void Jeu_sdl::afficher_menu()
 void Jeu_sdl::action_menu(bool &quit)
 {
 
+    int taille_x = 0.5*min(width,height);
+    int taille_y = (2.0/7.0)*taille_x; 
+    int pos_x = (int)(0.5*width - (taille_x/2));
+    int pos_y = (int)((2.0/3.0)*height - (taille_y/2));
+
  // Position et taille du bouton "Jouer"
-    SDL_Rect play_rect = { (int)(0.5*width - 225), (int)((2.0/3.0)*height - 25), 450, 50 };
+    SDL_Rect play_rect = { pos_x, pos_y, taille_x, taille_y  };
 
     // Position et taille du bouton "Quitter"
-    SDL_Rect quit_rect = { (int)(0.5*width - 225), (int)((2.0/3.0)*height + 125), 450, 50 };
+    SDL_Rect quit_rect = { pos_x, pos_y + (int)(0.2*height), taille_x, taille_y  };
      
     // Rafraîchissement de l'écran
     SDL_RenderPresent(renderer);
@@ -141,14 +152,20 @@ void Jeu_sdl::action_menu(bool &quit)
 
 void Jeu_sdl::afficher_choix_preset()
 {
+    int taille_x = 0.3*min(width,height);
+    int taille_y = taille_x; 
+    int pos_x = (int)((0.5)*width - (taille_x/2));
+    int pos_y = (int)((2.0/3.0)*height - (taille_y/2));
+
+
     // Position et taille du bouton "Preset1"
-    SDL_Rect set1 = { (int)((1.0/4.0)*width - 100), (int)((2.0/3.0)*height - 100), 200, 200 };
+    SDL_Rect set1 = { pos_x - (int)((1.0/3.0)*width), pos_y, taille_x, taille_y };
 
     // Position et taille du bouton "Preset2"
-    SDL_Rect set2 = { (int)((2.0/4.0)*width - 100), (int)((2.0/3.0)*height - 100), 200, 200 };
+    SDL_Rect set2 = { pos_x , pos_y, taille_x, taille_y  };
 
     // Position et taille du bouton "Preset2"
-    SDL_Rect set3 = { (int)((3.0/4.0)*width - 100), (int)((2.0/3.0)*height - 100), 200, 200 };
+    SDL_Rect set3 = { pos_x + (int)((1.0/3.0)*width), pos_y, taille_x, taille_y  };
 
     //Effacement de l'écran
     SDL_RenderClear(renderer);
@@ -179,14 +196,20 @@ void Jeu_sdl::action_choix_preset(bool &quit)
 
     unsigned int nbr_bat;
 
-    // Position et taille du bouton "Preset1"
-    SDL_Rect set1 = { (int)((1.0/4.0)*width - 100), (int)((2.0/3.0)*height - 25), 200, 50 };
+    int taille_x = 0.4*min(width,height);
+    int taille_y = taille_x; 
+    int pos_x = (int)((1.0/4.0)*width - (taille_x/2));
+    int pos_y = (int)((2.0/3.0)*height - (taille_y/2));
+
+
+   // Position et taille du bouton "Preset1"
+    SDL_Rect set1 = { pos_x, pos_y, taille_x, taille_y };
 
     // Position et taille du bouton "Preset2"
-    SDL_Rect set2 = { (int)((2.0/4.0)*width - 100), (int)((2.0/3.0)*height - 25), 200, 50 };
+    SDL_Rect set2 = { pos_x + (int)((1.0/4.0)*width), pos_y, taille_x, taille_y  };
 
     // Position et taille du bouton "Preset2"
-    SDL_Rect set3 = { (int)((3.0/4.0)*width - 100), (int)((2.0/3.0)*height - 25), 200, 50 };
+    SDL_Rect set3 = { pos_x + (int)((2.0/4.0)*width), pos_y, taille_x, taille_y  };
 
     SDL_RenderPresent(renderer);
 
@@ -235,25 +258,26 @@ void Jeu_sdl::action_choix_preset(bool &quit)
 
 void Jeu_sdl::afficher_placement_bat()
 {
+
+    int taille_x = 0.055*min(width,height);
+    int taille_y = taille_x; 
+    int pos_x = (int)((0.05)*width - (taille_x/2));
+    int pos_y = (int)((0.05*height - (taille_y/2)));
+
+
     //Effacement de l'écran
     SDL_RenderClear(renderer);
 
     SDL_RenderCopy(renderer ,placement_menu_text, NULL,NULL);
 
-    
     SDL_SetRenderDrawColor(renderer, 0, 255, 0, 255);
 
     for (int i = 0; i < 16; i++) {
         for (int j = 0; j < 16; j++) {
-            SDL_Rect carre = {20+(i*40),20+(j*40), 40, 40};
+            SDL_Rect carre = {pos_x+(i*taille_x),pos_y+(j*taille_y), taille_x, taille_y};
             SDL_RenderDrawRect(renderer, &carre);
         }
     }
-
-
-
-
-
 
 
 
@@ -276,6 +300,7 @@ void Jeu_sdl::action_placement_bateau(bool &quit)
 
 void Jeu_sdl::afficher_jeu()
 {
+    SDL_GetWindowSize(window, &width, &height);
     switch(e)
     {
         case(MENU):
