@@ -23,7 +23,7 @@ void Jeu_sdl::init(unsigned int h, unsigned int w)
         SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "[DEBUG] > %s", SDL_GetError());
         
     }
-    if (SDL_CreateWindowAndRenderer(h, w, SDL_WINDOW_SHOWN, &window, &renderer) < 0)
+    if (SDL_CreateWindowAndRenderer(h, w, SDL_WINDOW_SHOWN | SDL_WINDOW_RESIZABLE, &window, &renderer) < 0)
     {
         SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "[DEBUG] > %s", SDL_GetError());        
         SDL_Quit(); 
@@ -54,6 +54,13 @@ void Jeu_sdl::init(unsigned int h, unsigned int w)
         placement_bat = IMG_Load("data/ship.png");
         placement_Text = SDL_CreateTextureFromSurface(renderer, placement_bat);
         SDL_FreeSurface(placement_bat);
+
+
+        placement_menu = IMG_Load("data/sea1.jpeg");
+        placement_menu_text = SDL_CreateTextureFromSurface(renderer, placement_menu);
+        SDL_FreeSurface(placement_menu);
+
+    
 
 
 
@@ -135,13 +142,13 @@ void Jeu_sdl::action_menu(bool &quit)
 void Jeu_sdl::afficher_choix_preset()
 {
     // Position et taille du bouton "Preset1"
-    SDL_Rect set1 = { (int)((1.0/4.0)*width - 125), (int)((2.0/3.0)*height - 100), 200, 200 };
+    SDL_Rect set1 = { (int)((1.0/4.0)*width - 100), (int)((2.0/3.0)*height - 100), 200, 200 };
 
     // Position et taille du bouton "Preset2"
-    SDL_Rect set2 = { (int)((2.0/4.0)*width - 125), (int)((2.0/3.0)*height - 100), 200, 200 };
+    SDL_Rect set2 = { (int)((2.0/4.0)*width - 100), (int)((2.0/3.0)*height - 100), 200, 200 };
 
     // Position et taille du bouton "Preset2"
-    SDL_Rect set3 = { (int)((3.0/4.0)*width - 125), (int)((2.0/3.0)*height - 100), 200, 200 };
+    SDL_Rect set3 = { (int)((3.0/4.0)*width - 100), (int)((2.0/3.0)*height - 100), 200, 200 };
 
     //Effacement de l'écran
     SDL_RenderClear(renderer);
@@ -173,13 +180,13 @@ void Jeu_sdl::action_choix_preset(bool &quit)
     unsigned int nbr_bat;
 
     // Position et taille du bouton "Preset1"
-    SDL_Rect set1 = { (int)((1.0/4.0)*width - 125), (int)((2.0/3.0)*height - 25), 200, 50 };
+    SDL_Rect set1 = { (int)((1.0/4.0)*width - 100), (int)((2.0/3.0)*height - 25), 200, 50 };
 
     // Position et taille du bouton "Preset2"
-    SDL_Rect set2 = { (int)((2.0/4.0)*width - 125), (int)((2.0/3.0)*height - 25), 200, 50 };
+    SDL_Rect set2 = { (int)((2.0/4.0)*width - 100), (int)((2.0/3.0)*height - 25), 200, 50 };
 
     // Position et taille du bouton "Preset2"
-    SDL_Rect set3 = { (int)((3.0/4.0)*width - 125), (int)((2.0/3.0)*height - 25), 200, 50 };
+    SDL_Rect set3 = { (int)((3.0/4.0)*width - 100), (int)((2.0/3.0)*height - 25), 200, 50 };
 
     SDL_RenderPresent(renderer);
 
@@ -231,10 +238,29 @@ void Jeu_sdl::afficher_placement_bat()
     //Effacement de l'écran
     SDL_RenderClear(renderer);
 
-    SDL_RenderCopy(renderer ,placement_Text, NULL,NULL);
+    SDL_RenderCopy(renderer ,placement_menu_text, NULL,NULL);
 
-     // Rafraîchissement de l'écran
+    
+    SDL_SetRenderDrawColor(renderer, 0, 255, 0, 255);
+
+    for (int i = 0; i < 16; i++) {
+        for (int j = 0; j < 16; j++) {
+            SDL_Rect carre = {20+(i*40),20+(j*40), 40, 40};
+            SDL_RenderDrawRect(renderer, &carre);
+        }
+    }
+
+
+
+
+
+
+
+
     SDL_RenderPresent(renderer);
+
+
+
 }
 
 void Jeu_sdl::action_placement_bateau(bool &quit)

@@ -61,11 +61,13 @@ private :
     SDL_Surface* fond_jouer;
     SDL_Surface* fond_quitter;
     SDL_Surface* placement_bat;
+    SDL_Surface* placement_menu;
         
     SDL_Texture* Menu_Text;
     SDL_Texture* Jouer_Text;
     SDL_Texture* Quitter_Text;
     SDL_Texture* placement_Text;
+    SDL_Texture* placement_menu_text;
 
 
 
