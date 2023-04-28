@@ -23,6 +23,13 @@ void Jeu_sdl::init(unsigned int h, unsigned int w)
         SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "[DEBUG] > %s", SDL_GetError());
         
     }
+
+     if (Mix_OpenAudio(96000, MIX_DEFAULT_FORMAT, MIX_DEFAULT_CHANNELS, 1024) < 0)
+    {
+        SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Erreur initialisation SDL_mixer : %s", Mix_GetError());
+        SDL_Quit();
+        
+    }
     if (SDL_CreateWindowAndRenderer(h, w, SDL_WINDOW_SHOWN | SDL_WINDOW_RESIZABLE, &window, &renderer) < 0)
     {
         SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "[DEBUG] > %s", SDL_GetError());        
@@ -60,6 +67,31 @@ void Jeu_sdl::init(unsigned int h, unsigned int w)
         placement_menu_text = SDL_CreateTextureFromSurface(renderer, placement_menu);
         SDL_FreeSurface(placement_menu);
 
+
+        preset1_im= IMG_Load("data/preset1.png");
+        preset1_im_text = SDL_CreateTextureFromSurface(renderer, preset1_im);
+        SDL_FreeSurface(preset1_im);
+
+
+        preset2_im= IMG_Load("data/preset2.png");
+        preset2_im_text = SDL_CreateTextureFromSurface(renderer, preset2_im);
+        SDL_FreeSurface(preset2_im);
+
+        preset3_im= IMG_Load("data/preset3.png");
+        preset3_im_text = SDL_CreateTextureFromSurface(renderer, preset3_im);
+        SDL_FreeSurface(preset3_im);
+
+
+
+
+
+
+
+
+
+
+        Mix_Music *music = Mix_LoadMUS("data/Musique_Fond.mp3");
+
     
 
 
@@ -68,6 +100,8 @@ void Jeu_sdl::init(unsigned int h, unsigned int w)
 
 void Jeu_sdl::afficher_menu()
 {
+    Mix_Music *music = Mix_LoadMUS("data/Musique_Fond.mp3");
+
 
     int taille_x = 0.5*min(width,height);
     int taille_y = (2.0/7.0)*taille_x; 
@@ -100,11 +134,13 @@ void Jeu_sdl::afficher_menu()
     // Rafraîchissement de l'écran
     SDL_RenderPresent(renderer);
 
+    Mix_PlayMusic(music,-1);
+
 }
 
 void Jeu_sdl::action_menu(bool &quit)
 {
-
+    
     int taille_x = 0.5*min(width,height);
     int taille_y = (2.0/7.0)*taille_x; 
     int pos_x = (int)(0.5*width - (taille_x/2));
@@ -175,13 +211,17 @@ void Jeu_sdl::afficher_choix_preset()
     
     // Affichage des boutons "set"
     SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255);
-    SDL_RenderFillRect(renderer, &set1);
+    SDL_RenderDrawRect(renderer, &set1);
+    SDL_RenderCopy(renderer ,preset1_im_text, NULL, &set1);
+    
 
     SDL_SetRenderDrawColor(renderer, 0, 255, 0, 255);
-    SDL_RenderFillRect(renderer, &set2);
+    SDL_RenderDrawRect(renderer, &set2);
+    SDL_RenderCopy(renderer ,preset2_im_text, NULL, &set2);
 
     SDL_SetRenderDrawColor(renderer, 0, 0, 255, 255);
-    SDL_RenderFillRect(renderer, &set3);
+    SDL_RenderDrawRect(renderer, &set3);
+    SDL_RenderCopy(renderer ,preset3_im_text, NULL, &set3);
 
 
     // Rafraîchissement de l'écran

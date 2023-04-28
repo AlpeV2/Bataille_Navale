@@ -3,7 +3,7 @@ all :   bin/test obj/terrain.o obj/bateau.o obj/attaque.o obj/ordinateur.o obj/j
 sdl : bin/Bataille_Navale_sdl obj/jeu_sdl.o obj/Bataille_Navale_sdl.o
 
 bin/Bataille_Navale_sdl : obj/Bataille_Navale_sdl.o obj/ordinateur.o obj/attaque.o obj/bateau.o obj/terrain.o obj/jeu_humain.o obj/jeu_ordi.o  obj/jeu_sdl.o
-	g++ -g obj/Bataille_Navale_sdl.o obj/ordinateur.o obj/attaque.o obj/bateau.o obj/terrain.o obj/jeu_humain.o obj/jeu_ordi.o  obj/jeu_sdl.o -o bin/Bataille_Navale_sdl -lSDL2 -lSDL2_image
+	g++ -g obj/Bataille_Navale_sdl.o obj/ordinateur.o obj/attaque.o obj/bateau.o obj/terrain.o obj/jeu_humain.o obj/jeu_ordi.o  obj/jeu_sdl.o -o bin/Bataille_Navale_sdl -lSDL2 -lSDL2_image -lSDL2_mixer
 
 bin/Bataille_Navale_txt : obj/Bataille_Navale_txt.o obj/ordinateur.o obj/attaque.o obj/bateau.o obj/terrain.o obj/jeu_humain.o obj/jeu_ordi.o  obj/jeu_txt.o obj/affichage_texte.o
 	g++ -g obj/Bataille_Navale_txt.o obj/ordinateur.o obj/attaque.o obj/bateau.o obj/terrain.o obj/jeu_humain.o obj/jeu_ordi.o  obj/jeu_txt.o obj/affichage_texte.o -o bin/Bataille_Navale_txt

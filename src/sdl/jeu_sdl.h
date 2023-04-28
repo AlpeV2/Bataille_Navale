@@ -7,6 +7,7 @@
 #include "../core/terrain.h"
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>
+#include <SDL2/SDL_mixer.h>
 #include <cstdlib>
 
 using namespace std;
@@ -56,18 +57,34 @@ private :
 
     int width;
     int height;
+    
 
     SDL_Surface* fond_menu;
     SDL_Surface* fond_jouer;
     SDL_Surface* fond_quitter;
     SDL_Surface* placement_bat;
     SDL_Surface* placement_menu;
+    SDL_Surface* preset1_txt;
+    SDL_Surface* preset1_im;
+    SDL_Surface* preset2_txt;
+    SDL_Surface* preset2_im;
+    SDL_Surface* preset3_txt;
+    SDL_Surface* preset3_im;
         
     SDL_Texture* Menu_Text;
     SDL_Texture* Jouer_Text;
     SDL_Texture* Quitter_Text;
     SDL_Texture* placement_Text;
     SDL_Texture* placement_menu_text;
+    SDL_Texture* preset1_txt_text;
+    SDL_Texture* preset1_im_text;
+    SDL_Texture* preset2_txt_text;
+    SDL_Texture* preset2_im_text;
+    SDL_Texture* preset3_txt_text;
+    SDL_Texture* preset3_im_text;
+
+
+
 
 
 
