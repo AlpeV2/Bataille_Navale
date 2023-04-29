@@ -26,6 +26,83 @@ void Jeu_ordi::set_bateau(unsigned int largeur,unsigned int longueur)
 
 }
 
+
+
+void Jeu_ordi::set_bateau_preset(const unsigned int preset)
+{
+    if(preset==1)
+    {
+        //cout<<"preset 1"<<endl;
+        nombre_bateau = 4;
+    }
+    else if(preset==2)
+    {
+        //cout<<"preset 2"<<endl;
+        nombre_bateau = 6;
+    }
+    else if(preset==3)
+    {
+        //cout<<"preset 3"<<endl;
+        nombre_bateau = 8;
+    }
+
+
+
+
+    for (unsigned int i=0;i<nombre_bateau;i++)
+    {
+        //cout<<"set ordi "<<i<<endl;
+        //JO.set_bateau();
+        if(preset==1)
+        {
+            if(i<2)
+            {
+                set_bateau(1,3);
+            }
+            if(i>=2)
+            {
+                set_bateau(3,1);
+            }
+        }
+        if(preset==2)
+        {
+            if(i<3)
+            {
+                set_bateau(2,4);
+            }
+            if(i>=3)
+            {   
+                set_bateau(4,2);
+            }
+
+        }
+        if(preset==3)
+        {
+            if(i<3)
+            {
+                set_bateau(1,3);
+            }
+            if((i>=3)&&(i<5))
+            {
+                set_bateau(3,2);
+            }
+            if(i>=5)
+            {
+                set_bateau(2,1);
+            }
+        }
+    }
+
+
+
+
+
+
+}
+
+
+
+
 //fonction permettant de modfier le terrain
 void Jeu_ordi::modif_case_detruit(const Bateau& B)
 {

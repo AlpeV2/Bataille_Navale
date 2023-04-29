@@ -5,6 +5,7 @@
 #include <assert.h>
 #include <string.h>
 #include <stdlib.h>
+#include <unistd.h>
 
 using namespace std;
 
@@ -22,6 +23,156 @@ void Jeu_humain::update_map()
         map.modif_case_bateau(ship[i]);
     }
 }
+
+
+//procédure qui permet de placer bateau manuellement ou auto, et choisi le nombre de bateaux avec longueur et largeur differentes via les preset
+void Jeu_humain::set_bateau_preset(const unsigned int preset)
+{
+    if(preset==1)
+    {
+        cout<<"choix du preset 1"<<endl;
+        nombre_bateau = 4;
+    }
+    else if(preset==2)
+    {
+        cout<<"choix du preset 2"<<endl;
+        nombre_bateau = 6;
+    }
+    else if(preset==3)
+    {
+        cout<<"choix du preset 3"<<endl;
+        nombre_bateau = 8;
+    }
+
+
+    Bateau B;
+    unsigned int x;
+    unsigned int y;
+    string strx;
+    string stry;
+    string choix_placement;
+    cout<<"choix placement : 'oui' autre chose sinon "<<endl;
+    getline(cin, choix_placement);
+    cin>>choix_placement;
+
+    if(choix_placement == "oui")
+    {
+        cout<<"placement manuel humain"<<endl;
+        for (unsigned int i=0;i<nombre_bateau;i++)
+        {
+            do
+            {
+                cout << "entrer coordonnee x du bateau " << i << endl;
+                getline(cin, strx);
+                x = atoi(strx.c_str());
+                cout << "entrer coordonnee y du bateau " << i << endl;
+                getline(cin, stry);
+                y = atoi(stry.c_str());
+                B.set_coord(x,y);
+                //B.set_largeur_longueur(1,3);
+                if(preset==1)
+                {
+                    if(i<2)
+                    {
+                        B.set_largeur_longueur(1,3);
+                    }
+                    if(i>=2)
+                    {
+                        B.set_largeur_longueur(3,1);
+                    }
+                }
+                if(preset==2)
+                {
+                    if(i<3)
+                    {
+                        B.set_largeur_longueur(2,4);
+                    }
+                    if(i>=3)
+                    {
+                        B.set_largeur_longueur(4,2);
+                    }
+
+                }
+                if(preset==3)
+                {
+                    if(i<3)
+                    {
+                        B.set_largeur_longueur(1,3);
+                    }
+                    if((i>=3)&&(i<5))
+                    {
+                        B.set_largeur_longueur(3,2);
+                    }
+                    if(i>=5)
+                    {
+                        B.set_largeur_longueur(2,1);
+                    }
+                }
+
+            }
+            while(mauvais_placement(B)||(strx != "0" && x == 0)||(stry != "0" && y == 0));
+            set_bateau(B);
+            update_map();
+        }
+    }
+    else
+    {
+        cout<<"placement auto"<<endl;
+        for (unsigned int i=0;i<nombre_bateau;i++)
+        {
+            do
+            {
+                x = rand()%16;
+                y = rand()%16;
+                B.set_coord(x,y);
+                //B.set_largeur_longueur(1,3);
+                if(preset==1)
+                {
+                    if(i<2)
+                    {
+                        B.set_largeur_longueur(1,3);
+                    }
+                    if(i>=2)
+                    {
+                        B.set_largeur_longueur(3,1);
+                    }
+                }
+                if(preset==2)
+                {
+                    if(i<3)
+                    {
+                        B.set_largeur_longueur(2,4);
+                    }
+                    if(i>=3)
+                    {
+                        B.set_largeur_longueur(4,2);
+                    }
+
+                }
+                                if(preset==3)
+                {
+                    if(i<3)
+                    {
+                        B.set_largeur_longueur(1,3);
+                    }
+                    if((i>=3)&&(i<5))
+                    {
+                        B.set_largeur_longueur(3,2);
+                    }
+                    if(i>=5)
+                    {
+                        B.set_largeur_longueur(2,1);
+                    }
+                }
+            }while (mauvais_placement(B));  
+            set_bateau(B);
+            update_map();
+        }
+    }
+}
+
+
+
 
 //fonction permettant de modfier le terrain
 void Jeu_humain::modif_case_detruit(const Bateau& B)

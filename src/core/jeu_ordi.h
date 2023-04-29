@@ -143,6 +143,8 @@ class Jeu_ordi{
          * \param atq : L'Attaque 
         */
         void modif_case_attaque(const Attaque& atq);
+
+        void set_bateau_preset(const unsigned int preset);
         
         /*!
         * \brief Test de regression permettant de savoir si l'ensemble des fonctions/procédures sont corrects
