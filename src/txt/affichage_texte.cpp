@@ -20,24 +20,25 @@ Affichage_texte::Affichage_texte(const Terrain& map, bool joueur)
 //procédure qui permet l'affichage en mode texte
 void Affichage_texte::afficher_map(const Terrain& map, bool joueur)
 {  
-    for (unsigned int i= map.get_taille_terrain() -1 ; i >0 ; i--)
+    unsigned int taille_map = map.get_taille_terrain();
+    for (unsigned int i = taille_map; i>0 ; i--)
     {  
-        if(i<10)
+        if(i-1<10)
         {
-            cout<<i<<"  ";
+            cout<<i-1<<"  ";
         }
         else
         {
-            cout<<i<<" ";
+            cout<<i-1<<" ";
         }
         
-        for ( unsigned int j= 0; j < map.get_taille_terrain(); j++)
+        for (unsigned int j= 0; j < taille_map; j++)
         {
-            if(map.get_case(j,i) == Terrain::TIRER) 
+            if(map.get_case(j,i-1) == Terrain::TIRER) 
             {
                 cout<<"X   ";
             }
-            if(map.get_case(j,i)  == Terrain::OCCUPE) 
+            if(map.get_case(j,i-1)  == Terrain::OCCUPE) 
             {
                 if(joueur)
                 {
@@ -47,67 +48,25 @@ void Affichage_texte::afficher_map(const Terrain& map, bool joueur)
                 {
                     cout<<"~   ";
                 }
-                
             }
-            if(map.get_case(j,i)  == Terrain::VIDE)
+            if(map.get_case(j,i-1)  == Terrain::VIDE)
             {
                 cout<<"~   ";
             }
-            if(map.get_case(j,i) == Terrain::TOUCHE)
+            if(map.get_case(j,i-1) == Terrain::TOUCHE)
             {
                 cout<<"/   ";
             }
-            if(map.get_case(j,i) == Terrain::DETRUIT)
+            if(map.get_case(j,i-1) == Terrain::DETRUIT)
             {
                 cout<<"%   ";
             }           
         }
-
-            cout<<endl;
-            if(i==1)
-        {
-
-             cout<<0<<"  ";
-
-            for(unsigned int j=0 ; j< map.get_taille_terrain(); j++) 
-            {
-            if(map.get_case(j,0) == Terrain::TIRER) 
-            {
-                cout<<"X   ";
-            }
-            if(map.get_case(j,0) == Terrain::OCCUPE) 
-            {
-                if(joueur)
-                {
-                    cout<<"O   ";
-                }
-                else
-                {
-                    cout<<"~   ";
-                }
-            }
-            if(map.get_case(j,0) == Terrain::VIDE)
-            {
-                
-                cout<<"~   ";
-            
-            }
-            if(map.get_case(j,0) == Terrain::TOUCHE)
-            {
-                cout<<"/   ";
-            }
-            if(map.get_case(j,i) == Terrain::DETRUIT)
-            {
-                cout<<"%   ";
-            }
-
-            }
-            cout<<endl;
-        }  
+        cout<<endl;
 
     }
     
-    for (unsigned int i =0 ; i<map.get_taille_terrain() ; i++)
+    for (unsigned int i =0 ; i<taille_map ; i++)
     { 
          if(i<10)
         {
