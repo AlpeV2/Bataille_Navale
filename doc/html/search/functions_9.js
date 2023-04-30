@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['perdu_146',['perdu',['../classJeu__humain.html#af8fb1473ca948d70a62b79242753453c',1,'Jeu_humain::perdu()'],['../classJeu__ordi.html#a5969c8e4637e37d8070255189a300b25',1,'Jeu_ordi::perdu()']]]
+  ['perdu_145',['perdu',['../classJeu__humain.html#af8fb1473ca948d70a62b79242753453c',1,'Jeu_humain::perdu()'],['../classJeu__ordi.html#a5969c8e4637e37d8070255189a300b25',1,'Jeu_ordi::perdu()']]]
 ];

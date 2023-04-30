@@ -26,29 +26,16 @@ void Jeu_ordi::set_bateau(unsigned int largeur,unsigned int longueur)
 
 }
 
-
+void Jeu_ordi::set_nbr_bateau_via_preset(const unsigned int preset )
+{
+    if(preset==1){set_nbr_bateau(4);}
+    if(preset==2){set_nbr_bateau(6);}
+    if(preset==3){set_nbr_bateau(8);}
+}
 
 void Jeu_ordi::set_bateau_preset(const unsigned int preset)
 {
-    if(preset==1)
-    {
-        //cout<<"preset 1"<<endl;
-        nombre_bateau = 4;
-    }
-    else if(preset==2)
-    {
-        //cout<<"preset 2"<<endl;
-        nombre_bateau = 6;
-    }
-    else if(preset==3)
-    {
-        //cout<<"preset 3"<<endl;
-        nombre_bateau = 8;
-    }
-
-
-
-
+    set_nbr_bateau_via_preset(preset);
     for (unsigned int i=0;i<nombre_bateau;i++)
     {
         //cout<<"set ordi "<<i<<endl;
@@ -92,12 +79,6 @@ void Jeu_ordi::set_bateau_preset(const unsigned int preset)
             }
         }
     }
-
-
-
-
-
-
 }
 
 

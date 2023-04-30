@@ -2,6 +2,7 @@
 #include <cstdlib>
 #include "ordinateur.h"
 #include <algorithm>
+#include <assert.h>
 
 using namespace std;
 
@@ -100,5 +101,10 @@ void Ordinateur::test_regression()
 {
     Ordinateur test_ordi;
     test_ordi.tir_simple();
-    test_ordi.afficher_tir_val();
+    assert((test_ordi.aleatoire_x>=0) && (test_ordi.aleatoire_x<16));
+    assert((test_ordi.aleatoire_y>=0) && (test_ordi.aleatoire_y<16));
+    assert(test_ordi.mauvaise_attaque(test_ordi.aleatoire_x,test_ordi.aleatoire_y)==true);
+    //test_ordi.afficher_tir_val();
+    //Terrain test_terrain;
+    cout<<"fin du test de regression pour ordinateur passe correctement"<<endl;
 }

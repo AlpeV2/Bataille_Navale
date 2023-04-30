@@ -111,31 +111,34 @@ void Bateau::test_regression()
     Terrain test_terrain;                            // Declaration d'un terrain test et de 2 attaques pour tester les 2 fonctions     
     Attaque test_atq(7,8);
     Attaque test_atq2(7,7);
+
     Bateau test3_bateau;
-    Bateau test4_bateau;
-    Bateau test5_bateau(7,8);
-    Bateau test6_bateau(7,7);
-    test_terrain.modif_case_bateau(test5_bateau);   //On verifie si le terrain modifie correctement selon la position du bateau
+    Bateau test4_bateau(7,8);
+
+    test3_bateau.set_coord(12,10);
+    test3_bateau.set_largeur_longueur(4,1);
+    assert(test3_bateau.get_longueur()==1);
+    assert(test3_bateau.get_largeur()==4);
+    assert(test3_bateau.get_pos_x()==12);
+    assert(test3_bateau.get_pos_y()==10);
+    assert(test3_bateau.get_vie()==1);
+    assert(test3_bateau.est_en_vie()==1);
+
+    test_terrain.modif_case_bateau(test4_bateau);   //On verifie si le terrain modifie correctement selon la position du bateau
     assert((test_terrain.get_case(7,8)==Terrain::OCCUPE)&&(test_terrain.get_case(7,7)==Terrain::OCCUPE)); 
 
-    test5_bateau.touche(test_atq);                  //On verifie si le bateau à reçu l'attaque, et on regarde s'il est toujours en vie
-    if(test5_bateau.est_en_vie())
-    {
-        cout<<"vie de bateau5_test = "<<test5_bateau.nombre_vie_restant<<endl;
-    }
+    
+    test4_bateau.touche(test_atq);                  //On verifie si le bateau à reçu l'attaque, et on regarde s'il est toujours en vie
+    if(test4_bateau.est_en_vie())
+    {cout<<"vie de bateau4_test = "<<test4_bateau.nombre_vie_restant<<endl;}
     else
-    {
-        cout<<"bateau5_test mort"<<endl;
-    }
-    test5_bateau.touche(test_atq2);
-    if(test5_bateau.est_en_vie())
-    {
-        cout<<"vie de bateau5_test = "<<test5_bateau.nombre_vie_restant<<endl;
-    }
+    {cout<<"bateau4_test mort"<<endl;}
+    
+    test4_bateau.touche(test_atq2);
+    if(test4_bateau.est_en_vie())
+    {cout<<"vie de bateau4_test = "<<test4_bateau.nombre_vie_restant<<endl;}
     else
-    {
-        cout<<"bateau5_test mort"<<endl;
-    }
+    {cout<<"bateau4_test mort"<<endl;}
 
     cout<<"fin du test de regression pour bateau passe correctement"<<endl;
 }

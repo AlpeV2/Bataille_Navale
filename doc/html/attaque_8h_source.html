@@ -75,44 +75,38 @@ $(function() {
 <div class="line"><a name="l00004"></a><span class="lineno">    4</span>&#160; </div>
 <div class="line"><a name="l00015"></a><span class="lineno"><a class="line" href="classAttaque.html">   15</a></span>&#160;<span class="keyword">class </span><a class="code" href="classAttaque.html">Attaque</a> {</div>
 <div class="line"><a name="l00016"></a><span class="lineno">   16</span>&#160; </div>
-<div class="line"><a name="l00017"></a><span class="lineno">   17</span>&#160;    <span class="keyword">public</span>:</div>
-<div class="line"><a name="l00018"></a><span class="lineno">   18</span>&#160; </div>
-<div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160;        <a class="code" href="classAttaque.html#a1683db1342d1d26f9fc2162ef1975b23">Attaque</a>();</div>
-<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160; </div>
-<div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160;        <a class="code" href="classAttaque.html#a1683db1342d1d26f9fc2162ef1975b23">Attaque</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> coordx, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> coordy);</div>
-<div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;        </div>
-<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;        <a class="code" href="classAttaque.html#a1053986fc93c91f74ea60c898e6fc289">~Attaque</a>();</div>
-<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;        </div>
-<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;        </div>
-<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;        </div>
-<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;        <span class="keywordtype">void</span> <a class="code" href="classAttaque.html#aef4999adc7f1d1f50ec4ff4d74608d86">set_attaque</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> x,<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> y);</div>
-<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;        </div>
-<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;        <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classAttaque.html#a7206b0163b262cca57a9a3d6ffeea1e9">get_coord_x</a>()<span class="keyword">const</span>;</div>
-<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;        </div>
-<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;        <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classAttaque.html#a698e73d5a3517107e521415685449c90">get_coord_y</a>()<span class="keyword">const</span>;</div>
-<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160; </div>
-<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;        </div>
-<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;            </div>
+<div class="line"><a name="l00017"></a><span class="lineno">   17</span>&#160;    private :</div>
+<div class="line"><a name="l00018"></a><span class="lineno">   18</span>&#160;        </div>
+<div class="line"><a name="l00019"></a><span class="lineno"><a class="line" href="classAttaque.html#a5f273ffa5c0216a5dd15d9332c5ed46c">   19</a></span>&#160;        <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classAttaque.html#a5f273ffa5c0216a5dd15d9332c5ed46c">coord</a>[2];   </div>
+<div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160;    <span class="keyword">public</span>:</div>
+<div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160; </div>
+<div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;        <a class="code" href="classAttaque.html#a1683db1342d1d26f9fc2162ef1975b23">Attaque</a>();</div>
+<div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160; </div>
+<div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160;        <a class="code" href="classAttaque.html#a1683db1342d1d26f9fc2162ef1975b23">Attaque</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> coordx, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> coordy);</div>
+<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;        </div>
+<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;        <a class="code" href="classAttaque.html#a1053986fc93c91f74ea60c898e6fc289">~Attaque</a>();</div>
+<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;        </div>
+<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;        <span class="keywordtype">void</span> <a class="code" href="classAttaque.html#aef4999adc7f1d1f50ec4ff4d74608d86">set_attaque</a>(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> x,<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> y);</div>
+<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;        </div>
+<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;        <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classAttaque.html#a7206b0163b262cca57a9a3d6ffeea1e9">get_coord_x</a>()<span class="keyword">const</span>;</div>
+<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;        </div>
+<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;        <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classAttaque.html#a698e73d5a3517107e521415685449c90">get_coord_y</a>()<span class="keyword">const</span>;</div>
+<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160; </div>
 <div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;        <span class="keywordtype">bool</span> <a class="code" href="classAttaque.html#a0c769c67ca573459ca49b436ae446341">attaquable</a>(<span class="keyword">const</span> <a class="code" href="classTerrain.html">Terrain</a>&amp; ter);</div>
 <div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;        </div>
 <div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160;        <span class="keywordtype">void</span> <a class="code" href="classAttaque.html#a26bca026b5540783769ff00f5648bf61">affiche_atq</a>()<span class="keyword">const</span>;</div>
 <div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160; </div>
 <div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;        <span class="keywordtype">void</span> <a class="code" href="classAttaque.html#abb320cdf5adb11b76da1fd4fb1fd5853">test_regression</a>();</div>
-<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160; </div>
-<div class="line"><a name="l00076"></a><span class="lineno">   76</span>&#160; </div>
-<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160;    </div>
-<div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160;    private :</div>
-<div class="line"><a name="l00079"></a><span class="lineno">   79</span>&#160; </div>
-<div class="line"><a name="l00080"></a><span class="lineno"><a class="line" href="classAttaque.html#a5f273ffa5c0216a5dd15d9332c5ed46c">   80</a></span>&#160;        <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classAttaque.html#a5f273ffa5c0216a5dd15d9332c5ed46c">coord</a>[2];   </div>
-<div class="line"><a name="l00081"></a><span class="lineno">   81</span>&#160;};</div>
-<div class="line"><a name="l00082"></a><span class="lineno">   82</span>&#160; </div>
-<div class="line"><a name="l00083"></a><span class="lineno">   83</span>&#160;<span class="preprocessor">#endif</span></div>
+<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160;    </div>
+<div class="line"><a name="l00076"></a><span class="lineno">   76</span>&#160;};</div>
+<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160; </div>
+<div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160;<span class="preprocessor">#endif</span></div>
 <div class="ttc" id="aclassAttaque_html"><div class="ttname"><a href="classAttaque.html">Attaque</a></div><div class="ttdoc">Une Attaque est constitué de 2 coordonnées permettant de savoir où se situe l'Attaque.</div><div class="ttdef"><b>Definition:</b> attaque.h:15</div></div>
 <div class="ttc" id="aclassAttaque_html_a0c769c67ca573459ca49b436ae446341"><div class="ttname"><a href="classAttaque.html#a0c769c67ca573459ca49b436ae446341">Attaque::attaquable</a></div><div class="ttdeci">bool attaquable(const Terrain &amp;ter)</div><div class="ttdoc">Fonction qui permet de savoir si une Attaque est valide (ne peut-être tiré sur la même coordonnée)</div><div class="ttdef"><b>Definition:</b> attaque.cpp:23</div></div>
 <div class="ttc" id="aclassAttaque_html_a1053986fc93c91f74ea60c898e6fc289"><div class="ttname"><a href="classAttaque.html#a1053986fc93c91f74ea60c898e6fc289">Attaque::~Attaque</a></div><div class="ttdeci">~Attaque()</div><div class="ttdoc">Destructeur par défaut de la classe Attaque.</div><div class="ttdef"><b>Definition:</b> attaque.cpp:20</div></div>
 <div class="ttc" id="aclassAttaque_html_a1683db1342d1d26f9fc2162ef1975b23"><div class="ttname"><a href="classAttaque.html#a1683db1342d1d26f9fc2162ef1975b23">Attaque::Attaque</a></div><div class="ttdeci">Attaque()</div><div class="ttdoc">Constructeur par défaut de la classe Attaque.</div><div class="ttdef"><b>Definition:</b> attaque.cpp:8</div></div>
 <div class="ttc" id="aclassAttaque_html_a26bca026b5540783769ff00f5648bf61"><div class="ttname"><a href="classAttaque.html#a26bca026b5540783769ff00f5648bf61">Attaque::affiche_atq</a></div><div class="ttdeci">void affiche_atq() const</div><div class="ttdoc">Procédure qui permet d'afficher les coordonnées d'une Attaque.</div><div class="ttdef"><b>Definition:</b> attaque.cpp:29</div></div>
-<div class="ttc" id="aclassAttaque_html_a5f273ffa5c0216a5dd15d9332c5ed46c"><div class="ttname"><a href="classAttaque.html#a5f273ffa5c0216a5dd15d9332c5ed46c">Attaque::coord</a></div><div class="ttdeci">unsigned int coord[2]</div><div class="ttdef"><b>Definition:</b> attaque.h:80</div></div>
+<div class="ttc" id="aclassAttaque_html_a5f273ffa5c0216a5dd15d9332c5ed46c"><div class="ttname"><a href="classAttaque.html#a5f273ffa5c0216a5dd15d9332c5ed46c">Attaque::coord</a></div><div class="ttdeci">unsigned int coord[2]</div><div class="ttdef"><b>Definition:</b> attaque.h:19</div></div>
 <div class="ttc" id="aclassAttaque_html_a698e73d5a3517107e521415685449c90"><div class="ttname"><a href="classAttaque.html#a698e73d5a3517107e521415685449c90">Attaque::get_coord_y</a></div><div class="ttdeci">unsigned int get_coord_y() const</div><div class="ttdoc">accesseur pour la donnée y de l'Attaque</div><div class="ttdef"><b>Definition:</b> attaque.cpp:38</div></div>
 <div class="ttc" id="aclassAttaque_html_a7206b0163b262cca57a9a3d6ffeea1e9"><div class="ttname"><a href="classAttaque.html#a7206b0163b262cca57a9a3d6ffeea1e9">Attaque::get_coord_x</a></div><div class="ttdeci">unsigned int get_coord_x() const</div><div class="ttdoc">accesseur pour la donnée x de l'Attaque</div><div class="ttdef"><b>Definition:</b> attaque.cpp:35</div></div>
 <div class="ttc" id="aclassAttaque_html_abb320cdf5adb11b76da1fd4fb1fd5853"><div class="ttname"><a href="classAttaque.html#abb320cdf5adb11b76da1fd4fb1fd5853">Attaque::test_regression</a></div><div class="ttdeci">void test_regression()</div><div class="ttdoc">Test de regression permettant de savoir si l'ensemble des fonctions/procédures sont corrects.</div><div class="ttdef"><b>Definition:</b> attaque.cpp:47</div></div>

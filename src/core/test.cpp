@@ -10,6 +10,7 @@
 #include <stdlib.h>
 #include <time.h>
 
+
 using namespace std ;
 
 
@@ -21,12 +22,9 @@ int main (void)
 
     Bateau test_bateau;
     Terrain test_terrain;
-    Attaque test_attaque(5,6);
+    Attaque test_attaque;
     Ordinateur test_ordinateur;
-    
-    
-    //Jeu_ordi test_ordi;
-    //test_ordi.affiche_vector();
+
     
 char val_utilisateur;
 cout<<"voulez faire le test de regressions de Terrain = 1, Pour bateau = 2, Pour Attaque = 3, Pour Ordinateur = 4, Pour Jeu Humain = 5"<<endl; 

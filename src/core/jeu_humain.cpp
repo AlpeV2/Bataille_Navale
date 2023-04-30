@@ -25,153 +25,116 @@ void Jeu_humain::update_map()
 }
 
 
-//procédure qui permet de placer bateau manuellement ou auto, et choisi le nombre de bateaux avec longueur et largeur differentes via les preset
-void Jeu_humain::set_bateau_preset(const unsigned int preset)
+void Jeu_humain::set_nbr_bateau_via_preset(const unsigned int preset )
 {
-    if(preset==1)
-    {
-        cout<<"choix du preset 1"<<endl;
-        nombre_bateau = 4;
-    }
-    else if(preset==2)
-    {
-        cout<<"choix du preset 2"<<endl;
-        nombre_bateau = 6;
-    }
-    else if(preset==3)
-    {
-        cout<<"choix du preset 3"<<endl;
-        nombre_bateau = 8;
-    }
+    if(preset==1){set_nbr_bateau(4);}
+    if(preset==2){set_nbr_bateau(6);}
+    if(preset==3){set_nbr_bateau(8);}
+}
 
+//procédure qui permet de placer les bateaux automatiquement, et choisi le nombre de bateaux avec longueur et largeur differentes via les presets
+void Jeu_humain::set_bateau_preset_auto(const unsigned int preset)
+{
 
     Bateau B;
     unsigned int x;
     unsigned int y;
-    string strx;
-    string stry;
-    string choix_placement;
-    cout<<"choix placement : 'oui' autre chose sinon "<<endl;
-    getline(cin, choix_placement);
-    cin>>choix_placement;
-
-    if(choix_placement == "oui")
+    cout<<"placement auto"<<endl;
+    set_nbr_bateau_via_preset(preset);
+    
+    for (unsigned int i=0;i<nombre_bateau;i++)
     {
-        cout<<"placement manuel humain"<<endl;
-        for (unsigned int i=0;i<nombre_bateau;i++)
+        do
         {
-            do
+            x = rand()%16;
+            y = rand()%16;
+            B.set_coord(x,y);
+            //B.set_largeur_longueur(1,3);
+            if(preset==1)
             {
-                cout << "entrer coordonnee x du bateau " << i << endl;
-                getline(cin, strx);
-                x = atoi(strx.c_str());
-                cout << "entrer coordonnee y du bateau " << i << endl;
-                getline(cin, stry);
-                y = atoi(stry.c_str());
-                B.set_coord(x,y);
-                //B.set_largeur_longueur(1,3);
-                if(preset==1)
+                if(i<2)
                 {
-                    if(i<2)
-                    {
-                        B.set_largeur_longueur(1,3);
-                    }
-                    if(i>=2)
-                    {
-                        B.set_largeur_longueur(3,1);
-                    }
+                    B.set_largeur_longueur(1,3);
                 }
-                if(preset==2)
+                if(i>=2)
                 {
-                    if(i<3)
-                    {
-                        B.set_largeur_longueur(2,4);
-                    }
-                    if(i>=3)
-                    {
-                        B.set_largeur_longueur(4,2);
-                    }
-
+                    B.set_largeur_longueur(3,1);
                 }
-                if(preset==3)
+            }
+            if(preset==2)
+            {
+                if(i<3)
                 {
-                    if(i<3)
-                    {
-                        B.set_largeur_longueur(1,3);
-                    }
-                    if((i>=3)&&(i<5))
-                    {
-                        B.set_largeur_longueur(3,2);
-                    }
-                    if(i>=5)
-                    {
-                        B.set_largeur_longueur(2,1);
-                    }
+                    B.set_largeur_longueur(2,4);
+                }
+                if(i>=3)
+                {
+                    B.set_largeur_longueur(4,2);
                 }
 
             }
-            while(mauvais_placement(B)||(strx != "0" && x == 0)||(stry != "0" && y == 0));
-            set_bateau(B);
-            update_map();
-        }
-    }
-    else
-    {
-        cout<<"placement auto"<<endl;
-        for (unsigned int i=0;i<nombre_bateau;i++)
-        {
-            do
+            if(preset==3)
             {
-                x = rand()%16;
-                y = rand()%16;
-                B.set_coord(x,y);
-                //B.set_largeur_longueur(1,3);
-                if(preset==1)
+                if(i<3)
                 {
-                    if(i<2)
-                    {
-                        B.set_largeur_longueur(1,3);
-                    }
-                    if(i>=2)
-                    {
-                        B.set_largeur_longueur(3,1);
-                    }
+                    B.set_largeur_longueur(1,3);
                 }
-                if(preset==2)
+                if((i>=3)&&(i<5))
                 {
-                    if(i<3)
-                    {
-                        B.set_largeur_longueur(2,4);
-                    }
-                    if(i>=3)
-                    {
-                        B.set_largeur_longueur(4,2);
-                    }
-
+                    B.set_largeur_longueur(3,2);
                 }
-                                if(preset==3)
+                if(i>=5)
                 {
-                    if(i<3)
-                    {
-                        B.set_largeur_longueur(1,3);
-                    }
-                    if((i>=3)&&(i<5))
-                    {
-                        B.set_largeur_longueur(3,2);
-                    }
-                    if(i>=5)
-                    {
-                        B.set_largeur_longueur(2,1);
-                    }
+                    B.set_largeur_longueur(2,1);
                 }
-            }while (mauvais_placement(B));  
-            set_bateau(B);
-            update_map();
-        }
+            }
+        }while (mauvais_placement(B));  
+        set_bateau(B);
+        update_map();
     }
 }
 
+void Jeu_humain::set_bateau_preset_manuelle(const unsigned int preset,unsigned int indice,Bateau &B)
+{
+    if(preset==1)
+    {
+        if(indice<2)
+        {
+            B.set_largeur_longueur(1,3);
+        }
+        if(indice>=2)
+        {
+            B.set_largeur_longueur(3,1);
+        }
+    }
+    if(preset==2)
+    {
+        if(indice<3)
+        {
+            B.set_largeur_longueur(2,4);
+        }
+        if(indice>=3)
+        {
+            B.set_largeur_longueur(4,2);
+        }
 
+    }
+    if(preset==3)
+    {
+        if(indice<3)
+        {
+            B.set_largeur_longueur(1,3);
+        }
+        if((indice>=3)&&(indice<5))
+        {
+            B.set_largeur_longueur(3,2);
+        }
+        if(indice>=5)
+        {
+            B.set_largeur_longueur(2,1);
+        }
+    }
+}
 
 
 //fonction permettant de modfier le terrain

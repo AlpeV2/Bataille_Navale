@@ -96,28 +96,25 @@ $(function() {
 <div class="line"><a name="l00044"></a><span class="lineno"><a class="line" href="classOrdinateur.html#a6c113f9c0662d249d67cb155aeea5800">   44</a></span>&#160;        <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code" href="classOrdinateur.html#a6c113f9c0662d249d67cb155aeea5800">aleatoire_y</a>;       </div>
 <div class="line"><a name="l00045"></a><span class="lineno"><a class="line" href="classOrdinateur.html#aa98edb3e0b4638553f83c52f7bdbc27c">   45</a></span>&#160;        vector&lt;Coord&gt;<a class="code" href="classOrdinateur.html#aa98edb3e0b4638553f83c52f7bdbc27c">cible_potentiel</a>;   </div>
 <div class="line"><a name="l00050"></a><span class="lineno"><a class="line" href="classOrdinateur.html#aa9219f004dfc087d27fc54b1b5e7961f">   50</a></span>&#160;        <a class="code" href="classOrdinateur.html#aa9219f004dfc087d27fc54b1b5e7961f">Ordinateur</a>(){aleatoire_x =0, aleatoire_y = 0;};</div>
-<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160; </div>
-<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160; </div>
-<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;        </div>
-<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;        <span class="keywordtype">void</span> tir_simple();</div>
-<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160; </div>
-<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;        <span class="keywordtype">void</span> liste_coord (<span class="keyword">const</span> <a class="code" href="classTerrain.html">Terrain</a> &amp;ter); </div>
-<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160; </div>
-<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160;        <span class="keywordtype">void</span> mise_a_jour_cible_potentiel(<span class="keyword">const</span> <a class="code" href="classCoord.html">Coord</a> &amp;local,<span class="keyword">const</span> <a class="code" href="classTerrain.html">Terrain</a> &amp;ter);</div>
-<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160;        </div>
-<div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160;        <span class="keywordtype">void</span> enleve_bateau_detruit(<span class="keyword">const</span> <a class="code" href="classCoord.html">Coord</a> &amp;cod,<span class="keyword">const</span> <a class="code" href="classTerrain.html">Terrain</a> &amp;ter);</div>
-<div class="line"><a name="l00079"></a><span class="lineno">   79</span>&#160; </div>
-<div class="line"><a name="l00083"></a><span class="lineno">   83</span>&#160;        <span class="keywordtype">void</span> affiche_liste();</div>
-<div class="line"><a name="l00084"></a><span class="lineno">   84</span>&#160; </div>
-<div class="line"><a name="l00090"></a><span class="lineno">   90</span>&#160;        <span class="keywordtype">bool</span> mauvaise_attaque(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> x, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> y );</div>
-<div class="line"><a name="l00091"></a><span class="lineno">   91</span>&#160; </div>
-<div class="line"><a name="l00095"></a><span class="lineno">   95</span>&#160;        <span class="keywordtype">void</span> afficher_tir_val();</div>
-<div class="line"><a name="l00096"></a><span class="lineno">   96</span>&#160; </div>
-<div class="line"><a name="l00100"></a><span class="lineno">  100</span>&#160;        <span class="keywordtype">void</span> test_regression();</div>
-<div class="line"><a name="l00101"></a><span class="lineno">  101</span>&#160;    </div>
-<div class="line"><a name="l00102"></a><span class="lineno">  102</span>&#160;};</div>
-<div class="line"><a name="l00103"></a><span class="lineno">  103</span>&#160; </div>
-<div class="line"><a name="l00104"></a><span class="lineno">  104</span>&#160;<span class="preprocessor">#endif </span></div>
+<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;        </div>
+<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;        <span class="keywordtype">void</span> tir_simple();</div>
+<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160; </div>
+<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;        <span class="keywordtype">void</span> liste_coord (<span class="keyword">const</span> <a class="code" href="classTerrain.html">Terrain</a> &amp;ter); </div>
+<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160; </div>
+<div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160;        <span class="keywordtype">void</span> mise_a_jour_cible_potentiel(<span class="keyword">const</span> <a class="code" href="classTerrain.html">Terrain</a> &amp;ter);</div>
+<div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160;        </div>
+<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160; </div>
+<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;        <span class="keywordtype">void</span> affiche_liste();</div>
+<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160; </div>
+<div class="line"><a name="l00081"></a><span class="lineno">   81</span>&#160;        <span class="keywordtype">bool</span> mauvaise_attaque(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> x, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> y );</div>
+<div class="line"><a name="l00082"></a><span class="lineno">   82</span>&#160; </div>
+<div class="line"><a name="l00086"></a><span class="lineno">   86</span>&#160;        <span class="keywordtype">void</span> afficher_tir_val();</div>
+<div class="line"><a name="l00087"></a><span class="lineno">   87</span>&#160; </div>
+<div class="line"><a name="l00091"></a><span class="lineno">   91</span>&#160;        <span class="keywordtype">void</span> test_regression();</div>
+<div class="line"><a name="l00092"></a><span class="lineno">   92</span>&#160;    </div>
+<div class="line"><a name="l00093"></a><span class="lineno">   93</span>&#160;};</div>
+<div class="line"><a name="l00094"></a><span class="lineno">   94</span>&#160; </div>
+<div class="line"><a name="l00095"></a><span class="lineno">   95</span>&#160;<span class="preprocessor">#endif </span></div>
 <div class="ttc" id="aattaque_8h_html"><div class="ttname"><a href="attaque_8h.html">attaque.h</a></div></div>
 <div class="ttc" id="aclassCoord_html"><div class="ttname"><a href="classCoord.html">Coord</a></div><div class="ttdoc">Classe Coord qui permet de donner une précision pour l'ordinateur.</div><div class="ttdef"><b>Definition:</b> ordinateur.h:13</div></div>
 <div class="ttc" id="aclassCoord_html_a642c6bf28f034489aec1660a35441146"><div class="ttname"><a href="classCoord.html#a642c6bf28f034489aec1660a35441146">Coord::y</a></div><div class="ttdeci">unsigned int y</div><div class="ttdef"><b>Definition:</b> ordinateur.h:17</div></div>

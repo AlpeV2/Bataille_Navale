@@ -77,21 +77,29 @@ unsigned int Terrain::get_taille_terrain()const{return taille_terrain;}
 void Terrain::test_regression()
 {
     Terrain test_terrain;       //Declaration d'un terrain test, de 2 bateaux test et d'une attaque, permettant de verifier les differentes focntionnalites
+    assert(test_terrain.get_taille_terrain()==16);
+
     Bateau test_bateau(4,5);
     Bateau test_bateau1(6,5);
+    Bateau test_bateau2(1,1);
+    Bateau test_bateau3(0,1);
+    
     Attaque test_attaque(4,4);
     Attaque test_attaque2(1,1);
     Attaque test_attaque3(0,0);
-    Bateau test_bateau2(1,1);
-    Bateau test_bateau3(0,1);
     
     for(unsigned int i= 0 ;i<test_terrain.taille_terrain;i++) //On verifie si le terrain est bien initailisé en case VIDE
     {
         for (unsigned int j= 0 ;j<test_terrain.taille_terrain;j++)
-        {
-            assert(test_terrain.Tableau2D[i][j]==VIDE);
-        }
+        {assert(test_terrain.Tableau2D[i][j]==VIDE);}
     }
+
+    for(unsigned int i= 0 ;i<test_terrain.taille_terrain;i++) //On verifie si le terrain est bien initailisé en case VIDE
+    {
+        for (unsigned int j= 0 ;j<test_terrain.taille_terrain;j++)
+        {assert(test_terrain.get_case(i,j)==VIDE);}
+    }
+    
 
     test_terrain.modif_case_bateau(test_bateau); //On verifie si la case a bien été modifie en OCCUPE pour le bateau (et aux bonnes coordonnees)
     assert((test_terrain.Tableau2D[4][5]==OCCUPE)&&(test_terrain.Tableau2D[4][4]==OCCUPE));
@@ -102,23 +110,26 @@ void Terrain::test_regression()
     for(unsigned int i=0;i<test_terrain.taille_terrain;i++) //On verife si le terrain est bien attaquable
     {
         for(unsigned int j=0;j<test_terrain.taille_terrain;j++)
-        {
-            assert((test_terrain.attaquable_terrain(i,j)== true));
-        }
+        {assert((test_terrain.attaquable_terrain(i,j)== true));}
     }
 
-    test_terrain.modif_case_tirer(test_attaque); //On verifie si la case a bien été modifie en TIRER
+    test_terrain.modif_case_tirer(test_attaque); //On verifie si la case a bien été modifie en fonction de la demande (tirer,touché,vide,detruit)
     assert(test_terrain.Tableau2D[4][4]==TIRER);
+    
     test_terrain.modif_case_touche(test_attaque);
     assert(test_terrain.Tableau2D[4][4]==TOUCHE);
 
     test_terrain.modif_case_bateau(test_bateau2);
-    test_terrain.modif_case_bateau(test_bateau3);
-    test_terrain.modif_case_tirer(test_attaque2);
-    test_terrain.modif_case_tirer(test_attaque3);
+    assert(test_terrain.get_case(1,1)==OCCUPE);
+    assert(test_terrain.get_case(1,0)==OCCUPE);
 
-    test_terrain.modif_case_touche(test_attaque2);
-    test_terrain.modif_case_touche(test_attaque3);
- 
+    test_terrain.modif_case_bateau(test_bateau3);
+    assert(test_terrain.get_case(0,1)==OCCUPE);
+    assert(test_terrain.get_case(0,0)==OCCUPE);
+
+    test_terrain.modif_case_detruit(test_bateau);
+    assert(test_terrain.get_case(4,5)==DETRUIT);
+    assert(test_terrain.get_case(4,4)==DETRUIT);
+
     cout<<"fin du test de regression pour terrain passe correctement"<<endl;
 }

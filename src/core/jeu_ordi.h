@@ -144,7 +144,14 @@ class Jeu_ordi{
         */
         void modif_case_attaque(const Attaque& atq);
 
+        /*!
+         * \brief Procédure qui permet de positionner et de gérer le nombre de Bateau et leurs tailles en fonction du preset placé
+         * \param preset : Permet de choisir le preset voulu du jeu
+        */
         void set_bateau_preset(const unsigned int preset);
+
+        void set_nbr_bateau_via_preset(const unsigned int preset);
+
         
         /*!
         * \brief Test de regression permettant de savoir si l'ensemble des fonctions/procédures sont corrects
