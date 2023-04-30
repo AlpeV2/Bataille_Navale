@@ -9,6 +9,7 @@
 #include <SDL2/SDL_image.h>
 #include <SDL2/SDL_mixer.h>
 #include <cstdlib>
+#include <unistd.h>
 
 using namespace std;
 
@@ -32,14 +33,23 @@ public :
 
     void action_placement_bateau(bool &quit);
     void afficher_placement_bat();
-    
+
+    void action_tour_attaque(bool &quit);
+    void afficher_tour_attaque();
+
+    void action_tour_defendre(bool &quit);
+    void afficher_tour_defendre();
+
+    void action_fin_jeu(bool &quit);
+    void afficher_fin_jeu();
+
     enum ecran {
         MENU=0,
         CHOIX_PRESET=1,
         PLACEMENT_BATEAU=2,
-        //ATTAQUE=3,
-        //DEFENSE=4,
-        //FIN_JEU=5
+        ATTAQUE=3,
+        DEFENSE=4,
+        FIN_JEU=5
     };
 
 private :
@@ -55,6 +65,20 @@ private :
     int height;
 
     unsigned int indice_bateau;
+    bool tour_ordi;
+    bool clique;
+    bool victoire;
+
+    int taille_map;
+    int taille_x;
+    int taille_y; 
+    int pos_x;
+    int pos_y;
+
+    int taille_x_panneau = 0.40*min(width,height);
+    int taille_y_panneau = (1.0/4.0)*taille_x; 
+    int pos_x_panneau = (int)((8.5/10.0)*width - (taille_x/2));
+    int pos_y_panneau = (int)((0.05*height - (taille_y/2)));
     
 
     SDL_Surface* fond_menu;
