@@ -90,6 +90,39 @@ void Jeu_sdl::init(unsigned int h, unsigned int w)
         Terrain_adv_texte = SDL_CreateTextureFromSurface(renderer, ter_adverse_surface);
         SDL_FreeSurface(ter_adverse_surface);
 
+
+        placez_bateau_surf= IMG_Load("data/placez_bateau.png");
+        placez_bateau_text= SDL_CreateTextureFromSurface(renderer, placez_bateau_surf);
+        SDL_FreeSurface(placez_bateau_surf);
+
+
+        bateau1_surf= IMG_Load("data/ship_test.png");
+        bateau1_text= SDL_CreateTextureFromSurface(renderer, bateau1_surf);
+        SDL_FreeSurface(bateau1_surf);
+
+        bateau1_toucher_surf= IMG_Load("data/bateau1_touche.png");
+        bateau1_toucher_text= SDL_CreateTextureFromSurface(renderer, bateau1_toucher_surf);
+        SDL_FreeSurface(bateau1_toucher_surf);
+
+        bateau_detruit_surf= IMG_Load("data/bateau_detruit.png");
+        bateau_detruit_text= SDL_CreateTextureFromSurface(renderer, bateau_detruit_surf);
+        SDL_FreeSurface(bateau_detruit_surf);
+
+        croix_surf= IMG_Load("data/croix.png");
+        croix_text= SDL_CreateTextureFromSurface(renderer, croix_surf);
+        SDL_FreeSurface(croix_surf);
+
+
+        
+
+        eau_surf= IMG_Load("data/eau.png");
+        eau_text= SDL_CreateTextureFromSurface(renderer, eau_surf);
+        SDL_FreeSurface(eau_surf);
+
+        
+
+
+
         music = Mix_LoadMUS("data/Musique_Fond.mp3");
 
 }
@@ -282,10 +315,14 @@ void Jeu_sdl::action_choix_preset(bool &quit)
 }
 
 void Jeu_sdl::afficher_placement_bat()
-{
+{    
     SDL_RenderClear(renderer);
 
+    SDL_Rect placez_bateau = {675,50,400,100};
+
     SDL_RenderCopy(renderer ,placement_menu_text, NULL,NULL);
+
+    SDL_RenderCopy(renderer ,placez_bateau_text, NULL,&placez_bateau);
 
     //SDL_RenderPresent(renderer);
 
@@ -371,22 +408,29 @@ void Jeu_sdl::afficher_map(const Terrain &map,bool joueur)
             if(map.get_case(j,i-1) == Terrain::VIDE) 
             {
                     //cout << "case vide en " << i << ", "<<j<<endl;
+                    
                     SDL_SetRenderDrawColor(renderer, 0, 255, 0, 255);
                     SDL_RenderDrawRect(renderer, &carre);
+                    SDL_RenderCopy(renderer ,eau_text, NULL, &carre);
+
             }
             if(map.get_case(j,i-1) == Terrain::TIRER) 
             {
                     //cout << "case tirer en " << i << ", "<<j<<endl;
-                    SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255);
-                    SDL_RenderFillRect(renderer, &carre);
+
+                    SDL_RenderCopy(renderer ,croix_text, NULL,&carre);
+                    
             }
             if(map.get_case(j,(i-1))  == Terrain::OCCUPE) 
             {
                 //cout << "if occupe :" << i <<", " << j<<  endl;
                 if(joueur)
-                {
-                    SDL_SetRenderDrawColor(renderer, 0, 0, 255, 255);
-                    SDL_RenderFillRect(renderer, &carre);
+                {    
+                    
+                    SDL_RenderCopy(renderer ,bateau1_text, NULL, &carre);
+
+                    //SDL_SetRenderDrawColor(renderer, 0, 0, 255, 255);
+                    //SDL_RenderFillRect(renderer, &carre);
                 }
                 else
                 {
@@ -397,14 +441,15 @@ void Jeu_sdl::afficher_map(const Terrain &map,bool joueur)
             if(map.get_case(j,(i-1)) == Terrain::TOUCHE)
             {
                 //cout << "case touche en " << i << ", "<<j<<endl;
-                SDL_SetRenderDrawColor(renderer, 0, 255, 0, 255);
-                SDL_RenderFillRect(renderer, &carre);
+                SDL_RenderCopy(renderer ,bateau1_toucher_text, NULL,&carre);
+                
             }
             if(map.get_case(j,(i-1)) == Terrain::DETRUIT)
-            {
+            {   
+
+                SDL_RenderCopy(renderer ,bateau_detruit_text, NULL,&carre);
                 //cout << "case detruit en " << i << ", "<<j<<endl;
-                SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
-                SDL_RenderFillRect(renderer, &carre);
+            
             } 
                          
         }

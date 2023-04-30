@@ -67,6 +67,12 @@ private :
     SDL_Surface* preset3_im;
     SDL_Surface* votre_ter_surface;
     SDL_Surface* ter_adverse_surface;   
+    SDL_Surface* bateau1_surf; 
+    SDL_Surface* bateau_detruit_surf; 
+    SDL_Surface* bateau1_toucher_surf;  
+    SDL_Surface* placez_bateau_surf;  
+    SDL_Surface* eau_surf;  
+    SDL_Surface* croix_surf;
 
     SDL_Texture* Menu_Text;
     SDL_Texture* Jouer_Text;
@@ -78,7 +84,13 @@ private :
     SDL_Texture* preset3_im_text;
     SDL_Texture* Votre_ter_texte;
     SDL_Texture* Terrain_adv_texte;
-
+    SDL_Texture* bateau1_text; 
+    SDL_Texture* bateau1_toucher_text;  
+    SDL_Texture* bateau_detruit_text; 
+    SDL_Texture* placez_bateau_text;    
+    SDL_Texture* eau_text;  
+    SDL_Texture* croix_text;
+    
 
 
 
