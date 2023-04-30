@@ -15,6 +15,7 @@ Jeu_sdl::Jeu_sdl(unsigned int h, unsigned int w)
     renderer = nullptr;
     indice_bateau = 0;
     tour_ordi = false;
+    victoire = false;
     clique = false;
     init(h,w);
 }
@@ -177,35 +178,36 @@ void Jeu_sdl::action_menu(bool &quit)
     // Position et taille du bouton "Quitter"
     SDL_Rect quit_rect = {pos_x_menu, pos_y_menu + (int)(0.2*height), taille_x_menu, taille_y_menu};
      
-    // Rafraîchissement de l'écran
-    SDL_RenderPresent(renderer);
-
-    switch (event.type) 
+    while(SDL_PollEvent(&event))
     {
-        case SDL_QUIT:
-            quit = true;
-            break;
-        case SDL_MOUSEBUTTONDOWN:
-            if (event.button.button == SDL_BUTTON_LEFT)
-            {
-                // Création d'un point à partir des coordonnées du clic de la souris
-                SDL_Point click_point = { event.button.x, event.button.y };
-                // Vérification si le clic est sur le bouton "Jouer"
-                if (SDL_PointInRect(&click_point, &play_rect)) 
+        switch (event.type) 
+        {
+            case SDL_QUIT:
+                quit = true;
+                break;
+            case SDL_MOUSEBUTTONDOWN:
+                if (event.button.button == SDL_BUTTON_LEFT)
                 {
-                    // Action à effectuer lorsque le bouton "Jouer" est cliqué
-                    printf("Bouton Jouer cliqué !\n");
-                    e = CHOIX_PRESET;
-                }
+                    // Création d'un point à partir des coordonnées du clic de la souris
+                    SDL_Point click_point = { event.button.x, event.button.y };
+                    // Vérification si le clic est sur le bouton "Jouer"
+                    if (SDL_PointInRect(&click_point, &play_rect)) 
+                    {
+                        // Action à effectuer lorsque le bouton "Jouer" est cliqué
+                        printf("Bouton Jouer cliqué !\n");
+                        e = CHOIX_PRESET;
+                        //e = FIN_JEU;
+                    }
 
-                // Vérification si le clic est sur le bouton "Quitter"
-                if (SDL_PointInRect(&click_point, &quit_rect))
-                {
-                    // Action à effectuer lorsque le bouton "Quitter" est cliqué
-                    quit = true;
+                    // Vérification si le clic est sur le bouton "Quitter"
+                    if (SDL_PointInRect(&click_point, &quit_rect))
+                    {
+                        // Action à effectuer lorsque le bouton "Quitter" est cliqué
+                        quit = true;
+                    }
                 }
-            }
-            break;
+                break;
+        }
     }
 }
 
@@ -256,8 +258,8 @@ void Jeu_sdl::action_choix_preset(bool &quit)
 {
     int taille_x_preset = 0.3*min(width,height);
     int taille_y_preset = taille_x_preset; 
-    int pos_x_preset = (int)((0.5)*width - (taille_x/2));
-    int pos_y_preset = (int)((2.0/3.0)*height - (taille_y/2));
+    int pos_x_preset = (int)((0.5)*width - (taille_x_preset/2));
+    int pos_y_preset = (int)((2.0/3.0)*height - (taille_y_preset/2));
 
 
     // Position et taille du bouton "Preset1"
@@ -270,41 +272,43 @@ void Jeu_sdl::action_choix_preset(bool &quit)
     SDL_Rect set3 = { pos_x_preset + (int)((1.0/3.0)*width), pos_y_preset, taille_x_preset, taille_y_preset};
 
     SDL_RenderPresent(renderer);
-
-    switch (event.type) 
+    while(SDL_PollEvent(&event))
     {
-        case SDL_QUIT:
-            quit = true;
-            break;
+        switch (event.type) 
+        {
+            case SDL_QUIT:
+                quit = true;
+                break;
 
-        case SDL_MOUSEBUTTONDOWN:
-            if (event.button.button == SDL_BUTTON_LEFT)
-            {
-                SDL_Point click_point = { event.button.x, event.button.y };
-                if (SDL_PointInRect(&click_point, &set1)) 
+            case SDL_MOUSEBUTTONDOWN:
+                if (event.button.button == SDL_BUTTON_LEFT)
                 {
-                    cout << "preset 1" << endl;
-                    preset = 1;
-                    e = PLACEMENT_BATEAU;
-                }
+                    SDL_Point click_point = { event.button.x, event.button.y };
+                    if (SDL_PointInRect(&click_point, &set1)) 
+                    {
+                        cout << "preset 1" << endl;
+                        preset = 1;
+                        e = PLACEMENT_BATEAU;
+                    }
 
-                if (SDL_PointInRect(&click_point, &set2)) 
-                {
-                    cout << "preset 2" << endl;
-                    preset = 2;
-                    e = PLACEMENT_BATEAU;
-                }
+                    if (SDL_PointInRect(&click_point, &set2)) 
+                    {
+                        cout << "preset 2" << endl;
+                        preset = 2;
+                        e = PLACEMENT_BATEAU;
+                    }
 
-                if (SDL_PointInRect(&click_point, &set3)) 
-                {
-                    cout << "preset 3" << endl;
-                    preset = 3;
-                    e = PLACEMENT_BATEAU;
+                    if (SDL_PointInRect(&click_point, &set3)) 
+                    {
+                        cout << "preset 3" << endl;
+                        preset = 3;
+                        e = PLACEMENT_BATEAU;
+                    }
+                    JO.set_bateau_preset(preset); //gestion du nombre, de la taille et du placement des bateaux de l'ordinateur
+                    JH.set_nbr_bateau_via_preset(preset);
                 }
-                JO.set_bateau_preset(preset); //gestion du nombre, de la taille et du placement des bateaux de l'ordinateur
-                JH.set_nbr_bateau_via_preset(preset);
+                break;
         }
-        break;
     }
 }
 
@@ -327,56 +331,53 @@ void Jeu_sdl::afficher_placement_bat()
 
 void Jeu_sdl::action_placement_bateau(bool &quit)
 {
-    switch (event.type) 
+    
+    while(SDL_PollEvent(&event))
     {
-        case SDL_QUIT:
-        quit = true;
-        break;
+        switch (event.type) 
+        {
+            case SDL_QUIT:
+                quit = true;
+                break;
+
+            case SDL_MOUSEBUTTONDOWN:
+                if (event.button.button == SDL_BUTTON_LEFT)
+                {
+                    for (int i = taille_map; i>0 ; i-- )
+                    {
+                        for (int j= 0; j < taille_map; j++) 
+                        {
+                            SDL_Rect carre = {pos_x+((i-1)*taille_x),pos_y+(j*taille_y), taille_x, taille_y};
+                            SDL_Point click_point = { event.button.x, event.button.y };
+                            if (SDL_PointInRect(&click_point, &carre)) 
+                            {
+                                Bateau B;
+                                int case_y = i-1;
+                                int case_x = j;
+                                //int case_x = (j) + (0-(j) + taille_map-1-(j));
+                                B.set_coord(case_x,case_y);
+                                JH.set_bateau_preset_manuelle(preset,indice_bateau,B);
+                                if(!JH.mauvais_placement(B) && indice_bateau < JH.get_nombre_bateau())
+                                {
+                                    JH.set_bateau(B);
+                                    JH.update_map();
+                                    indice_bateau++;
+                                }
+                                else if(indice_bateau == JH.get_nombre_bateau())
+                                {
+                                    e = ATTAQUE;
+                                }
+                                JH.affiche_vector();
+                                cout << "case : " << (case_x) << ", "<<(case_y)<< endl;
+                            }       
+                        }
+                        
+                    }
+                }
+                break;
+        }
     }
 
-    Bateau B;
-
-        for (int i = taille_map; i>0 ; i-- )
-        {
-            for (int j= 0; j < taille_map; j++) 
-            {
-                SDL_Rect carre = {pos_x+((i-1)*taille_x),pos_y+(j*taille_y), taille_x, taille_y};
-                switch (event.type) 
-                {
-                    case SDL_QUIT:
-                        quit = true;
-                        break;
-
-                case SDL_MOUSEBUTTONDOWN:
-                    if (event.button.button == SDL_BUTTON_LEFT)
-                    {
-                        SDL_Point click_point = { event.button.x, event.button.y };
-                        if (SDL_PointInRect(&click_point, &carre)) 
-                        {
-                            int case_y = i-1;
-                            int case_x = j;
-                            //int case_x = (j) + (0-(j) + taille_map-1-(j));
-                            B.set_coord(case_x,case_y);
-                            JH.set_bateau_preset_manuelle(preset,indice_bateau,B);
-                            if(!JH.mauvais_placement(B) && indice_bateau < JH.get_nombre_bateau())
-                            {
-                                JH.set_bateau(B);
-                                JH.update_map();
-                                indice_bateau++;
-                            }
-                            else if(indice_bateau == JH.get_nombre_bateau())
-                            {
-                                e = ATTAQUE;
-                            }
-                            JH.affiche_vector();
-                            cout << "case : " << (case_x) << ", "<<(case_y)<< endl;
-                        }       
-                    }
-                    break;
-                }
-            }
-        }
-        SDL_RenderPresent(renderer);
 }
 
 void Jeu_sdl::afficher_map(const Terrain &map,bool joueur)
@@ -488,7 +489,6 @@ void Jeu_sdl::afficher_tour_attaque()
 void Jeu_sdl::action_tour_attaque(bool &quit)
 {
     SDL_Rect continuer = {pos_x_panneau,pos_y_panneau+150,taille_x_panneau,taille_y_panneau};
-
     Attaque A;
 
     if(JO.perdu())
@@ -497,20 +497,25 @@ void Jeu_sdl::action_tour_attaque(bool &quit)
         e = FIN_JEU;
     }
   
-    for (int i = taille_map; i>0 ; i-- )
+    
+    while(SDL_PollEvent(&event))
+    {
+        switch (event.type) 
         {
-            for (int j= 0; j < taille_map; j++) 
-            {
-                SDL_Rect carre = {pos_x+((i-1)*taille_x),pos_y+(j*taille_y), taille_x, taille_y};
-                switch (event.type) 
-                {
-                    case SDL_QUIT:
-                        quit = true;
-                        break;
+            case SDL_QUIT:
+                quit = true;
+                break;
 
-                    case SDL_MOUSEBUTTONDOWN:
-                        if (event.button.button == SDL_BUTTON_LEFT)
+            case SDL_MOUSEBUTTONDOWN:
+                if (event.button.button == SDL_BUTTON_LEFT)
+                {
+                    cout << "clique" << endl;
+                    cout << event.button.x<<" "<<event.button.y<<endl;
+                    for (int i = taille_map; i>0 ; i-- )
+                    {   
+                        for (int j= 0; j < taille_map; j++) 
                         {
+                            SDL_Rect carre = {pos_x+((i-1)*taille_x),pos_y+(j*taille_y), taille_x, taille_y};
                             SDL_Point click_point = { event.button.x, event.button.y };
                             if (SDL_PointInRect(&click_point, &carre) && !clique) 
                             {
@@ -524,6 +529,7 @@ void Jeu_sdl::action_tour_attaque(bool &quit)
                                     JH.action_humain(JO);
                                     tour_ordi = true;
                                     clique = true;
+                                    break;
                                 }
                                 cout << "case : " << (case_x) << ", "<<(case_y)<< endl;
                             }
@@ -533,8 +539,10 @@ void Jeu_sdl::action_tour_attaque(bool &quit)
                                 e = DEFENSE;
                             }
                         }
-                    break;
+                        
+                    }
                 }
+                break;
             }
         }
             SDL_RenderPresent(renderer);
@@ -577,37 +585,35 @@ void Jeu_sdl::action_tour_defendre(bool &quit)
         e = FIN_JEU;
     }
 
-    switch (event.type) 
+    while(SDL_PollEvent(&event))
     {
-        case SDL_QUIT:
-        quit = true;
-        break;
-        case SDL_MOUSEBUTTONDOWN:
-            if (event.button.button == SDL_BUTTON_LEFT)
-            {
-                SDL_Point click_point = { event.button.x, event.button.y };
-                if (SDL_PointInRect(&click_point, &continuer))
+        switch (event.type) 
+        {
+            case SDL_QUIT:
+                quit = true;
+                break;
+            case SDL_MOUSEBUTTONDOWN:
+                if (event.button.button == SDL_BUTTON_LEFT)
                 {
-                    e = ATTAQUE;
+                    SDL_Point click_point = { event.button.x, event.button.y };
+                    if (SDL_PointInRect(&click_point, &continuer))
+                    {
+                        e = ATTAQUE;
+                    }
                 }
-            }
+                break;
+        }
     }
-    
-    
 }
 
 void Jeu_sdl::afficher_fin_jeu()
 {
-    SDL_RenderClear(renderer);
-
     if(victoire)
     {
-        cout << "victoire " << endl;
         SDL_RenderCopy(renderer ,Menu_Text, NULL,NULL);     //modif victoire
     }
     else
     {
-        cout << "perdu" << endl;
         SDL_RenderCopy(renderer ,Menu_Text, NULL,NULL);     //modif défaite
     }
 
@@ -619,6 +625,8 @@ void Jeu_sdl::afficher_fin_jeu()
     SDL_Rect quit_rect = {  pos_x_menu, pos_y_menu + (int)(0.2*height), taille_x_menu, taille_y_menu };
 
     SDL_RenderCopy(renderer ,Quitter_Text, NULL, &quit_rect);
+
+    SDL_RenderPresent(renderer);
 }
 
 
@@ -631,32 +639,30 @@ void Jeu_sdl::action_fin_jeu(bool &quit)
 
     SDL_Rect quit_rect = {pos_x_menu, pos_y_menu + (int)(0.2*height), taille_x_menu, taille_y_menu};
      
-    // Rafraîchissement de l'écran
-    SDL_RenderPresent(renderer);
-
-    switch (event.type) 
+    while(SDL_PollEvent(&event))
     {
-        case SDL_QUIT:
-            quit = true;
-            break;
-        case SDL_MOUSEBUTTONDOWN:
-            if (event.button.button == SDL_BUTTON_LEFT)
-            {
-                SDL_Point click_point = { event.button.x, event.button.y };
-                if (SDL_PointInRect(&click_point, &quit_rect))
+        switch (event.type) 
+        {
+            case SDL_QUIT:
+                quit = true;
+                break;
+            case SDL_MOUSEBUTTONDOWN:
+                if (event.button.button == SDL_BUTTON_LEFT)
                 {
-                    quit = true;
+                    SDL_Point click_point = { event.button.x, event.button.y };
+                    if (SDL_PointInRect(&click_point, &quit_rect))
+                    {
+                        quit = true;
+                    }
                 }
-            }
-            break;
+                break;
+        }
     }
-
 }
 
 
 void Jeu_sdl::afficher_jeu()
 {
-    SDL_GetWindowSize(window, &width, &height);
     switch(e)
     {
         case(MENU):
@@ -707,18 +713,6 @@ void Jeu_sdl::evenement_jeu(bool &quit)
 
 void Jeu_sdl::boucle_jeu()
 {
-
-    int taille_map = JH.get_terrain().get_taille_terrain();
-    for (int i = taille_map-1; i>=0 ; i--) 
-    {
-        for (int j = 0; j < taille_map; j++) 
-        {
-            cout <<JH.get_terrain().get_case(j,i)<<" ";
-        }
-        cout << endl;
-    }
-
-
     bool quit = false;
     do 
     {
@@ -731,10 +725,8 @@ void Jeu_sdl::boucle_jeu()
         taille_y_panneau = (1.0/4.0)*taille_x_panneau; 
         pos_x_panneau = (int)((8.5/10.0)*width - (taille_x_panneau/2));
         pos_y_panneau = (int)((0.05*height - (taille_y_panneau/2)));
-        while (SDL_PollEvent(&event))
-        {
-            evenement_jeu(quit);
-        }
+
+        evenement_jeu(quit);
         afficher_jeu();
     }while (!quit);
     SDL_DestroyRenderer(renderer);
