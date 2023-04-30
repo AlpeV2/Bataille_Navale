@@ -154,18 +154,23 @@ class Jeu_humain{
         void modif_case_attaque(const Attaque& atq);
 
         /*!
-         * \brief Procédure qui permet de positionner et de gérer le nombre de Bateau et leurs tailles en fonction du preset placé
+         * \brief Procédure qui permet de gérer leurs tailles en fonction du preset placé, lorsque l'utilisateur veut placé automatiquement ses Bateau
          * \param preset : Permet de choisir le preset voulu du jeu
         */
         void set_bateau_preset_auto(const unsigned int preset);
 
 
         /*!
+         * \brief Procédure qui permet de gérer leurs tailles en fonction du preset placé, lorsque l'utilisateur veut placé manuellement ses Bateau
+         * \param preset : Le preset passé en paramètre, permet de choisir les tailles des Bateau
+         * \param indice : L'indice du Bateau passé
+         * \param B : Le Bateau passé en paramètre
         */
         void set_bateau_preset_manuelle(const unsigned int preset,unsigned int indice,Bateau &B);
 
         /*!
-         *
+         * \brief Procédure qui peremt de connaître le nombre de Bateau via le preset
+         * \param preset : Le preset passé en paramètre
         */
         void set_nbr_bateau_via_preset(const unsigned int preset);
 

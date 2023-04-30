@@ -150,6 +150,10 @@ class Jeu_ordi{
         */
         void set_bateau_preset(const unsigned int preset);
 
+        /*!
+         * \brief Procédure qui peremt de connaître le nombre de Bateau via le preset
+         * \param preset : Le preset passé en paramètre
+        */
         void set_nbr_bateau_via_preset(const unsigned int preset);
 
         

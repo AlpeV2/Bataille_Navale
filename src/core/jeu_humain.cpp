@@ -313,5 +313,120 @@ void Jeu_humain::affiche_vector()const
 //faire test de regression
 void Jeu_humain::test_regression()
 {
+    Jeu_humain test;
+    Jeu_ordi test_ordi;
+    
+    //test.map.test_regression(); à voir 
 
+    test.set_nbr_bateau(30);
+    assert(test.get_nombre_bateau()==30);   //On verifie l'affectation manuellement du nombre de bateau 
+
+    test.set_nbr_bateau_via_preset(1);      //On verifie l'affectation du nombre de bateau par les presets
+    assert(test.get_nombre_bateau()==4);
+
+    test.set_nbr_bateau_via_preset(2);
+    assert(test.get_nombre_bateau()==6);
+
+    test.set_nbr_bateau_via_preset(3);
+    assert(test.get_nombre_bateau()==8);
+
+    test.set_nbr_bateau(0);                 //On verifie si les fonctionnalités pour savoir s'il s'agit de la fin du jeu et de savoir si un bateau est détruit est fonctionnel
+    assert(test.perdu()==true);
+    assert(test.bateau_detruit()==false);
+
+    test.set_bateau_preset_auto(1);
+    assert(test.perdu()==false);
+
+    test.enleve_bateau_vector(1);           //On verifie si la fonctionnalité pour enlever le bateau est fonctionnel 
+    assert(test.get_nombre_bateau()==3);
+
+    Attaque test_atq(1,2);                  //On verifie si l'attaque est bien affecté a la donnée membre
+    test.attaquer(test_atq);
+    assert((test.attaque_membre.get_coord_x()==1)&&(test.attaque_membre.get_coord_y()==2));
+
+    test.modif_case_touche(test_atq);       //On verifie si l'attaque (touché) est bien placé sur la carte
+    assert(test.map.get_case(1,2)==Terrain::TOUCHE);
+
+    Attaque test_atq2(15,18);               //On verifie si l'attaque passé est bien placé
+    assert(test.mauvaise_attaque(test_atq2,test_ordi)==true);
+
+    Attaque test_atq3(15,12);
+    assert(test.mauvaise_attaque(test_atq3,test_ordi)==false);
+
+    test.modif_case_attaque(test_atq3);     //On verifie si l'attaque (tirer) est bien placé sur la carte
+    assert(test.map.get_case(15,12)==Terrain::TIRER);
+
+    Bateau test_bat1;
+    test_bat1.set_coord(15,25);             //On verifie le positionnement d'un bateau
+    assert(test.mauvais_placement(test_bat1)==true);
+
+    Bateau test_bat2;
+    test_bat2.set_largeur_longueur(1,2);
+    test_bat2.set_coord(0,3);
+    assert(test.mauvais_placement(test_bat2)==false);
+
+    Jeu_humain test2;
+
+    test2.set_bateau(test_bat2);            //On verifie si la procédure update fonctionne correctement, en vérifiant les coordonnées du bateau placé
+    test2.update_map();
+    assert(test2.map.get_case(0,3)==Terrain::OCCUPE);
+    assert(test2.map.get_case(0,2)==Terrain::OCCUPE);
+
+
+    test_bat1.set_coord(0,2);               //On verifie si le bateau est detruit aux bonnes coordonnées
+    test.modif_case_detruit(test_bat1);
+    assert(test.map.get_case(0,2)==Terrain::DETRUIT);
+    assert(test.map.get_case(0,1)==Terrain::DETRUIT);
+
+
+
+    //On verifie si le preset mannuelle affecte les bonnes largeurs et les bonnes longueurs aux différenst bateaux
+    cout<<"debut preset mannuelle"<<endl;
+    Jeu_humain test3;
+    Bateau test_bat3;
+    for(unsigned int i=0;i<8;i++){
+        test3.set_bateau_preset_manuelle(3,i,test_bat3);
+        test3.set_bateau(test_bat3);
+    }
+    for(unsigned int i=0;i<8;i++){
+        if(i<3)
+        {
+            assert(test3.ship[i].get_largeur()==1);
+            assert(test3.ship[i].get_longueur()==3);
+        }
+        if((i>=3)&&(i<5))
+        {
+            assert(test3.ship[i].get_largeur()==3);
+            assert(test3.ship[i].get_longueur()==2);
+        }
+        if(i>=5)
+        {
+            assert(test3.ship[i].get_largeur()==2);
+            assert(test3.ship[i].get_longueur()==1);
+        }
+    }
+
+    //On verifie si le preset auto affecte les bonnes largeurs et les bonnes longueurs aux différenst bateaux, et qu'ils positionnent les bateaux correctements
+    cout<<"debut preset auto"<<endl;
+    Jeu_humain test4;
+    test4.set_bateau_preset_auto(3);
+    for(unsigned int i=0;i<8;i++){
+        if(i<3)
+        {
+            assert(test4.ship[i].get_largeur()==1);
+            assert(test4.ship[i].get_longueur()==3);
+        }
+        if((i>=3)&&(i<5))
+        {
+            assert(test4.ship[i].get_largeur()==3);
+            assert(test4.ship[i].get_longueur()==2);
+        }
+        if(i>=5)
+        {
+            assert(test4.ship[i].get_largeur()==2);
+            assert(test4.ship[i].get_longueur()==1);
+        }
+        assert(test4.mauvais_placement(test4.ship[i])==true);
+    }
+    cout<<"fin du test de regression pour jeu_humain passe correctement"<<endl;
 }

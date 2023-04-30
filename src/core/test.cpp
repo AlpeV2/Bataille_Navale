@@ -24,10 +24,12 @@ int main (void)
     Terrain test_terrain;
     Attaque test_attaque;
     Ordinateur test_ordinateur;
+    Jeu_humain test_humain;
+    Jeu_ordi test_ordi;
 
     
 char val_utilisateur;
-cout<<"voulez faire le test de regressions de Terrain = 1, Pour bateau = 2, Pour Attaque = 3, Pour Ordinateur = 4, Pour Jeu Humain = 5"<<endl; 
+cout<<"voulez faire le test de regressions de Terrain = 1, Pour bateau = 2, Pour Attaque = 3, Pour Ordinateur = 4, Pour Jeu Humain = 5, Pour Jeu Ordi = 6"<<endl; 
 cout<<"Pour les tous = A, Pour quitter = Q"<<endl;
 cin>>val_utilisateur;    
     do{
@@ -35,13 +37,12 @@ cin>>val_utilisateur;
     if(val_utilisateur=='2' || val_utilisateur=='A'){test_bateau.test_regression();}
     if(val_utilisateur=='3' || val_utilisateur=='A'){test_attaque.test_regression();}
     if(val_utilisateur=='4' || val_utilisateur=='A'){test_ordinateur.test_regression();}
-    if(val_utilisateur=='5'|| val_utilisateur=='A')
-    {
-        Jeu_humain test_humain;    
-        test_humain.test_regression();
-    }
+    if(val_utilisateur=='5'|| val_utilisateur=='A'){test_humain.test_regression();}
+    if(val_utilisateur=='6'|| val_utilisateur=='A'){test_ordi.test_regression();}
     val_utilisateur='Q';
     }while(val_utilisateur!='Q');
+    cout<<endl;
+    cout<<"FIN DES TESTS DE REGRESSIONS"<<endl;
 
     return 0;
 }
