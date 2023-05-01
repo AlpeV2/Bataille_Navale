@@ -167,8 +167,8 @@ void Jeu_sdl::init(unsigned int h, unsigned int w)
     music_fond = Mix_LoadMUS("data/Musique_Fond.mp3");
     son_gagner = Mix_LoadMUS("data/son_gagner.wav");
     son_perdu = Mix_LoadMUS("data/son_perdu.wav");
-   
 
+    SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
 
     taille_map = JH.get_terrain().get_taille_terrain();
 }
@@ -382,8 +382,32 @@ void Jeu_sdl::afficher_placement_bat()
 
     SDL_RenderCopy(renderer ,placez_bateau_text, NULL,&placez_bateau);
 
-    
-    //SDL_RenderPresent(renderer);
+    SDL_Rect continuer = {pos_x_panneau,pos_y_panneau+200,taille_x_panneau,taille_y_panneau};
+
+    Bateau B;
+    JH.set_bateau_preset_manuelle(preset,indice_bateau,B);
+
+    for(int i = 0;(unsigned int)i<B.get_longueur();i++)
+    {
+        for(int j = 0;(unsigned int)j<B.get_largeur();j++)
+        {
+            SDL_Rect carre = {width - (10 + (pos_x+(i*taille_x))),pos_y+(j*taille_y), taille_x, taille_y};
+            if(indice_bateau < JH.get_nombre_bateau())
+            {
+                SDL_RenderCopy(renderer ,bateau1_text, NULL, &carre);
+            }
+            else
+            {
+                SDL_SetRenderDrawColor(renderer, 0, 0, 0, 0);
+                SDL_RenderFillRect(renderer, &carre);
+            }
+        }
+    }
+
+    if(indice_bateau == JH.get_nombre_bateau())
+    {
+        SDL_RenderCopy(renderer ,continuer_text, NULL,&continuer); 
+    }
 
     afficher_map(JH.get_terrain(),1);
 }
@@ -391,7 +415,7 @@ void Jeu_sdl::afficher_placement_bat()
 
 void Jeu_sdl::action_placement_bateau(bool &quit)
 {
-    
+    SDL_Rect continuer = {pos_x_panneau,pos_y_panneau+200,taille_x_panneau,taille_y_panneau};
     while(SDL_PollEvent(&event))
     {
         switch (event.type) 
@@ -409,12 +433,11 @@ void Jeu_sdl::action_placement_bateau(bool &quit)
                         {
                             SDL_Rect carre = {pos_x+((i-1)*taille_x),pos_y+(j*taille_y), taille_x, taille_y};
                             SDL_Point click_point = { event.button.x, event.button.y };
-                            if (SDL_PointInRect(&click_point, &carre)) 
+                            if (SDL_PointInRect(&click_point, &carre)&& indice_bateau < JH.get_nombre_bateau()) 
                             {
                                 Bateau B;
                                 int case_y = i-1;
                                 int case_x = j;
-                                //int case_x = (j) + (0-(j) + taille_map-1-(j));
                                 B.set_coord(case_x,case_y);
                                 JH.set_bateau_preset_manuelle(preset,indice_bateau,B);
                                 if(!JH.mauvais_placement(B) && indice_bateau < JH.get_nombre_bateau())
@@ -423,13 +446,12 @@ void Jeu_sdl::action_placement_bateau(bool &quit)
                                     JH.update_map();
                                     indice_bateau++;
                                 }
-                                else if(indice_bateau == JH.get_nombre_bateau())
-                                {
-                                    e = ATTAQUE;
-                                }
-                                JH.affiche_vector();
                                 cout << "case : " << (case_x) << ", "<<(case_y)<< endl;
-                            }       
+                            }
+                            if(SDL_PointInRect(&click_point, &continuer)&&indice_bateau == JH.get_nombre_bateau())
+                            {
+                                e = ATTAQUE;
+                            }             
                         }
                         
                     }
@@ -456,12 +478,10 @@ void Jeu_sdl::afficher_map(const Terrain &map,bool joueur)
     if(joueur)
     {
         SDL_RenderCopy(renderer ,Votre_ter_texte, NULL, &Votre_terrain);
-        SDL_RenderDrawRect(renderer, &Votre_terrain);
     }
     else
     {
         SDL_RenderCopy(renderer ,Terrain_adv_texte, NULL, &Votre_terrain);
-        SDL_RenderDrawRect(renderer, &Votre_terrain);
     }
 
     for (int i = taille_map; i>0 ; i--) 
@@ -537,22 +557,23 @@ void Jeu_sdl::afficher_tour_attaque()
 
     SDL_Rect attaquez = {pos_x_panneau,pos_y_panneau,taille_x_panneau,taille_y_panneau};
 
-    SDL_Rect continuer = {pos_x_panneau,pos_y_panneau+150,taille_x_panneau,taille_y_panneau};
+    SDL_Rect continuer = {pos_x_panneau,pos_y_panneau+200,taille_x_panneau,taille_y_panneau};
 
     SDL_RenderCopy(renderer ,placement_menu_text, NULL,NULL);
 
-    SDL_RenderCopy(renderer ,attaquer_text, NULL,&attaquez);       //modif cliquez pour attaquer
+    SDL_RenderCopy(renderer ,attaquer_text, NULL,&attaquez);
 
-    SDL_RenderCopy(renderer ,continuer_text, NULL,&continuer);      //modif continuer
-
-    //SDL_RenderPresent(renderer);
-
+    if(clique)
+    {
+        SDL_RenderCopy(renderer ,continuer_text, NULL,&continuer);     
+    }
+    
     afficher_map(JO.get_terrain(),0);
 }
 
 void Jeu_sdl::action_tour_attaque(bool &quit)
 {
-    SDL_Rect continuer = {pos_x_panneau,pos_y_panneau+150,taille_x_panneau,taille_y_panneau};
+    SDL_Rect continuer = {pos_x_panneau,pos_y_panneau+200,taille_x_panneau,taille_y_panneau};
     Attaque A;
 
    
@@ -627,10 +648,8 @@ void Jeu_sdl::action_tour_attaque(bool &quit)
                             
                                 cout << "case : " << (case_x) << ", "<<(case_y)<< endl;
                             }
-                            if (SDL_PointInRect(&click_point, &continuer))
+                            if (SDL_PointInRect(&click_point, &continuer)&&clique)
                             {   
-                                //Mix_Chunk* bouton_son = Mix_LoadWAV("data/son_menu.wav");
-                                //Mix_PlayChannel(-1,bouton_son,0);
                                 clique = false;
                                 e = DEFENSE;
                             }
@@ -652,22 +671,20 @@ void Jeu_sdl::afficher_tour_defendre()
     SDL_RenderClear(renderer);
 
     SDL_Rect tour_adverse = {pos_x_panneau,pos_y_panneau,taille_x_panneau,taille_y_panneau};
-    SDL_Rect continuer = {pos_x_panneau,pos_y_panneau+150,taille_x_panneau,taille_y_panneau};
+    SDL_Rect continuer = {pos_x_panneau,pos_y_panneau+200,taille_x_panneau,taille_y_panneau};
 
     SDL_RenderCopy(renderer ,placement_menu_text, NULL,NULL);
 
-    SDL_RenderCopy(renderer ,tour_adverse_text, NULL,&tour_adverse);       //modif tour adverse
+    SDL_RenderCopy(renderer ,tour_adverse_text, NULL,&tour_adverse);
 
-    SDL_RenderCopy(renderer ,continuer_text, NULL,&continuer);          //modif continuer
-
-    //SDL_RenderPresent(renderer);
+    SDL_RenderCopy(renderer ,continuer_text, NULL,&continuer);
 
     afficher_map(JH.get_terrain(),1);
 }
 
 void Jeu_sdl::action_tour_defendre(bool &quit)
 {
-    SDL_Rect continuer = {pos_x_panneau,pos_y_panneau+150,taille_x_panneau,taille_y_panneau};
+    SDL_Rect continuer = {pos_x_panneau,pos_y_panneau+200,taille_x_panneau,taille_y_panneau};
     if(tour_ordi)
     {
         JO.action_ordi(JH);
@@ -715,20 +732,12 @@ void Jeu_sdl::afficher_fin_jeu()
    
     if(victoire)
     {   
-       
         SDL_RenderCopy(renderer ,victoire_text, NULL,NULL); 
-
-
-        
-        
-        //Mix_FreeChunk(son_gagner);    //modif victoire
-        
     }
 
     else
     {   
-        
-        SDL_RenderCopy(renderer ,defaite_text, NULL,NULL);     //modif défaite
+        SDL_RenderCopy(renderer ,defaite_text, NULL,NULL);
     }
 
     int taille_x_menu = 0.5*min(width,height);
@@ -830,14 +839,14 @@ void Jeu_sdl::boucle_jeu()
     bool quit = false;
     do 
     {   
-        
+        SDL_GetWindowSize(window, &width, &height);
         taille_x = 0.055*min(width,height);
         taille_y = taille_x; 
         pos_x = (int)((0.05)*width - (taille_x/2));
         pos_y = (int)((0.1)*height - (taille_y/2));
 
-        taille_x_panneau = 9*taille_x;
-        taille_y_panneau = (1.0/4.0)*taille_x_panneau; 
+        taille_x_panneau = 8*taille_x;
+        taille_y_panneau = (1.0/8.0)*taille_x_panneau; 
         pos_x_panneau = (int)((8.5/10.0)*width - (taille_x_panneau/2));
         pos_y_panneau = (int)((0.05*height - (taille_y_panneau/2)));
 
