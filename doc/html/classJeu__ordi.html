@@ -78,7 +78,12 @@ $(function() {
 Collaboration diagram for Jeu_ordi:</div>
 <div class="dyncontent">
 <div class="center"><img src="classJeu__ordi__coll__graph.png" border="0" usemap="#aJeu__ordi_coll__map" alt="Collaboration graph"/></div>
-<center><span class="legend">[<a href="graph_legend.html">legend</a>]</span></center></div>
+<map name="aJeu__ordi_coll__map" id="aJeu__ordi_coll__map">
+<area shape="rect" title="Permet de gérer l&#39;ordinateur (postionnement des Bateaux et tir)" alt="" coords="111,292,301,560"/>
+<area shape="rect" href="classTerrain.html" title="Un Terrain est défini par différents états." alt="" coords="5,5,180,229"/>
+<area shape="rect" href="classOrdinateur.html" title="Classe qui permet de définir l&#39;ordinateur." alt="" coords="205,13,434,222"/>
+</map>
+</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -144,6 +149,12 @@ void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="clas
 <tr class="memitem:a046872feca81b45ee468243486806631"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classJeu__ordi.html#a046872feca81b45ee468243486806631">modif_case_attaque</a> (const <a class="el" href="classAttaque.html">Attaque</a> &amp;atq)</td></tr>
 <tr class="memdesc:a046872feca81b45ee468243486806631"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fonction qui modifie le <a class="el" href="classTerrain.html" title="Un Terrain est défini par différents états.">Terrain</a> en le mettant TIRER.  <a href="classJeu__ordi.html#a046872feca81b45ee468243486806631">More...</a><br /></td></tr>
 <tr class="separator:a046872feca81b45ee468243486806631"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7ae06108005ec8e1d84491474597ef6c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classJeu__ordi.html#a7ae06108005ec8e1d84491474597ef6c">set_bateau_preset</a> (const unsigned int preset)</td></tr>
+<tr class="memdesc:a7ae06108005ec8e1d84491474597ef6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Procédure qui permet de positionner et de gérer le nombre de <a class="el" href="classBateau.html" title="Un Bateau est constitué d&#39;une coordonnée etn x et y pour savoir où il se situe, d&#39;une largeur,...">Bateau</a> et leurs tailles en fonction du preset placé  <a href="classJeu__ordi.html#a7ae06108005ec8e1d84491474597ef6c">More...</a><br /></td></tr>
+<tr class="separator:a7ae06108005ec8e1d84491474597ef6c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5dfdc832d4610362ceeae6f20feab487"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classJeu__ordi.html#a5dfdc832d4610362ceeae6f20feab487">set_nbr_bateau_via_preset</a> (const unsigned int preset)</td></tr>
+<tr class="memdesc:a5dfdc832d4610362ceeae6f20feab487"><td class="mdescLeft">&#160;</td><td class="mdescRight">Procédure qui peremt de connaître le nombre de <a class="el" href="classBateau.html" title="Un Bateau est constitué d&#39;une coordonnée etn x et y pour savoir où il se situe, d&#39;une largeur,...">Bateau</a> via le preset.  <a href="classJeu__ordi.html#a5dfdc832d4610362ceeae6f20feab487">More...</a><br /></td></tr>
+<tr class="separator:a5dfdc832d4610362ceeae6f20feab487"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a82076fa9a557d930191da2be4f743a48"><td class="memItemLeft" align="right" valign="top"><a id="a82076fa9a557d930191da2be4f743a48"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classJeu__ordi.html#a82076fa9a557d930191da2be4f743a48">test_regression</a> ()</td></tr>
 <tr class="memdesc:a82076fa9a557d930191da2be4f743a48"><td class="mdescLeft">&#160;</td><td class="mdescRight">Test de regression permettant de savoir si l'ensemble des fonctions/procédures sont corrects. <br /></td></tr>
@@ -495,6 +506,32 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a7ae06108005ec8e1d84491474597ef6c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7ae06108005ec8e1d84491474597ef6c">&#9670;&nbsp;</a></span>set_bateau_preset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Jeu_ordi::set_bateau_preset </td>
+          <td>(</td>
+          <td class="paramtype">const unsigned int&#160;</td>
+          <td class="paramname"><em>preset</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Procédure qui permet de positionner et de gérer le nombre de <a class="el" href="classBateau.html" title="Un Bateau est constitué d&#39;une coordonnée etn x et y pour savoir où il se situe, d&#39;une largeur,...">Bateau</a> et leurs tailles en fonction du preset placé </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">preset</td><td>: Permet de choisir le preset voulu du jeu </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a3cb568e6fa454e4affe6abc88e640c95"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3cb568e6fa454e4affe6abc88e640c95">&#9670;&nbsp;</a></span>set_nbr_bateau()</h2>
 
@@ -515,6 +552,32 @@ Private Attributes</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">n</td><td>: entier positif qui remplaçera le nombre de <a class="el" href="classBateau.html" title="Un Bateau est constitué d&#39;une coordonnée etn x et y pour savoir où il se situe, d&#39;une largeur,...">Bateau</a> </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a5dfdc832d4610362ceeae6f20feab487"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5dfdc832d4610362ceeae6f20feab487">&#9670;&nbsp;</a></span>set_nbr_bateau_via_preset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Jeu_ordi::set_nbr_bateau_via_preset </td>
+          <td>(</td>
+          <td class="paramtype">const unsigned int&#160;</td>
+          <td class="paramname"><em>preset</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Procédure qui peremt de connaître le nombre de <a class="el" href="classBateau.html" title="Un Bateau est constitué d&#39;une coordonnée etn x et y pour savoir où il se situe, d&#39;une largeur,...">Bateau</a> via le preset. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">preset</td><td>: Le preset passé en paramètre </td></tr>
   </table>
   </dd>
 </dl>

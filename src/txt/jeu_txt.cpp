@@ -75,26 +75,41 @@ void Jeu_txt::run()
     string stry;
     unsigned int x;
     unsigned int y;
+    string phase;
 
     Attaque A;
-
+    cout<<"phase test, si non entrez 'non', sinon autre chose"<<endl;
+    getline(cin,phase);
     do
-    {    
-        do{
-
-            cout << "entrer coordonnee x de l'attaque " << endl;
-            getline(cin, strx);
-            x = atoi(strx.c_str());
-            cout << "entrer coordonnee y de l'attaque " << endl;
-            getline(cin, stry);
-            y = atoi(stry.c_str());
-            A.set_attaque(x,y);
-        }while(JH.mauvaise_attaque(A,JO)||(stry != "0" && y == 0)); 
-
+    {
+        
+        if(phase=="non")    
+        {
+            do{    
+                {   
+                    cout << "entrer coordonnee x de l'attaque " << endl;
+                    getline(cin, strx);
+                    x = atoi(strx.c_str());
+                    cout << "entrer coordonnee y de l'attaque " << endl;
+                    getline(cin, stry);
+                    y = atoi(stry.c_str());
+                    A.set_attaque(x,y);
+                }
+            
+            }while(JH.mauvaise_attaque(A,JO)||(stry != "0" && y == 0)); 
+        }
+        else
+        {
+            do{
+                x = rand()%16;
+                y = rand()%16;
+                A.set_attaque(x,y);
+            }while(JH.mauvaise_attaque(A,JO)||(stry != "0" && y == 0));
+        }
         JH.attaquer(A);
 
         JH.action_humain(JO);
-        Affichage_texte(JO.get_terrain(),1); //1 pour afficher les bateau 0 sinon
+        Affichage_texte(JO.get_terrain(),0); //1 pour afficher les bateau 0 sinon
 
         //sleep(5);
 

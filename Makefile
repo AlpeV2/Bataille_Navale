@@ -48,11 +48,10 @@ obj/affichage_texte.o : src/core/terrain.h
 	g++ -g -c -Wall src/txt/affichage_texte.cpp -o obj/affichage_texte.o
 
 docu : ./doc/bataille_navale.doxy ./doc/html/index.html
-	doxygen doc/bataille_navale.doxy
-	firefox doc/html/index.html
+	doxygen doc/bataille_navale.doxy && firefox doc/html/index.html
 
 clean :
-	rm obj/*.o bin/*
+	rm obj/*.o 
 
 veryclean: clean
 	rm -rf bin/* obj/*.o

@@ -78,7 +78,12 @@ $(function() {
 Collaboration diagram for Jeu_humain:</div>
 <div class="dyncontent">
 <div class="center"><img src="classJeu__humain__coll__graph.png" border="0" usemap="#aJeu__humain_coll__map" alt="Collaboration graph"/></div>
-<center><span class="legend">[<a href="graph_legend.html">legend</a>]</span></center></div>
+<map name="aJeu__humain_coll__map" id="aJeu__humain_coll__map">
+<area shape="rect" title="Jeu_humain permet de gérer toutes les actions possibles pour l&#39;humain (positionnement de bateaux,..." alt="" coords="96,292,273,531"/>
+<area shape="rect" href="classTerrain.html" title="Un Terrain est défini par différents états." alt="" coords="5,5,180,229"/>
+<area shape="rect" href="classAttaque.html" title="Une Attaque est constitué de 2 coordonnées permettant de savoir où se situe l&#39;Attaque." alt="" coords="205,20,351,215"/>
+</map>
+</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -146,6 +151,15 @@ void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="clas
 <tr class="memitem:a882d6ec36fa053a4c7bebf38bce12fd5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classJeu__humain.html#a882d6ec36fa053a4c7bebf38bce12fd5">modif_case_attaque</a> (const <a class="el" href="classAttaque.html">Attaque</a> &amp;atq)</td></tr>
 <tr class="memdesc:a882d6ec36fa053a4c7bebf38bce12fd5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fonction qui modifie le <a class="el" href="classTerrain.html" title="Un Terrain est défini par différents états.">Terrain</a> en le mettant TIRER.  <a href="classJeu__humain.html#a882d6ec36fa053a4c7bebf38bce12fd5">More...</a><br /></td></tr>
 <tr class="separator:a882d6ec36fa053a4c7bebf38bce12fd5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a43c603e936295b3774864f797cbf9249"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classJeu__humain.html#a43c603e936295b3774864f797cbf9249">set_bateau_preset_auto</a> (const unsigned int preset)</td></tr>
+<tr class="memdesc:a43c603e936295b3774864f797cbf9249"><td class="mdescLeft">&#160;</td><td class="mdescRight">Procédure qui permet de gérer leurs tailles en fonction du preset placé, lorsque l'utilisateur veut placé automatiquement ses <a class="el" href="classBateau.html" title="Un Bateau est constitué d&#39;une coordonnée etn x et y pour savoir où il se situe, d&#39;une largeur,...">Bateau</a>.  <a href="classJeu__humain.html#a43c603e936295b3774864f797cbf9249">More...</a><br /></td></tr>
+<tr class="separator:a43c603e936295b3774864f797cbf9249"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac8f64b867c96b44ce3c839768e670680"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classJeu__humain.html#ac8f64b867c96b44ce3c839768e670680">set_bateau_preset_manuelle</a> (const unsigned int preset, unsigned int indice, <a class="el" href="classBateau.html">Bateau</a> &amp;B)</td></tr>
+<tr class="memdesc:ac8f64b867c96b44ce3c839768e670680"><td class="mdescLeft">&#160;</td><td class="mdescRight">Procédure qui permet de gérer leurs tailles en fonction du preset placé, lorsque l'utilisateur veut placé manuellement ses <a class="el" href="classBateau.html" title="Un Bateau est constitué d&#39;une coordonnée etn x et y pour savoir où il se situe, d&#39;une largeur,...">Bateau</a>.  <a href="classJeu__humain.html#ac8f64b867c96b44ce3c839768e670680">More...</a><br /></td></tr>
+<tr class="separator:ac8f64b867c96b44ce3c839768e670680"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a659a0cd2b589a4990a86882cd38e28f3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classJeu__humain.html#a659a0cd2b589a4990a86882cd38e28f3">set_nbr_bateau_via_preset</a> (const unsigned int preset)</td></tr>
+<tr class="memdesc:a659a0cd2b589a4990a86882cd38e28f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Procédure qui peremt de connaître le nombre de <a class="el" href="classBateau.html" title="Un Bateau est constitué d&#39;une coordonnée etn x et y pour savoir où il se situe, d&#39;une largeur,...">Bateau</a> via le preset.  <a href="classJeu__humain.html#a659a0cd2b589a4990a86882cd38e28f3">More...</a><br /></td></tr>
+<tr class="separator:a659a0cd2b589a4990a86882cd38e28f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afa41d922706dc8f767bcf75aff291595"><td class="memItemLeft" align="right" valign="top"><a id="afa41d922706dc8f767bcf75aff291595"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classJeu__humain.html#afa41d922706dc8f767bcf75aff291595">test_regression</a> ()</td></tr>
 <tr class="memdesc:afa41d922706dc8f767bcf75aff291595"><td class="mdescLeft">&#160;</td><td class="mdescRight">Test de regression permettant de savoir si l'ensemble des fonctions/procédures sont corrects. <br /></td></tr>
@@ -546,6 +560,76 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a43c603e936295b3774864f797cbf9249"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43c603e936295b3774864f797cbf9249">&#9670;&nbsp;</a></span>set_bateau_preset_auto()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Jeu_humain::set_bateau_preset_auto </td>
+          <td>(</td>
+          <td class="paramtype">const unsigned int&#160;</td>
+          <td class="paramname"><em>preset</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Procédure qui permet de gérer leurs tailles en fonction du preset placé, lorsque l'utilisateur veut placé automatiquement ses <a class="el" href="classBateau.html" title="Un Bateau est constitué d&#39;une coordonnée etn x et y pour savoir où il se situe, d&#39;une largeur,...">Bateau</a>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">preset</td><td>: Permet de choisir le preset voulu du jeu </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ac8f64b867c96b44ce3c839768e670680"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac8f64b867c96b44ce3c839768e670680">&#9670;&nbsp;</a></span>set_bateau_preset_manuelle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Jeu_humain::set_bateau_preset_manuelle </td>
+          <td>(</td>
+          <td class="paramtype">const unsigned int&#160;</td>
+          <td class="paramname"><em>preset</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned int&#160;</td>
+          <td class="paramname"><em>indice</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classBateau.html">Bateau</a> &amp;&#160;</td>
+          <td class="paramname"><em>B</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Procédure qui permet de gérer leurs tailles en fonction du preset placé, lorsque l'utilisateur veut placé manuellement ses <a class="el" href="classBateau.html" title="Un Bateau est constitué d&#39;une coordonnée etn x et y pour savoir où il se situe, d&#39;une largeur,...">Bateau</a>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">preset</td><td>: Le preset passé en paramètre, permet de choisir les tailles des <a class="el" href="classBateau.html" title="Un Bateau est constitué d&#39;une coordonnée etn x et y pour savoir où il se situe, d&#39;une largeur,...">Bateau</a> </td></tr>
+    <tr><td class="paramname">indice</td><td>: L'indice du <a class="el" href="classBateau.html" title="Un Bateau est constitué d&#39;une coordonnée etn x et y pour savoir où il se situe, d&#39;une largeur,...">Bateau</a> passé </td></tr>
+    <tr><td class="paramname">B</td><td>: Le <a class="el" href="classBateau.html" title="Un Bateau est constitué d&#39;une coordonnée etn x et y pour savoir où il se situe, d&#39;une largeur,...">Bateau</a> passé en paramètre </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a2e751445128e5eccef6812cca02b6932"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2e751445128e5eccef6812cca02b6932">&#9670;&nbsp;</a></span>set_nbr_bateau()</h2>
 
@@ -566,6 +650,32 @@ Private Attributes</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">n</td><td>: entier positif qui remplaçera le nombre de <a class="el" href="classBateau.html" title="Un Bateau est constitué d&#39;une coordonnée etn x et y pour savoir où il se situe, d&#39;une largeur,...">Bateau</a> </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a659a0cd2b589a4990a86882cd38e28f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a659a0cd2b589a4990a86882cd38e28f3">&#9670;&nbsp;</a></span>set_nbr_bateau_via_preset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Jeu_humain::set_nbr_bateau_via_preset </td>
+          <td>(</td>
+          <td class="paramtype">const unsigned int&#160;</td>
+          <td class="paramname"><em>preset</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Procédure qui peremt de connaître le nombre de <a class="el" href="classBateau.html" title="Un Bateau est constitué d&#39;une coordonnée etn x et y pour savoir où il se situe, d&#39;une largeur,...">Bateau</a> via le preset. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">preset</td><td>: Le preset passé en paramètre </td></tr>
   </table>
   </dd>
 </dl>

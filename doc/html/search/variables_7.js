@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['ordi_177',['ordi',['../classJeu__ordi.html#ae26f6f5910ec0b3c60cc5e7f08ddc3e7',1,'Jeu_ordi']]]
+  ['indice_5fbateau_321',['indice_bateau',['../classJeu__sdl.html#a12375bfea90f28508f8902c8d1ff8546',1,'Jeu_sdl']]]
 ];

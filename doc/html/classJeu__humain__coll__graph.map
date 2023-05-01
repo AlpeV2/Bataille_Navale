@@ -1,0 +1,5 @@
+<map id="Jeu_humain" name="Jeu_humain">
+<area shape="rect" id="node1" title="Jeu_humain permet de gérer toutes les actions possibles pour l&#39;humain (positionnement de bateaux,..." alt="" coords="96,292,273,531"/>
+<area shape="rect" id="node2" href="$classTerrain.html" title="Un Terrain est défini par différents états." alt="" coords="5,5,180,229"/>
+<area shape="rect" id="node3" href="$classAttaque.html" title="Une Attaque est constitué de 2 coordonnées permettant de savoir où se situe l&#39;Attaque." alt="" coords="205,20,351,215"/>
+</map>

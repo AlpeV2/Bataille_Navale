@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['update_5fmap_82',['update_map',['../classJeu__humain.html#a054eb93bb987114a920ec9c81b675381',1,'Jeu_humain']]]
+  ['quitter_5ftext_137',['Quitter_Text',['../classJeu__sdl.html#a30515c62b689d3c768b8dc34476bc882',1,'Jeu_sdl']]]
 ];

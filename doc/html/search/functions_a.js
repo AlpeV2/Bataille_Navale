@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['rand_5fx_5fy_146',['rand_x_y',['../classJeu__ordi.html#a5fa1a672cc3e3b74625fa323bc8e4f6d',1,'Jeu_ordi']]],
-  ['run_147',['run',['../classJeu__txt.html#af4bd7266c102bf602f7d69a5cae66ee8',1,'Jeu_txt']]]
+  ['perdu_268',['perdu',['../classJeu__humain.html#af8fb1473ca948d70a62b79242753453c',1,'Jeu_humain::perdu()'],['../classJeu__ordi.html#a5969c8e4637e37d8070255189a300b25',1,'Jeu_ordi::perdu()']]]
 ];

@@ -1,4 +1,22 @@
 var searchData=
 [
-  ['y_85',['y',['../classJeu__ordi.html#a190ad66300af7bc74cf8ef11660ccee7',1,'Jeu_ordi::y()'],['../classCoord.html#a642c6bf28f034489aec1660a35441146',1,'Coord::y()']]]
+  ['tableau2d_156',['Tableau2D',['../classTerrain.html#a843ab59b34a95e809187a2fbc6e97452',1,'Terrain']]],
+  ['taille_5fmap_157',['taille_map',['../classJeu__sdl.html#a5b2ccbf7ba2c91264a8e505fdf07b5ba',1,'Jeu_sdl']]],
+  ['taille_5fterrain_158',['taille_terrain',['../classTerrain.html#ae423711487e456bc2f007d78b4ee503e',1,'Terrain']]],
+  ['taille_5fx_159',['taille_x',['../classJeu__sdl.html#ae0609df2115dffae4fcd0819958ca576',1,'Jeu_sdl']]],
+  ['taille_5fx_5fpanneau_160',['taille_x_panneau',['../classJeu__sdl.html#a0d165411686190e1b4d921986c8b6455',1,'Jeu_sdl']]],
+  ['taille_5fy_161',['taille_y',['../classJeu__sdl.html#a87410ea0641ff94fa33c65189676f264',1,'Jeu_sdl']]],
+  ['taille_5fy_5fpanneau_162',['taille_y_panneau',['../classJeu__sdl.html#a217be8dde7d9075a499a9fc93bfeb2c7',1,'Jeu_sdl']]],
+  ['ter_5fadverse_5fsurface_163',['ter_adverse_surface',['../classJeu__sdl.html#ab4c273596c39ef833f11faf41af924d3',1,'Jeu_sdl']]],
+  ['terrain_164',['Terrain',['../classTerrain.html#a7160a06ab07a86ed97d23374405e8ef6',1,'Terrain::Terrain()'],['../classTerrain.html',1,'Terrain']]],
+  ['terrain_5fadv_5ftexte_165',['Terrain_adv_texte',['../classJeu__sdl.html#a57123ac02ec4b4ca6c23033d8e1d7b29',1,'Jeu_sdl']]],
+  ['test_5fregression_166',['test_regression',['../classBateau.html#ad14bbf785f55884b8e9eaef1ecdb4f5c',1,'Bateau::test_regression()'],['../classTerrain.html#a79076432a4e580f195a681218caffbe8',1,'Terrain::test_regression()'],['../classOrdinateur.html#ab2010871599b919fff533d81bdf490fa',1,'Ordinateur::test_regression()'],['../classJeu__ordi.html#a82076fa9a557d930191da2be4f743a48',1,'Jeu_ordi::test_regression()'],['../classJeu__humain.html#afa41d922706dc8f767bcf75aff291595',1,'Jeu_humain::test_regression()'],['../classAttaque.html#abb320cdf5adb11b76da1fd4fb1fd5853',1,'Attaque::test_regression()']]],
+  ['tir_5fsimple_167',['tir_simple',['../classOrdinateur.html#afa8779cc1a414cadc51b6464dda24e19',1,'Ordinateur']]],
+  ['tirer_168',['TIRER',['../classTerrain.html#a8782a3d4845d18808d51701870925ec8a0f078f6ed3222db4fb5c6ce872b2ec04',1,'Terrain']]],
+  ['touche_169',['TOUCHE',['../classTerrain.html#a8782a3d4845d18808d51701870925ec8a85a85a3fb136d95dfa7629818f335163',1,'Terrain']]],
+  ['touche_170',['touche',['../classBateau.html#a6acd19b4a42c9a9224ac1fc1d3a62f89',1,'Bateau']]],
+  ['touche_5fson_171',['touche_son',['../classJeu__sdl.html#a3a6821629f11bc36b73a7b845763a8b2',1,'Jeu_sdl']]],
+  ['tour_5fadverse_5fsurf_172',['tour_adverse_surf',['../classJeu__sdl.html#a7c1193dd3e4b1382511e58e2bc640382',1,'Jeu_sdl']]],
+  ['tour_5fadverse_5ftext_173',['tour_adverse_text',['../classJeu__sdl.html#a0ae54bc52155a44cdb95e0b1353c9dc0',1,'Jeu_sdl']]],
+  ['tour_5fordi_174',['tour_ordi',['../classJeu__sdl.html#a0674f46c3dcb89a0efc1217ab93d0d00',1,'Jeu_sdl']]]
 ];

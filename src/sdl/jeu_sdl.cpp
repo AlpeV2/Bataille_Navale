@@ -531,7 +531,7 @@ void Jeu_sdl::afficher_map(const Terrain &map,bool joueur)
                 {
                     SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255);
                     SDL_RenderDrawRect(renderer, &carre);
-                    //SDL_RenderCopy(renderer ,eau_text, NULL, &carre);
+                    SDL_RenderCopy(renderer ,eau_text, NULL, &carre);
                 }
             }
             if(map.get_case(j,(i-1)) == Terrain::TOUCHE)

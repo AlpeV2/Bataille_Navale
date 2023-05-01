@@ -63,7 +63,7 @@ $(function() {
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
-<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="#pri-attribs">Private Attributes</a> &#124;
 <a href="classJeu__txt-members.html">List of all members</a>  </div>
   <div class="headertitle">
 <div class="title">Jeu_txt Class Reference</div>  </div>
@@ -78,7 +78,15 @@ $(function() {
 Collaboration diagram for Jeu_txt:</div>
 <div class="dyncontent">
 <div class="center"><img src="classJeu__txt__coll__graph.png" border="0" usemap="#aJeu__txt_coll__map" alt="Collaboration graph"/></div>
-<center><span class="legend">[<a href="graph_legend.html">legend</a>]</span></center></div>
+<map name="aJeu__txt_coll__map" id="aJeu__txt_coll__map">
+<area shape="rect" title="Permet de lancer le jeu en texte et de gérer l&#39;affichage texte." alt="" coords="259,623,357,729"/>
+<area shape="rect" href="classJeu__humain.html" title="Jeu_humain permet de gérer toutes les actions possibles pour l&#39;humain (positionnement de bateaux,..." alt="" coords="115,307,293,545"/>
+<area shape="rect" href="classTerrain.html" title="Un Terrain est défini par différents états." alt="" coords="177,5,351,229"/>
+<area shape="rect" href="classJeu__ordi.html" title="Permet de gérer l&#39;ordinateur (postionnement des Bateaux et tir)" alt="" coords="317,292,507,560"/>
+<area shape="rect" href="classAttaque.html" title="Une Attaque est constitué de 2 coordonnées permettant de savoir où se situe l&#39;Attaque." alt="" coords="5,20,152,215"/>
+<area shape="rect" href="classOrdinateur.html" title="Classe qui permet de définir l&#39;ordinateur." alt="" coords="376,13,605,222"/>
+</map>
+</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -95,8 +103,8 @@ void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="clas
 <tr class="memdesc:af4bd7266c102bf602f7d69a5cae66ee8"><td class="mdescLeft">&#160;</td><td class="mdescRight">procédure qui permet de lancer la boucle de jeu <br /></td></tr>
 <tr class="separator:af4bd7266c102bf602f7d69a5cae66ee8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-attribs"></a>
-Public Attributes</h2></td></tr>
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pri-attribs"></a>
+Private Attributes</h2></td></tr>
 <tr class="memitem:a9666d7bd3b570a86062d0060331c49dc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classJeu__humain.html">Jeu_humain</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classJeu__txt.html#a9666d7bd3b570a86062d0060331c49dc">JH</a></td></tr>
 <tr class="separator:a9666d7bd3b570a86062d0060331c49dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aefe120b65fa1ca0559f3150c031f46bd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classJeu__ordi.html">Jeu_ordi</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classJeu__txt.html#aefe120b65fa1ca0559f3150c031f46bd">JO</a></td></tr>
@@ -110,11 +118,19 @@ Public Attributes</h2></td></tr>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="classJeu__humain.html">Jeu_humain</a> Jeu_txt::JH</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 <p><a class="el" href="classJeu__humain.html" title="Jeu_humain permet de gérer toutes les actions possibles pour l&#39;humain (positionnement de bateaux,...">Jeu_humain</a> qui correspond au joueur Humain </p>
 
@@ -125,11 +141,19 @@ Public Attributes</h2></td></tr>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="classJeu__ordi.html">Jeu_ordi</a> Jeu_txt::JO</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 <p>jeu_ordi qui correspond à l'ordinateur </p>
 

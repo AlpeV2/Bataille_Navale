@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['rand_5fx_5fy_65',['rand_x_y',['../classJeu__ordi.html#a5fa1a672cc3e3b74625fa323bc8e4f6d',1,'Jeu_ordi']]],
-  ['run_66',['run',['../classJeu__txt.html#af4bd7266c102bf602f7d69a5cae66ee8',1,'Jeu_txt']]]
+  ['nombre_5fbateau_111',['nombre_bateau',['../classJeu__humain.html#a889d400dd13cff6d10ff15c07399a948',1,'Jeu_humain::nombre_bateau()'],['../classJeu__ordi.html#a751c6a318a0b2598eb06f539aa380305',1,'Jeu_ordi::nombre_bateau()']]],
+  ['nombre_5fvie_5frestant_112',['nombre_vie_restant',['../classBateau.html#a497fd3c90b7ceaae7e0a4be8070aaf3c',1,'Bateau']]]
 ];

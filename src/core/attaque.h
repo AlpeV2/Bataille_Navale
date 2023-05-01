@@ -64,15 +64,15 @@ class Attaque {
         bool attaquable(const Terrain& ter);
         
         /*!
-         * \brief Procédure qui permet d'afficher les coordonnées d'une Attaque
+        * \brief Procédure qui permet d'afficher les coordonnées d'une Attaque
         */
         void affiche_atq()const;
 
-        /*!
+        /**
         * \brief Test de regression permettant de savoir si l'ensemble des fonctions/procédures sont corrects
         */
         void test_regression();
-    
+     
 };
 
 #endif

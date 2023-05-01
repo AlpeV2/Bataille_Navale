@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['ship_179',['ship',['../classJeu__humain.html#a1feebcc6ea6895ac5b210ba84f839463',1,'Jeu_humain::ship()'],['../classJeu__ordi.html#a1a7b7cd42cd4b401829bbf004bc991a8',1,'Jeu_ordi::ship()']]]
+  ['largeur_325',['largeur',['../classBateau.html#a2a883c7a1d6728d631448c0735106e31',1,'Bateau']]],
+  ['longueur_326',['longueur',['../classBateau.html#a50aa11c082860c72da6b080fe988ba4a',1,'Bateau']]]
 ];

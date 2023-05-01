@@ -1,0 +1,3 @@
+<map id="Attaque" name="Attaque">
+<area shape="rect" id="node1" title="Une Attaque est constitué de 2 coordonnées permettant de savoir où se situe l&#39;Attaque." alt="" coords="5,5,152,200"/>
+</map>

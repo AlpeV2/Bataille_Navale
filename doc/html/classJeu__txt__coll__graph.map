@@ -1,0 +1,8 @@
+<map id="Jeu_txt" name="Jeu_txt">
+<area shape="rect" id="node1" title="Permet de lancer le jeu en texte et de gérer l&#39;affichage texte." alt="" coords="259,623,357,729"/>
+<area shape="rect" id="node2" href="$classJeu__humain.html" title="Jeu_humain permet de gérer toutes les actions possibles pour l&#39;humain (positionnement de bateaux,..." alt="" coords="115,307,293,545"/>
+<area shape="rect" id="node3" href="$classTerrain.html" title="Un Terrain est défini par différents états." alt="" coords="177,5,351,229"/>
+<area shape="rect" id="node5" href="$classJeu__ordi.html" title="Permet de gérer l&#39;ordinateur (postionnement des Bateaux et tir)" alt="" coords="317,292,507,560"/>
+<area shape="rect" id="node4" href="$classAttaque.html" title="Une Attaque est constitué de 2 coordonnées permettant de savoir où se situe l&#39;Attaque." alt="" coords="5,20,152,215"/>
+<area shape="rect" id="node6" href="$classOrdinateur.html" title="Classe qui permet de définir l&#39;ordinateur." alt="" coords="376,13,605,222"/>
+</map>

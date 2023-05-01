@@ -19,10 +19,14 @@
 */
 class Jeu_txt {
 
-    public :
+    private : 
 
         Jeu_humain JH;      /*!<Jeu_humain qui correspond au joueur Humain*/
         Jeu_ordi JO;        /*!<jeu_ordi qui correspond à l'ordinateur*/
+
+    public :
+
+        
         
         /*!
          * \brief Constructeur par défaut de la classe Jeu_txt

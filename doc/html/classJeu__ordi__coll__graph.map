@@ -1,0 +1,5 @@
+<map id="Jeu_ordi" name="Jeu_ordi">
+<area shape="rect" id="node1" title="Permet de gérer l&#39;ordinateur (postionnement des Bateaux et tir)" alt="" coords="111,292,301,560"/>
+<area shape="rect" id="node2" href="$classTerrain.html" title="Un Terrain est défini par différents états." alt="" coords="5,5,180,229"/>
+<area shape="rect" id="node3" href="$classOrdinateur.html" title="Classe qui permet de définir l&#39;ordinateur." alt="" coords="205,13,434,222"/>
+</map>
