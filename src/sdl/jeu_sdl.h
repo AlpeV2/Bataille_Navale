@@ -142,10 +142,11 @@ private :
     SDL_Renderer * renderer;
     SDL_Event event;
     Mix_Music *music_fond; 
-    Mix_Chunk *touche_son;
     Mix_Music *son_gagner;
     Mix_Music *son_perdu;
-
+    Mix_Chunk *touche_son;
+    Mix_Chunk *rate_son;
+    Mix_Chunk *detruit_son;
 
 };
 

@@ -76,16 +76,16 @@ void Jeu_sdl::init(unsigned int h, unsigned int w)
     SDL_FreeSurface(placement_menu);
 
 
-    preset1_im= IMG_Load("data/preset1.png");
+    preset1_im= IMG_Load("data/PRESET1.png");
     preset1_im_text = SDL_CreateTextureFromSurface(renderer, preset1_im);
     SDL_FreeSurface(preset1_im);
 
 
-    preset2_im= IMG_Load("data/preset2.png");
+    preset2_im= IMG_Load("data/PRESET2.png");
     preset2_im_text = SDL_CreateTextureFromSurface(renderer, preset2_im);
     SDL_FreeSurface(preset2_im);
 
-    preset3_im= IMG_Load("data/preset3.png");
+    preset3_im= IMG_Load("data/PRESET3.png");
     preset3_im_text = SDL_CreateTextureFromSurface(renderer, preset3_im);
     SDL_FreeSurface(preset3_im);
 
@@ -167,6 +167,11 @@ void Jeu_sdl::init(unsigned int h, unsigned int w)
     music_fond = Mix_LoadMUS("data/Musique_Fond.mp3");
     son_gagner = Mix_LoadMUS("data/son_gagner.wav");
     son_perdu = Mix_LoadMUS("data/son_perdu.wav");
+
+
+    touche_son = Mix_LoadWAV("data/sniper.mp3");
+    rate_son = Mix_LoadWAV("data/plouf.mp3");
+    detruit_son = Mix_LoadWAV("data/detruit.wav");
 
     SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
 
@@ -624,20 +629,20 @@ void Jeu_sdl::action_tour_attaque(bool &quit)
                                     JH.action_humain(JO);
                                     if(JO.get_terrain().get_case(case_x,case_y)== Terrain::TOUCHE )
                                     {
-                                        Mix_Chunk* toucher_son = Mix_LoadWAV("data/toucher.wav");
-                                        Mix_PlayChannel(-1,toucher_son,0);
+                                    
+                                        Mix_PlayChannel(-1,touche_son,0);
                                     }
 
                                     if(JO.get_terrain().get_case(case_x,case_y)== Terrain::TIRER )
                                     {
-                                        Mix_Chunk* plouf_son = Mix_LoadWAV("data/toucher.wav");
-                                        Mix_PlayChannel(-1,plouf_son,0);
+                                    
+                                        Mix_PlayChannel(-1,rate_son,0);
                                     }
 
                                     if(JO.get_terrain().get_case(case_x,case_y)== Terrain::DETRUIT )
                                     {
-                                        Mix_Chunk* plouf_son = Mix_LoadWAV("data/toucher.wav");
-                                        Mix_PlayChannel(-1,plouf_son,0);
+                                        
+                                        Mix_PlayChannel(-1,detruit_son,0);
                                     }
 
                                     tour_ordi = true;
