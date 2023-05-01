@@ -17,6 +17,7 @@ Jeu_sdl::Jeu_sdl(unsigned int h, unsigned int w)
     tour_ordi = false;
     victoire = false;
     clique = false;
+    son_win = false;
     init(h,w);
 }
 
@@ -28,7 +29,7 @@ void Jeu_sdl::init(unsigned int h, unsigned int w)
         
     }
 
-     if (Mix_OpenAudio(96000, MIX_DEFAULT_FORMAT, MIX_DEFAULT_CHANNELS, 1024) < 0)
+     if (Mix_OpenAudio(48000, MIX_DEFAULT_FORMAT, MIX_DEFAULT_CHANNELS, 1024) < 0)
     {
         SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Erreur initialisation SDL_mixer : %s", Mix_GetError());
         SDL_Quit();
@@ -46,6 +47,9 @@ void Jeu_sdl::init(unsigned int h, unsigned int w)
     fond_menu = IMG_Load("data/Fond_menu.jpg");
     Menu_Text = SDL_CreateTextureFromSurface(renderer, fond_menu);
     SDL_FreeSurface(fond_menu);
+
+    //Mix_Chunk* touche_son = Mix_LoadWAV("data/toucher.wav");
+    //Mix_PlayChannel(-1,touche_son,0);
 
 
 
@@ -160,10 +164,15 @@ void Jeu_sdl::init(unsigned int h, unsigned int w)
     SDL_FreeSurface(eau_surf);
 
     
-    music = Mix_LoadMUS("data/Musique_Fond.mp3");
+    music_fond = Mix_LoadMUS("data/Musique_Fond.mp3");
+    son_gagner = Mix_LoadMUS("data/son_gagner.wav");
+    son_perdu = Mix_LoadMUS("data/son_perdu.wav");
+   
+
 
     taille_map = JH.get_terrain().get_taille_terrain();
 }
+
 
 void Jeu_sdl::afficher_menu()
 {
@@ -198,8 +207,10 @@ void Jeu_sdl::afficher_menu()
     // Rafraîchissement de l'écran
     SDL_RenderPresent(renderer);
 
-    Mix_PlayMusic(music,-1);
+    Mix_PlayMusic(music_fond,-1);
+    Mix_VolumeMusic(MIX_MAX_VOLUME / 8);
 
+    
 }
 
 void Jeu_sdl::action_menu(bool &quit)
@@ -216,7 +227,8 @@ void Jeu_sdl::action_menu(bool &quit)
     SDL_Rect quit_rect = {pos_x_menu, pos_y_menu + (int)(0.2*height), taille_x_menu, taille_y_menu};
      
     while(SDL_PollEvent(&event))
-    {
+    {     
+
         switch (event.type) 
         {
             case SDL_QUIT:
@@ -231,7 +243,10 @@ void Jeu_sdl::action_menu(bool &quit)
                     if (SDL_PointInRect(&click_point, &play_rect)) 
                     {
                         // Action à effectuer lorsque le bouton "Jouer" est cliqué
-                        printf("Bouton Jouer cliqué !\n");
+                        cout<<"Bouton Jouer cliqué";
+                        Mix_Chunk* bouton_son = Mix_LoadWAV("data/son_menu.wav");
+                        Mix_PlayChannel(-1,bouton_son,0);
+
                         e = CHOIX_PRESET;
                         //e = FIN_JEU;
                     }
@@ -322,21 +337,29 @@ void Jeu_sdl::action_choix_preset(bool &quit)
                 {
                     SDL_Point click_point = { event.button.x, event.button.y };
                     if (SDL_PointInRect(&click_point, &set1)) 
-                    {
+                    {   
+
+                        Mix_Chunk* bouton_son = Mix_LoadWAV("data/son_menu.wav");
+                        Mix_PlayChannel(-1,bouton_son,0);
                         cout << "preset 1" << endl;
                         preset = 1;
                         e = PLACEMENT_BATEAU;
                     }
 
                     if (SDL_PointInRect(&click_point, &set2)) 
-                    {
+                    {   
+                        Mix_Chunk* bouton_son = Mix_LoadWAV("data/son_menu.wav");
+                        Mix_PlayChannel(-1,bouton_son,0);
+                        
                         cout << "preset 2" << endl;
                         preset = 2;
                         e = PLACEMENT_BATEAU;
                     }
 
                     if (SDL_PointInRect(&click_point, &set3)) 
-                    {
+                    {   
+                        Mix_Chunk* bouton_son = Mix_LoadWAV("data/son_menu.wav");
+                        Mix_PlayChannel(-1,bouton_son,0);
                         cout << "preset 3" << endl;
                         preset = 3;
                         e = PLACEMENT_BATEAU;
@@ -424,6 +447,7 @@ void Jeu_sdl::afficher_map(const Terrain &map,bool joueur)
     int msg_taille_x = 5*msg_taille_y;
     int msg_pos_x = (int)(0.125*width - (msg_taille_x/2));
     int msg_pos_y = (int)((0.04)*height - (msg_taille_y/2));
+    //Mix_Music *touche_son = Mix_LoadMUS("data/toucher.wav");
 
     // Position et taille du bouton "Jouer"
     SDL_Rect Votre_terrain = { msg_pos_x, msg_pos_y, msg_taille_x, msg_taille_y };
@@ -489,6 +513,7 @@ void Jeu_sdl::afficher_map(const Terrain &map,bool joueur)
             {
                 //cout << "case touche en " << i << ", "<<j<<endl;
                 SDL_RenderCopy(renderer ,bateau1_toucher_text, NULL,&carre);
+                
                 //SDL_RenderCopy(renderer ,vous_avez_toucher_text, NULL,&Touche);
                 
             }
@@ -530,15 +555,23 @@ void Jeu_sdl::action_tour_attaque(bool &quit)
     SDL_Rect continuer = {pos_x_panneau,pos_y_panneau+150,taille_x_panneau,taille_y_panneau};
     Attaque A;
 
-    if(JO.perdu())
-    {
-        victoire = true;
-        e = FIN_JEU;
-    }
+   
   
     
     while(SDL_PollEvent(&event))
     {
+        if(JO.perdu())
+        {   
+          
+            if(!son_win)
+            {    
+                Mix_HaltMusic();
+                son_win = true;
+                Mix_PlayMusic(son_gagner,0);
+            }
+            victoire = true;
+            e = FIN_JEU;
+        }
         switch (event.type) 
         {
             case SDL_QUIT:
@@ -564,16 +597,40 @@ void Jeu_sdl::action_tour_attaque(bool &quit)
                                 A.set_attaque(case_x,case_y);
                                 if(!JH.mauvaise_attaque(A,JO))
                                 {
+                                    
+                                    
                                     JH.attaquer(A);
                                     JH.action_humain(JO);
+                                    if(JO.get_terrain().get_case(case_x,case_y)== Terrain::TOUCHE )
+                                    {
+                                        Mix_Chunk* toucher_son = Mix_LoadWAV("data/toucher.wav");
+                                        Mix_PlayChannel(-1,toucher_son,0);
+                                    }
+
+                                    if(JO.get_terrain().get_case(case_x,case_y)== Terrain::TIRER )
+                                    {
+                                        Mix_Chunk* plouf_son = Mix_LoadWAV("data/toucher.wav");
+                                        Mix_PlayChannel(-1,plouf_son,0);
+                                    }
+
+                                    if(JO.get_terrain().get_case(case_x,case_y)== Terrain::DETRUIT )
+                                    {
+                                        Mix_Chunk* plouf_son = Mix_LoadWAV("data/toucher.wav");
+                                        Mix_PlayChannel(-1,plouf_son,0);
+                                    }
+
                                     tour_ordi = true;
                                     clique = true;
                                     break;
                                 }
+
+                            
                                 cout << "case : " << (case_x) << ", "<<(case_y)<< endl;
                             }
                             if (SDL_PointInRect(&click_point, &continuer))
-                            {
+                            {   
+                                //Mix_Chunk* bouton_son = Mix_LoadWAV("data/son_menu.wav");
+                                //Mix_PlayChannel(-1,bouton_son,0);
                                 clique = false;
                                 e = DEFENSE;
                             }
@@ -611,21 +668,27 @@ void Jeu_sdl::afficher_tour_defendre()
 void Jeu_sdl::action_tour_defendre(bool &quit)
 {
     SDL_Rect continuer = {pos_x_panneau,pos_y_panneau+150,taille_x_panneau,taille_y_panneau};
-
     if(tour_ordi)
     {
         JO.action_ordi(JH);
         tour_ordi = false;
     }
 
-    if(JH.perdu())
-    {
-        victoire = false;
-        e = FIN_JEU;
-    }
 
     while(SDL_PollEvent(&event))
-    {
+    {       
+        if(JH.perdu())
+        {   
+            
+            if(!son_win)
+                {   
+                    Mix_HaltMusic();
+                    son_win = true;
+                    Mix_PlayMusic(son_perdu,0);
+                }
+            victoire = false;
+            e = FIN_JEU;
+        }
         switch (event.type) 
         {
             case SDL_QUIT:
@@ -636,8 +699,10 @@ void Jeu_sdl::action_tour_defendre(bool &quit)
                 {
                     SDL_Point click_point = { event.button.x, event.button.y };
                     if (SDL_PointInRect(&click_point, &continuer))
-                    {
+                    {   
+                        
                         e = ATTAQUE;
+                        
                     }
                 }
                 break;
@@ -646,13 +711,23 @@ void Jeu_sdl::action_tour_defendre(bool &quit)
 }
 
 void Jeu_sdl::afficher_fin_jeu()
-{
+{   
+   
     if(victoire)
-    {
-        SDL_RenderCopy(renderer ,victoire_text, NULL,NULL);     //modif victoire
+    {   
+       
+        SDL_RenderCopy(renderer ,victoire_text, NULL,NULL); 
+
+
+        
+        
+        //Mix_FreeChunk(son_gagner);    //modif victoire
+        
     }
+
     else
-    {
+    {   
+        
         SDL_RenderCopy(renderer ,defaite_text, NULL,NULL);     //modif défaite
     }
 
@@ -754,7 +829,8 @@ void Jeu_sdl::boucle_jeu()
 {
     bool quit = false;
     do 
-    {
+    {   
+        
         taille_x = 0.055*min(width,height);
         taille_y = taille_x; 
         pos_x = (int)((0.05)*width - (taille_x/2));
@@ -770,5 +846,6 @@ void Jeu_sdl::boucle_jeu()
     }while (!quit);
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
+    Mix_CloseAudio();
     SDL_Quit();
 }

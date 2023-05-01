@@ -68,6 +68,7 @@ private :
     bool tour_ordi;
     bool clique;
     bool victoire;
+    bool son_win;
 
     int taille_map;
     int taille_x;
@@ -140,7 +141,11 @@ private :
     SDL_Window * window;
     SDL_Renderer * renderer;
     SDL_Event event;
-    Mix_Music *music;
+    Mix_Music *music_fond; 
+    Mix_Chunk *touche_son;
+    Mix_Music *son_gagner;
+    Mix_Music *son_perdu;
+
 
 };
 
