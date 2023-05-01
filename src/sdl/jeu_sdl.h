@@ -97,6 +97,19 @@ private :
     SDL_Surface* placez_bateau_surf;  
     SDL_Surface* eau_surf;  
     SDL_Surface* croix_surf;
+    SDL_Surface* continuer_surf;
+    SDL_Surface* attaquer_surf;
+    SDL_Surface* tour_adverse_surf;
+    SDL_Surface* victoire_surf;
+    SDL_Surface* defaite_surf;
+    SDL_Surface* vous_avez_toucher_surf;
+    SDL_Surface* vous_avez_detruit_surf;
+
+
+
+
+
+
 
     SDL_Texture* Menu_Text;
     SDL_Texture* Jouer_Text;
@@ -114,6 +127,14 @@ private :
     SDL_Texture* placez_bateau_text;    
     SDL_Texture* eau_text;  
     SDL_Texture* croix_text;
+    SDL_Texture* continuer_text;
+    SDL_Texture* attaquer_text;
+    SDL_Texture* tour_adverse_text;
+    SDL_Texture* victoire_text;
+    SDL_Texture* defaite_text;
+    SDL_Texture* vous_avez_toucher_text;
+    SDL_Texture* vous_avez_detruit_text;
+
     
 
     SDL_Window * window;

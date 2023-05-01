@@ -34,7 +34,7 @@ void Jeu_sdl::init(unsigned int h, unsigned int w)
         SDL_Quit();
         
     }
-    if (SDL_CreateWindowAndRenderer(h, w, SDL_WINDOW_SHOWN | SDL_WINDOW_RESIZABLE, &window, &renderer) < 0) //SDL_WINDOW_FULLSCREEN_DESKTOP
+    if (SDL_CreateWindowAndRenderer(h, w, SDL_WINDOW_SHOWN | SDL_WINDOW_RESIZABLE,&window, &renderer) < 0) //SDL_WINDOW_FULLSCREEN_DESKTOP
     {
         SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "[DEBUG] > %s", SDL_GetError());        
         SDL_Quit(); 
@@ -116,7 +116,44 @@ void Jeu_sdl::init(unsigned int h, unsigned int w)
     SDL_FreeSurface(croix_surf);
 
 
+
+    continuer_surf= IMG_Load("data/continuer.png");
+    continuer_text= SDL_CreateTextureFromSurface(renderer, continuer_surf);
+    SDL_FreeSurface(continuer_surf);
+
+
+    attaquer_surf= IMG_Load("data/attaquer.png");
+    attaquer_text= SDL_CreateTextureFromSurface(renderer, attaquer_surf);
+    SDL_FreeSurface(attaquer_surf);
+
+
+    tour_adverse_surf= IMG_Load("data/tour_adversaire.png");
+    tour_adverse_text= SDL_CreateTextureFromSurface(renderer, tour_adverse_surf);
+    SDL_FreeSurface(tour_adverse_surf);
+
+    victoire_surf= IMG_Load("data/victoire.jpg");
+    victoire_text= SDL_CreateTextureFromSurface(renderer, victoire_surf);
+    SDL_FreeSurface(victoire_surf);
+
+    defaite_surf= IMG_Load("data/defaite.jpg");
+    defaite_text= SDL_CreateTextureFromSurface(renderer, defaite_surf);
+    SDL_FreeSurface(defaite_surf);
+
+
+    defaite_surf= IMG_Load("data/defaite.jpg");
+    defaite_text= SDL_CreateTextureFromSurface(renderer, defaite_surf);
+    SDL_FreeSurface(defaite_surf);
+
     
+
+    vous_avez_toucher_surf= IMG_Load("data/bateau_touche_textuel.png");
+    vous_avez_toucher_text= SDL_CreateTextureFromSurface(renderer, vous_avez_toucher_surf);
+    SDL_FreeSurface(vous_avez_toucher_surf);
+
+
+    vous_avez_detruit_surf= IMG_Load("data/bateau_detruit_textuel.png");
+    vous_avez_detruit_text= SDL_CreateTextureFromSurface(renderer, vous_avez_detruit_surf);
+    SDL_FreeSurface(vous_avez_detruit_surf);
 
     eau_surf= IMG_Load("data/eau2.png");
     eau_text= SDL_CreateTextureFromSurface(renderer, eau_surf);
@@ -234,17 +271,17 @@ void Jeu_sdl::afficher_choix_preset()
     SDL_RenderCopy(renderer ,Menu_Text, NULL,NULL);
     
     // Affichage des boutons "set"
-    SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255);
-    SDL_RenderDrawRect(renderer, &set1);
+    //SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255);
+    //SDL_RenderDrawRect(renderer, &set1);
     SDL_RenderCopy(renderer ,preset1_im_text, NULL, &set1);
     
 
-    SDL_SetRenderDrawColor(renderer, 0, 255, 0, 255);
-    SDL_RenderDrawRect(renderer, &set2);
+    //SDL_SetRenderDrawColor(renderer, 0, 255, 0, 255);
+    //SDL_RenderDrawRect(renderer, &set2);
     SDL_RenderCopy(renderer ,preset2_im_text, NULL, &set2);
 
-    SDL_SetRenderDrawColor(renderer, 0, 0, 255, 255);
-    SDL_RenderDrawRect(renderer, &set3);
+   //SDL_SetRenderDrawColor(renderer, 0, 0, 255, 255);
+    //SDL_RenderDrawRect(renderer, &set3);
     SDL_RenderCopy(renderer ,preset3_im_text, NULL, &set3);
 
     // Rafraîchissement de l'écran
@@ -390,6 +427,7 @@ void Jeu_sdl::afficher_map(const Terrain &map,bool joueur)
 
     // Position et taille du bouton "Jouer"
     SDL_Rect Votre_terrain = { msg_pos_x, msg_pos_y, msg_taille_x, msg_taille_y };
+    //SDL_Rect Touche = { 650, 50,200,150 };
     
     if(joueur)
     {
@@ -451,6 +489,7 @@ void Jeu_sdl::afficher_map(const Terrain &map,bool joueur)
             {
                 //cout << "case touche en " << i << ", "<<j<<endl;
                 SDL_RenderCopy(renderer ,bateau1_toucher_text, NULL,&carre);
+                //SDL_RenderCopy(renderer ,vous_avez_toucher_text, NULL,&Touche);
                 
             }
             if(map.get_case(j,(i-1)) == Terrain::DETRUIT)
@@ -477,9 +516,9 @@ void Jeu_sdl::afficher_tour_attaque()
 
     SDL_RenderCopy(renderer ,placement_menu_text, NULL,NULL);
 
-    SDL_RenderCopy(renderer ,placez_bateau_text, NULL,&attaquez);       //modif cliquez pour attaquer
+    SDL_RenderCopy(renderer ,attaquer_text, NULL,&attaquez);       //modif cliquez pour attaquer
 
-    SDL_RenderCopy(renderer ,placez_bateau_text, NULL,&continuer);      //modif continuer
+    SDL_RenderCopy(renderer ,continuer_text, NULL,&continuer);      //modif continuer
 
     //SDL_RenderPresent(renderer);
 
@@ -560,9 +599,9 @@ void Jeu_sdl::afficher_tour_defendre()
 
     SDL_RenderCopy(renderer ,placement_menu_text, NULL,NULL);
 
-    SDL_RenderCopy(renderer ,placez_bateau_text, NULL,&tour_adverse);       //modif tour adverse
+    SDL_RenderCopy(renderer ,tour_adverse_text, NULL,&tour_adverse);       //modif tour adverse
 
-    SDL_RenderCopy(renderer ,placez_bateau_text, NULL,&continuer);          //modif continuer
+    SDL_RenderCopy(renderer ,continuer_text, NULL,&continuer);          //modif continuer
 
     //SDL_RenderPresent(renderer);
 
@@ -610,11 +649,11 @@ void Jeu_sdl::afficher_fin_jeu()
 {
     if(victoire)
     {
-        SDL_RenderCopy(renderer ,Menu_Text, NULL,NULL);     //modif victoire
+        SDL_RenderCopy(renderer ,victoire_text, NULL,NULL);     //modif victoire
     }
     else
     {
-        SDL_RenderCopy(renderer ,Menu_Text, NULL,NULL);     //modif défaite
+        SDL_RenderCopy(renderer ,defaite_text, NULL,NULL);     //modif défaite
     }
 
     int taille_x_menu = 0.5*min(width,height);
